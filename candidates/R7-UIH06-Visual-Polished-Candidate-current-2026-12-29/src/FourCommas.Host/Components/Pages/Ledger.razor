@@ -1,0 +1,20 @@
+@page "/ledger"
+@inject ProductWorkspaceService Workspace
+
+<PageTitle>۴کاماز · دفتر مالی</PageTitle>
+<div class="page-heading"><div><p class="eyebrow">پایداری مالی</p><h1>دفتر مالی و تسویه</h1><p class="subheading">رویدادها و رسیدهای ذخیره‌شده در B06</p></div></div>
+<section class="notice notice-warning"><span class="notice-mark">!</span><p>مقادیر دقیق به‌صورت صورت و مخرج نمایش داده می‌شوند. این صفحه از رویدادها سود و زیان ترکیبی نمی‌سازد و شواهد مصنوعی را با دادهٔ صرافی اشتباه نمی‌گیرد.</p></section>
+
+<section class="panel"><div class="panel-heading"><div><p class="eyebrow">B06</p><h2>رویدادهای مالی</h2></div><span class="status-badge status-neutral">@(_events?.Count ?? 0) ردیف</span></div>
+@if (_events is null){<div class="loading-card">در حال خواندن دفتر…</div>}
+else if (_events.Count == 0){<p class="empty-inline">هنوز رویداد مالی ذخیره نشده است.</p>}
+else{<div class="table-shell"><table class="data-table"><thead><tr><th>منبع</th><th>نوع</th><th>شناسهٔ اقتصادی</th><th>مقدار دقیق</th><th>بعد / ارز</th><th>محیط</th><th>زمان UTC</th><th>شواهد</th></tr></thead><tbody>@foreach (var item in _events){<tr><td>@item.Source</td><td>@item.Category</td><td class="mono">@item.EventIdentity</td><td class="mono">@item.AmountNumerator/@item.AmountDenominator</td><td>@item.Dimension · @item.Currency</td><td>@item.Environment</td><td class="mono">@item.OccurredAtUtc.ToString("O")</td><td>@(item.EvidenceComplete ? "کامل" : "ناقص") · @item.Attribution</td></tr>}</tbody></table></div>}
+</section>
+
+<section class="panel"><div class="panel-heading"><div><p class="eyebrow">رسید تغییرناپذیر</p><h2>تسویه‌ها</h2></div><span class="status-badge status-neutral">@(_settlements?.Count ?? 0) رسید</span></div>
+@if (_settlements is null){<div class="loading-card">در حال خواندن رسیدها…</div>}
+else if (_settlements.Count == 0){<p class="empty-inline">رسید تسویه‌ای ثبت نشده است.</p>}
+else{<div class="table-shell"><table class="data-table"><thead><tr><th>شناسهٔ تسویه</th><th>معامله</th><th>محیط</th><th>نسخه</th><th>جمع‌بندی قراردادشده</th><th>Digest رسید</th><th>ایجاد UTC</th></tr></thead><tbody>@foreach (var item in _settlements){<tr><td class="mono">@item.SettlementIdentity</td><td class="mono">@item.DealId</td><td>@item.Environment</td><td>@item.Revision</td><td class="mono">@item.TotalsJson</td><td class="mono">@item.ReceiptDigest[..12]…</td><td class="mono">@item.CreatedAtUtc.ToString("O")</td></tr>}</tbody></table></div>}
+</section>
+
+@code { private IReadOnlyList<FinancialEventView>? _events; private IReadOnlyList<SettlementView>? _settlements; protected override async Task OnInitializedAsync(){_events=await Workspace.ListFinancialEventsAsync();_settlements=await Workspace.ListSettlementsAsync();} }

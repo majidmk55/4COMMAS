@@ -1,0 +1,14 @@
+  FourCommas.Domain -> D:\44COMMAS\4Commas.App.R3.3-R6-IntegratedRecovery-2026-12-15\source\src\FourCommas.Domain\bin\Release\net10.0\FourCommas.Domain.dll
+  FourCommas.Persistence -> D:\44COMMAS\4Commas.App.R3.3-R6-IntegratedRecovery-2026-12-15\source\src\FourCommas.Persistence\bin\Release\net10.0\FourCommas.Persistence.dll
+  W5RestartProbe -> D:\44COMMAS\4Commas.App.R3.3-R6-IntegratedRecovery-2026-12-15\source\tools\W5RestartProbe\bin\Release\net10.0\W5RestartProbe.dll
+  FourCommas.OfflineIntegration -> D:\44COMMAS\4Commas.App.R3.3-R6-IntegratedRecovery-2026-12-15\source\src\FourCommas.OfflineIntegration\bin\Release\net10.0\FourCommas.OfflineIntegration.dll
+  B06RestartProbe -> D:\44COMMAS\4Commas.App.R3.3-R6-IntegratedRecovery-2026-12-15\source\tools\B06RestartProbe\bin\Release\net10.0\B06RestartProbe.dll
+  FourCommas.Persistence.Tests -> D:\44COMMAS\4Commas.App.R3.3-R6-IntegratedRecovery-2026-12-15\source\tests\FourCommas.Persistence.Tests\bin\Release\net10.0\FourCommas.Persistence.Tests.dll
+  FourCommas.Host -> D:\44COMMAS\4Commas.App.R3.3-R6-IntegratedRecovery-2026-12-15\source\src\FourCommas.Host\bin\Release\net10.0\FourCommas.Host.dll
+  FourCommas.Domain.Tests -> D:\44COMMAS\4Commas.App.R3.3-R6-IntegratedRecovery-2026-12-15\source\tests\FourCommas.Domain.Tests\bin\Release\net10.0\FourCommas.Domain.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:06.24

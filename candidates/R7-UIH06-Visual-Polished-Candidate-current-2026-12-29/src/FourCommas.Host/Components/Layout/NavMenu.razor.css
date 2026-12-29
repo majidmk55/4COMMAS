@@ -1,0 +1,60 @@
+.top-row {
+    min-height: 82px;
+    display: flex;
+    align-items: center;
+    padding: 18px 22px 10px;
+    border-bottom: 1px solid #ffffff17;
+    background: transparent;
+}
+
+.navbar-brand {
+    margin: 0;
+    color: #fff;
+    font-size: 19px;
+    font-weight: 850;
+    letter-spacing: .03em;
+}
+
+.navbar-brand:hover { color: white; text-decoration: none; }
+.navbar-brand small { margin-inline-start: 5px; padding: 2px 6px; border: 1px solid #ffffff35; border-radius: 5px; color: #a9c5cf; font-size: 8px; letter-spacing: .08em; vertical-align: middle; }
+.navbar-toggler { display: none; }
+.nav-scrollable { display: block; padding: 13px 12px; }
+.nav-scrollable nav { gap: 4px; }
+.nav-item { padding: 0; font-size: 13px; }
+.nav-item ::deep .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 44px;
+    padding: 8px 12px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: transparent;
+    color: #b9cbd3;
+    font-size: 13px;
+    line-height: 1.4;
+    transition: background .15s ease, color .15s ease;
+}
+.nav-item ::deep .nav-link span { width: 19px; color: #7da3ae; font-size: 16px; text-align: center; }
+.nav-item ::deep .nav-link.active { border-color: #ffffff14; background: #ffffff13; color: white; font-weight: 750; }
+.nav-item ::deep .nav-link.active span { color: #68c2c0; }
+.nav-item ::deep .nav-link:hover { background: #ffffff0d; color: white; text-decoration: none; }
+
+@media (max-width: 760px) {
+    .top-row { min-height: 61px; padding: 10px 16px; }
+    .navbar-toggler {
+        position: absolute;
+        top: 13px;
+        left: 15px;
+        display: block;
+        width: 36px;
+        height: 36px;
+        appearance: none;
+        border: 1px solid #ffffff35;
+        border-radius: 7px;
+        background: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255%2C255%2C255%2C.75%29' stroke-linecap='round' stroke-width='2' d='M5 8h20M5 15h20M5 22h20'/%3e%3c/svg%3e") no-repeat center/20px;
+    }
+    .nav-scrollable { display: none; padding: 4px 12px 12px; }
+    .navbar-toggler:checked ~ .nav-scrollable { display: block; }
+}

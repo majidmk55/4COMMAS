@@ -1,0 +1,114 @@
+@using System.Text.Json
+@page "/bots/{Id:guid}"
+@inject ProductWorkspaceService Workspace
+@inject IServiceProvider Services
+@inject IJSRuntime JS
+
+<PageTitle>۴کاماز · جزئیات ربات</PageTitle>
+
+@if (_bot is null)
+{
+    <div class="loading-card">@(_missing ? "پیکربندی پیدا نشد." : "در حال بارگذاری…")</div>
+}
+else
+{
+    <div class="page-heading">
+        <div><p class="eyebrow">ربات‌ها / جزئیات</p><h1>@_bot.Name</h1><p class="subheading"><span dir="ltr">@_bot.Symbol</span> · نسخهٔ پیکربندی @_bot.ConfigurationVersion</p></div>
+        <a class="button button-secondary" href="/bots/@_bot.Id/edit">ویرایش پیکربندی</a>
+    </div>
+    <section class="notice notice-warning"><span class="notice-mark">!</span><p>پیکربندی ذخیره شده و برای معامله با صرافی غیرفعال است. چرخهٔ مصنوعی محلی از پروفایل کنترل‌شدهٔ Host استفاده می‌کند؛ پروفایل تولیدی نماد و حساب تأیید نشده است.</p></section>
+    @if (_recovery is not null)
+    {
+        <section class="notice @(_recovery.MutationsAllowed ? "notice-info" : "notice-warning")" role="status">
+            <div><strong>@(_recovery.MutationsAllowed ? "بازیابی آشتی داده شده است" : "فعال‌سازی به‌علت وضعیت بازیابی مسدود است")</strong>
+                <p>@(_recovery.MutationsAllowed ? "Host اجازهٔ چرخهٔ مصنوعی محلی را می‌دهد." : "UNKNOWN یا سوابق ناقص را دوباره ارسال نکنید. وضعیت را در صفحهٔ بازیابی بررسی کنید.")</p>
+                <a href="/recovery">مشاهدهٔ سوابق بازیابی</a>
+            </div>
+        </section>
+    }
+    @if (_syntheticEnabled && _bot.Configuration.Side == "Long")
+    {
+        <section class="panel callout-panel">
+            <div><p class="eyebrow">فقط محیط مصنوعی محلی</p><h2>اجرای یک چرخهٔ آزمایشی</h2><p>این عمل از پروفایل قیمت و ریسک کنترل‌شدهٔ Host استفاده می‌کند. هیچ درخواست شبکه‌ای به صرافی یا سفارش واقعی ایجاد نمی‌شود. قیمت پیکربندی باید با پروفایل مصنوعی Host برابر باشد.</p></div>
+            <button class="button button-primary" disabled="@(_running || _recovery?.MutationsAllowed != true)" @onclick="ActivateSynthetic">@(_running ? "در حال اجرا…" : "اجرای مصنوعی")</button>
+        </section>
+        @if (_executionResult is not null)
+        {
+            <section class="notice notice-info" role="status"><div><strong>چرخهٔ مصنوعی تکمیل شد</strong><p>Deal <span dir="ltr">@_executionResult.DealId</span> · Intent <span dir="ltr">@_executionResult.IntentId</span></p><p>هماهنگ‌کننده: @_executionResult.CoordinatorState · رزرو C: @_executionResult.ReservationState · تسویه: @_executionResult.SettlementDisposition</p></div></section>
+        }
+        @if (_executionError is not null)
+        {
+            <section class="notice notice-warning" role="alert"><p>@_executionError</p></section>
+        }
+    }
+    <div class="content-grid">
+        <section class="panel"><p class="eyebrow">وضعیت</p><h2>فقط پیکربندی</h2><dl class="status-list"><div><dt>وضعیت</dt><dd>@_bot.State</dd></div><div><dt>پروفایل نماد</dt><dd>@_bot.ProfileStatus</dd></div><div><dt>جهت محاسبه</dt><dd>@_bot.Configuration.Side</dd></div><div><dt>روش اندازه‌گذاری</dt><dd>@_bot.Configuration.SizingMethod</dd></div><div><dt>حالت میانگین‌گیری</dt><dd>@_bot.Configuration.AveragingMode</dd></div><div><dt>ارزش اسمی طرح</dt><dd><span dir="ltr">@_bot.Plan.RequiredQuoteNotional</span> <small>ارز مظنه تأیید نشده</small></dd></div></dl></section>
+        <section class="panel"><p class="eyebrow">محاسبهٔ نظری</p><h2>سفارش‌های برنامه‌ریزی‌شده</h2><p>اعتبار واحد و محدودیت برای این نماد تأیید نشده است.</p><div class="table-shell"><table class="data-table"><thead><tr><th>سفارش</th><th>قیمت</th><th>مقدار</th><th>ارزش اسمی (ارز مظنه تأیید نشده)</th></tr></thead><tbody>@foreach (var order in _bot.Plan.Orders){<tr><td>@(order.IsBase ? "پایه" : $"AO{order.Index}")</td><td dir="ltr">@order.Price</td><td dir="ltr">@order.CoinQuantity</td><td dir="ltr">@order.QuoteNotional</td></tr>}</tbody></table></div></section>
+    </div>
+}
+
+@code {
+    private static readonly System.Text.Json.JsonSerializerOptions JsonOptions = new(System.Text.Json.JsonSerializerDefaults.Web);
+    [Parameter] public Guid Id { get; set; }
+    private BotConfigurationView? _bot;
+    private SyntheticRecoveryStatus? _recovery;
+    private SyntheticExecutionView? _executionResult;
+    private string? _executionError;
+    private bool _running;
+    private bool _missing;
+    private bool _syntheticEnabled;
+    protected override async Task OnParametersSetAsync()
+    {
+        _bot = await Workspace.GetBotAsync(Id);
+        _syntheticEnabled = Services.GetService<SyntheticExecutionService>() is not null;
+        _missing = _bot is null;
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender) return;
+        await RefreshRecoveryAsync();
+    }
+
+    private async Task RefreshRecoveryAsync()
+    {
+        try
+        {
+            var response = await JS.InvokeAsync<RecoveryApiResponse>("fourCommasRecoveryApi.request",
+                "GET", "/api/v1/recovery/status", null);
+            if (!response.Ok) throw ReadProblem(response);
+            _recovery = System.Text.Json.JsonSerializer.Deserialize<SyntheticRecoveryStatus>(
+                response.Data?.GetRawText() ?? "null", JsonOptions);
+        }
+        catch (Exception ex) when (ex is JSException or InvalidOperationException or System.Text.Json.JsonException)
+        { _executionError = ex.Message; }
+        await InvokeAsync(StateHasChanged);
+    }
+
+    private async Task ActivateSynthetic()
+    {
+        if (_recovery?.MutationsAllowed != true) return;
+        _running = true;
+        _executionError = null;
+        _executionResult = null;
+        try
+        {
+            var response = await JS.InvokeAsync<RecoveryApiResponse>("fourCommasRecoveryApi.request",
+                "POST", $"/api/v1/bots/{Id:D}/synthetic-activate", null);
+            if (!response.Ok) throw ReadProblem(response);
+            _executionResult = System.Text.Json.JsonSerializer.Deserialize<SyntheticExecutionView>(
+                response.Data?.GetRawText() ?? "null", JsonOptions)
+                ?? throw new System.Text.Json.JsonException("Host returned an empty execution result.");
+        }
+        catch (Exception ex) when (ex is JSException or InvalidOperationException or System.Text.Json.JsonException)
+        { _executionError = ex.Message; }
+        finally { _running = false; }
+        await RefreshRecoveryAsync();
+    }
+
+    private static InvalidOperationException ReadProblem(RecoveryApiResponse response)
+    {
+        var problem = response.Data?.Deserialize<RecoveryApiProblem>(JsonOptions);
+        return new InvalidOperationException(problem?.Detail ?? problem?.Title ?? $"Host API returned HTTP {response.Status}.");
+    }
+}

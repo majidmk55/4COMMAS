@@ -1,0 +1,105 @@
+@page "/"
+@inject ProductWorkspaceService Workspace
+@inject IJSRuntime JS
+
+<PageTitle>۴کاماز · داشبورد</PageTitle>
+
+<div class="page-heading">
+    <div>
+        <p class="eyebrow">نمای کلی · فضای محلی</p>
+        <h1>داشبورد</h1>
+        <p class="subheading">وضعیت واقعی داده‌های ذخیره‌شده در این نامزد آفلاین</p>
+    </div>
+    <a class="button button-primary" href="/bots/new">ساخت پیکربندی ربات <span aria-hidden="true">＋</span></a>
+</div>
+
+<section class="notice notice-warning" role="status">
+    <span class="notice-mark" aria-hidden="true">!</span>
+    <div>
+                <strong>معامله با صرافی غیرفعال است</strong>
+                <p>مسیر صرافی و سفارش واقعی نصب نشده است. در صورت فعال بودن گزینهٔ آزمون، فقط چرخهٔ مصنوعی محلی با پروفایل کنترل‌شده در دسترس است.</p>
+    </div>
+</section>
+
+@if (_recovery is not null)
+{
+    <section class="notice @(_recovery.MutationsAllowed ? "notice-info" : "notice-warning")" role="status">
+        <div><strong>@(_recovery.MutationsAllowed ? "آشتی بازیابی موفق است" : "بازیابی نیازمند پیگیری است")</strong>
+            <p>@(_recovery.MutationsAllowed ? $"{_recovery.RecoveredCount} چرخه از وضعیت پایدار ادامه یافت و {_recovery.CompletedCount} چرخه بررسی شد." :
+                $"{_recovery.UnknownCount} UNKNOWN و {_recovery.QuarantinedCount} مورد قرنطینه‌شده وجود دارد. فعال‌سازی مسدود است.")</p>
+            <a href="/recovery">نمایش وضعیت کامل بازیابی</a>
+        </div>
+    </section>
+}
+else if (_recoveryLoaded)
+{
+    <section class="notice notice-warning" role="alert"><div><strong>وضعیت بازیابی قابل راستی‌آزمایی نیست</strong><p>@(_recoveryError ?? "پاسخ API احراز هویت‌شدهٔ Host دریافت نشد. فعال‌سازی را انجام ندهید.")</p></div></section>
+}
+
+@if (_overview is null)
+{
+    <div class="loading-card" role="status">در حال خواندن وضعیت محلی…</div>
+}
+else
+{
+    <section class="metric-grid" aria-label="شاخص‌های محلی">
+        <article class="metric-card"><span>پیکربندی ربات</span><strong>@_overview.BotCount</strong><small>همه غیرفعال</small></article>
+        <article class="metric-card"><span>معاملات ذخیره‌شده</span><strong>@_overview.DealCount</strong><small>وضعیت از پایگاه داده</small></article>
+        <article class="metric-card"><span>رویدادهای مالی</span><strong>@_overview.FinancialEventCount</strong><small>بدون ترکیب سود و زیان</small></article>
+        <article class="metric-card"><span>رسیدهای تسویه</span><strong>@_overview.SettlementReceiptCount</strong><small>فقط رسیدهای پایدارشده</small></article>
+    </section>
+
+    <div class="content-grid">
+        <section class="panel">
+            <div class="panel-heading"><div><p class="eyebrow">سامانه</p><h2>وضعیت محصول</h2></div><span class="status-badge status-neutral">محلی</span></div>
+            <dl class="status-list">
+                <div><dt>حالت محصول</dt><dd>@_overview.ProductMode</dd></div>
+                <div><dt>ارسال سفارش</dt><dd>@_overview.OrderDispatch</dd></div>
+                <div><dt>پذیرش ریسک</dt><dd>@_overview.RiskAdmission</dd></div>
+                <div><dt>معامله باز</dt><dd>@_overview.ActiveDealCount</dd></div>
+            </dl>
+            <p class="timestamp">آخرین خواندن: <span dir="ltr">@_overview.ObservedAtUtc.ToLocalTime().ToString("yyyy-MM-dd HH:mm:ss")</span></p>
+        </section>
+
+        <section class="panel">
+            <div class="panel-heading"><div><p class="eyebrow">نیازمند پیگیری</p><h2>بازیابی و دفتر مالی</h2></div><a href="/recovery">مشاهدهٔ جزئیات</a></div>
+            <div class="signal-row"><span class="signal-icon">↻</span><div><strong>@(_recovery is null ? "—" : _recovery.UnknownCount.ToString()) UNKNOWN نگه‌داشته‌شده در بازیابی</strong><p>این شمار از وضعیت بازیابی احراز‌شدهٔ Host می‌آید. عملیات نامشخص دوباره ارسال نمی‌شود.</p></div></div>
+            <div class="signal-row"><span class="signal-icon">!</span><div><strong>@_overview.UnknownOperationCount عملیات W5 با وضعیت UNKNOWN</strong><p>این شمار رکوردهای W5 را جداگانه نشان می‌دهد و با طبقه‌بندی بازیابی Host یکی نیست.</p></div></div>
+            <div class="signal-row"><span class="signal-icon">◉</span><div><strong>@_overview.UnboundPreparedOperationCount عملیات W5 با وضعیت Prepared</strong><p>وضعیت Prepared به‌تنهایی مجوز فعال‌سازی یا آزادسازی مالی نیست.</p></div></div>
+        </section>
+    </div>
+
+    <section class="panel callout-panel">
+        <div><p class="eyebrow">گام بعد</p><h2>پیکربندی را دقیق بررسی کنید</h2><p>پیش‌نمایش DCA از حساب، نماد معتبر صرافی یا قیمت بازار استفاده نمی‌کند. تا زمان تأیید پروفایل نماد و اتصال مسیر هماهنگ‌کننده، ربات فعال نمی‌شود.</p></div>
+        <a class="button button-secondary" href="/bots">رفتن به ربات‌ها <span aria-hidden="true">←</span></a>
+    </section>
+}
+
+@code {
+    private WorkspaceOverview? _overview;
+    private SyntheticRecoveryStatus? _recovery;
+    private bool _recoveryLoaded;
+    private string? _recoveryError;
+
+    protected override async Task OnInitializedAsync() => _overview = await Workspace.GetOverviewAsync();
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender) return;
+        try
+        {
+            var response = await JS.InvokeAsync<RecoveryApiResponse>("fourCommasRecoveryApi.request",
+                "GET", "/api/v1/recovery/status", null);
+            if (response.Ok && response.Data is { } data)
+                _recovery = System.Text.Json.JsonSerializer.Deserialize<SyntheticRecoveryStatus>(data.GetRawText(),
+                    new System.Text.Json.JsonSerializerOptions(System.Text.Json.JsonSerializerDefaults.Web));
+            else _recoveryError = $"Host recovery API returned HTTP {response.Status}.";
+            if (_recovery is null && _recoveryError is null)
+                _recoveryError = "Host returned an empty recovery status.";
+        }
+        catch (Exception ex) when (ex is JSException or InvalidOperationException or System.Text.Json.JsonException)
+        { _recoveryError = ex.Message; }
+        _recoveryLoaded = true;
+        await InvokeAsync(StateHasChanged);
+    }
+}

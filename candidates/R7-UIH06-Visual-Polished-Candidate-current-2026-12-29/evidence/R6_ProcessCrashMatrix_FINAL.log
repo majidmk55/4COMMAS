@@ -1,0 +1,2021 @@
+  FourCommas.Domain -> D:\44COMMAS\4Commas.App.R3.3-R6-IntegratedRecovery-2026-12-15\source\src\FourCommas.Domain\bin\Release\net10.0\FourCommas.Domain.dll
+  FourCommas.Persistence -> D:\44COMMAS\4Commas.App.R3.3-R6-IntegratedRecovery-2026-12-15\source\src\FourCommas.Persistence\bin\Release\net10.0\FourCommas.Persistence.dll
+  FourCommas.OfflineIntegration -> D:\44COMMAS\4Commas.App.R3.3-R6-IntegratedRecovery-2026-12-15\source\src\FourCommas.OfflineIntegration\bin\Release\net10.0\FourCommas.OfflineIntegration.dll
+  FourCommas.Host -> D:\44COMMAS\4Commas.App.R3.3-R6-IntegratedRecovery-2026-12-15\source\src\FourCommas.Host\bin\Release\net10.0\FourCommas.Host.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:05.67
+  FourCommas.Domain -> D:\44COMMAS\4Commas.App.R3.3-R6-IntegratedRecovery-2026-12-15\source\src\FourCommas.Domain\bin\Debug\net10.0\FourCommas.Domain.dll
+  FourCommas.Persistence -> D:\44COMMAS\4Commas.App.R3.3-R6-IntegratedRecovery-2026-12-15\source\src\FourCommas.Persistence\bin\Debug\net10.0\FourCommas.Persistence.dll
+  FourCommas.OfflineIntegration -> D:\44COMMAS\4Commas.App.R3.3-R6-IntegratedRecovery-2026-12-15\source\src\FourCommas.OfflineIntegration\bin\Debug\net10.0\FourCommas.OfflineIntegration.dll
+  FourCommas.Host -> D:\44COMMAS\4Commas.App.R3.3-R6-IntegratedRecovery-2026-12-15\source\src\FourCommas.Host\bin\Debug\net10.0\FourCommas.Host.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.69
+PASS 11 real-process recovery scenarios. Evidence: .\evidence\R6_ProcessCrashMatrix_FINAL.json
+{
+  "suite": "R6 real Host process crash and restart matrix",
+  "executedAtUtc": "2026-12-16T12:06:43.4529885+00:00",
+  "sdk": "10.0.404",
+  "crashEnabledBuild": "PASS",
+  "scenarios": [
+    {
+      "boundary": "after-deal-persisted",
+      "processTerminationObserved": true,
+      "restartHealth": "local-host-ready",
+      "recoveryState": "reconciled",
+      "recoveredCount": 1,
+      "completedCount": 1,
+      "unknownCount": 0,
+      "dealId": "75162fc5-974a-41a0-9ff9-74963dfa987d",
+      "financialEventCount": 6,
+      "settlementCount": 1,
+      "durableOperations": [],
+      "coordinatorJournal": {
+        "scopeKey": "c824b0b42f4d40c38a46e337d88e181d|SYNTHETIC|BTCUSDT|962cdd309b8e4c31be6fd357f7218512|75162fc5974a41a09ff974963dfa987d|1|7de496f7f3c8dff0e43fd7ec7026a51b|1",
+        "schemaVersion": 1,
+        "stateVersion": 4,
+        "snapshotSha256": "F8FD78365EB2E7FB680FCB6B4581C49CA9B347607CD241AA0D080D9A2AF6CF62",
+        "complete": true,
+        "version": 4,
+        "sequence": 3,
+        "intents": [
+          {
+            "intentId": "069fb78f-4334-4e73-b6c6-74d703c1df53",
+            "dealId": "75162fc5-974a-41a0-9ff9-74963dfa987d",
+            "idempotencyKey": "r3.3-75162fc5974a41a09ff974963dfa987d-entry",
+            "requestedAmount": 1,
+            "amountUnit": 1,
+            "state": 4,
+            "sequence": 3,
+            "aggregateVersion": 4,
+            "executedQuantity": 1,
+            "remainingQuantity": 0
+          }
+        ],
+        "fills": [
+          {
+            "eventId": "888afc3c-c9b1-d4f5-614e-a298c04acded",
+            "sequence": 3,
+            "intentId": "069fb78f-4334-4e73-b6c6-74d703c1df53",
+            "venueFillId": "synthetic-venue-fill:888afc3cc9b1d4f5614ea298c04acded",
+            "quantity": 1,
+            "quantityUnit": 1,
+            "price": 100,
+            "filledAtUtc": "2026-12-16T15:33:56.0555359+03:30",
+            "orderTerminalAfterFill": true
+          }
+        ],
+        "acknowledgements": [
+          {
+            "eventId": "4b6d9e15-9d9f-cfba-cd53-506e1feca86d",
+            "intentId": "069fb78f-4334-4e73-b6c6-74d703c1df53",
+            "evidenceId": "synthetic-venue-ack:4b6d9e159d9fcfbacd53506e1feca86d",
+            "source": 2,
+            "sequence": 2,
+            "observedAtUtc": "2026-12-16T15:33:56.0241137+03:30",
+            "expectedVersion": 2
+          }
+        ],
+        "exposureQuantity": 1,
+        "exposureKnown": true,
+        "quarantined": false,
+        "quarantineReason": null
+      },
+      "financialEvents": [
+        {
+          "recordId": "259f487f-25cf-4e28-b8ff-fab002ceec37",
+          "eventIdentity": "4b6d9e159d9fcfbacd53506e1feca86d",
+          "source": "Orders",
+          "category": "Adjustment",
+          "dimension": "PendingOrderCommitment",
+          "amountNumerator": "100",
+          "amountDenominator": "1",
+          "currency": "USDT",
+          "payloadDigest": "9b5d7fad7c2f851e753e4e0136294b11068fec64e821a3a40f878c19ba3e20f6",
+          "evidenceComplete": true,
+          "attribution": "Resolved"
+        },
+        {
+          "recordId": "09ea3570-e757-4cbc-a0ce-9ff461728e20",
+          "eventIdentity": "888afc3cc9b1d4f5614ea298c04acded",
+          "source": "Fills",
+          "category": "Fill",
+          "dimension": "QuoteNotional",
+          "amountNumerator": "100",
+          "amountDenominator": "1",
+          "currency": "USDT",
+          "payloadDigest": "07b51950b078bc38f9c2dd0726d1eb900c3d2908428b4c6e479dc33838df4c0b",
+          "evidenceComplete": true,
+          "attribution": "Resolved"
+        },
+        {
+          "recordId": "b38bd081-ea45-4532-a0c5-d8a364372cbd",
+          "eventIdentity": "r33:d0b930bb5f196dab74d4779d61bfa2d0:account:account-marker",
+          "source": "Account",
+          "category": "Adjustment",
+          "dimension": "AccountBalance",
+          "amountNumerator": "0",
+          "amountDenominator": "1",
+          "currency": "USDT",
+          "payloadDigest": "f8f11d3ec5113b71fa23379dfcc1b03a33199ef527e7d8877e935806813a5900",
+          "evidenceComplete": true,
+          "attribution": "Resolved"
+        },
+        {
+          "recordId": "cd67bd65-6d4f-4bf5-9277-a6296d92db7a",
+          "eventIdentity": "r33:d0b930bb5f196dab74d4779d61bfa2d0:costs:costs-marker",
+          "source": "Costs",
+          "category": "TradingFee",
+          "dimension": "TradingFee",
+          "amountNumerator": "0",
+          "amountDenominator": "1",
+          "currency": "USDT",
+          "payloadDigest": "055babb87583e91f97b83648367a4146b88505a982f67b53bfb9df70352a5bb6",
+          "evidenceComplete": true,
+          "attribution": "Resolved"
+        },
+        {
+          "recordId": "e8a6a041-8d62-4809-9480-05f0dd98ea50",
+          "eventIdentity": "r33:d0b930bb5f196dab74d4779d61bfa2d0:history:history-marker",
+          "source": "History",
+          "category": "RealizedPnl",
+          "dimension": "RealizedPnl",
+          "amountNumerator": "0",
+          "amountDenominator": "1",
+          "currency": "USDT",
+          "payloadDigest": "ca309ce4e2aad49e4b66682a0b12ed1fe6a2901f618067ee97b25369444eee4a",
+          "evidenceComplete": true,
+          "attribution": "Resolved"
+        },
+        {
+          "recordId": "e8238848-6289-46d1-a62f-05ae44959c9a",
+          "eventIdentity": "r33:d0b930bb5f196dab74d4779d61bfa2d0:position:position-marker",
+          "source": "Position",
+          "category": "Adjustment",
+          "dimension": "UnrealizedPnl",
+          "amountNumerator": "0",
+          "amountDenominator": "1",
+          "currency": "USDT",
+          "payloadDigest": "769604e55ef93bf21f3d5416f4feb2aa777eb7a239e294a7d8cc280f90470f6a",
+          "evidenceComplete": true,
+          "attribution": "Resolved"
+        }
+      ],
+      "fillEvidence": [
+        {
+          "recordId": "09ea3570-e757-4cbc-a0ce-9ff461728e20",
+          "eventIdentity": "888afc3cc9b1d4f5614ea298c04acded",
+          "source": "Fills",
+          "category": "Fill",
+          "dimension": "QuoteNotional",
+          "amountNumerator": "100",
+          "amountDenominator": "1",
+          "currency": "USDT",
+          "payloadDigest": "07b51950b078bc38f9c2dd0726d1eb900c3d2908428b4c6e479dc33838df4c0b",
+          "evidenceComplete": true,
+          "attribution": "Resolved"
+        }
+      ],
+      "settlementReceipts": [
+        {
+          "recordId": "f93a0b39-cf4a-404e-9f3a-e7814e382978",
+          "settlementIdentity": "synthetic-r3.3:069fb78f43344e73b6c674d703c1df53:d0b930bb5f196dab74d4779d61bfa2d0",
+          "revision": 1,
+          "dealId": "75162fc5-974a-41a0-9ff9-74963dfa987d",
+          "environment": "SYNTHETIC",
+          "receiptDigest": "e76fe84b3862c0595737331758c7c3b8d99b3c748cd2ab445c9ce05497748f17",
+          "inputEventDigest": "76a30743eb340d571654cf032f0d41b7f71ebd0ae7d1e2aba988f4fc762a6316",
+          "coverageDigest": "4eaeb88f26c8b088e05961e104d66b393b033c7182032f8d523d2a84697be987",
+          "totalsJson": "{\"PendingOrderCommitment|USDT\":\"100/1\",\"QuoteNotional|USDT\":\"100/1\"}"
+        }
+      ],
+      "cReservationState": {
+        "capacity": {
+          "version": 2,
+          "reservedCount": 1,
+          "activeHolds": 1
+        },
+        "reservations": [
+          {
+            "operationId": "d0b930bb-5f19-6dab-74d4-779d61bfa2d0",
+            "intentId": "069fb78f-4334-4e73-b6c6-74d703c1df53",
+            "clientOrderId": "r3.3-75162fc5974a41a09ff974963dfa987d-entry",
+            "requestDigest": "e143af6aa4104d266f1824a29bf6cfb6c3450ff1b3bbe6615478a6adcf1cc7dd",
+            "reservationId": "9b7d93a1-a97a-4d72-813f-7af643c19cf0",
+            "receiptId": "1db9a0fb-8aaf-4f70-a595-1245b9f8f5de",
+            "amountNumerator": "100",
+            "amountDenominator": "1",
+            "amountDimension": "QUOTE_NOTIONAL",
+            "amountUnit": "USDT",
+            "initialStatus": "HELD",
+            "receiptDigest": "837592e024c4f0211cb7c48d76d733c588191b2c7690a31113bea7e30b5dd4e0",
+            "currentStatus": "HELD",
+            "stateVersion": 1,
+            "lastDispositionReceiptId": null
+          }
+        ],
+        "dispositionReceipts": []
+      },
+      "cReservationStateStableAcrossRepeatedRestart": true,
+      "marker": ".4commas-r6-crash-after-deal-persisted-21172.json",
+      "result": "PASS_AUTO_RECOVERED_IDEMPOTENTLY"
+    },
+    {
+      "boundary": "after-coordinator-intent-persisted",
+      "processTerminationObserved": true,
+      "restartHealth": "local-host-ready",
+      "recoveryState": "reconciled",
+      "recoveredCount": 1,
+      "completedCount": 1,
+      "unknownCount": 0,
+      "dealId": "fac09d59-dfab-4640-a8e7-3b7093213007",
+      "financialEventCount": 6,
+      "settlementCount": 1,
+      "durableOperations": [],
+      "coordinatorJournal": {
+        "scopeKey": "c824b0b42f4d40c38a46e337d88e181d|SYNTHETIC|BTCUSDT|8bdf52fc5add4893987b41f812d340d0|fac09d59dfab4640a8e73b7093213007|1|302dcb729ac95e588afa70feb2ff25dc|1",
+        "schemaVersion": 1,
+        "stateVersion": 4,
+        "snapshotSha256": "B2A5302E1D627143A8455E854E19989A2A78DAB98C9CF0696AD41A6DEAF65710",
+        "complete": true,
+        "version": 4,
+        "sequence": 3,
+        "intents": [
+          {
+            "intentId": "3a9253d1-132c-4050-bf0c-7588b01a1de4",
+            "dealId": "fac09d59-dfab-4640-a8e7-3b7093213007",
+            "idempotencyKey": "r3.3-fac09d59dfab4640a8e73b7093213007-entry",
+            "requestedAmount": 1,
+            "amountUnit": 1,
+            "state": 4,
+            "sequence": 3,
+            "aggregateVersion": 4,
+            "executedQuantity": 1,
+            "remainingQuantity": 0
+          }
+        ],
+        "fills": [
+          {
+            "eventId": "dc019e0e-9b57-7dc8-3f80-d03b5cf268dc",
+            "sequence": 3,
+            "intentId": "3a9253d1-132c-4050-bf0c-7588b01a1de4",
+            "venueFillId": "synthetic-venue-fill:dc019e0e9b577dc83f80d03b5cf268dc",
+            "quantity": 1,
+            "quantityUnit": 1,
+            "price": 100,
+            "filledAtUtc": "2026-12-16T15:34:07.4990332+03:30",
+            "orderTerminalAfterFill": true
+          }
+        ],
+        "acknowledgements": [
+          {
+            "eventId": "d4dc877c-58a6-d479-3a6a-88f3bcd2cb3c",
+            "intentId": "3a9253d1-132c-4050-bf0c-7588b01a1de4",
+            "evidenceId": "synthetic-venue-ack:d4dc877c58a6d4793a6a88f3bcd2cb3c",
+            "source": 2,
+            "sequence": 2,
+            "observedAtUtc": "2026-12-16T15:34:07.4680923+03:30",
+            "expectedVersion": 2
+          }
+        ],
+        "exposureQuantity": 1,
+        "exposureKnown": true,
+        "quarantined": false,
+        "quarantineReason": null
+      },
+      "financialEvents": [
+        {
+          "recordId": "68fba777-e776-4c64-8f23-0c79ea888d37",
+          "eventIdentity": "d4dc877c58a6d4793a6a88f3bcd2cb3c",
+          "source": "Orders",
+          "category": "Adjustment",
+          "dimension": "PendingOrderCommitment",
+          "amountNumerator": "100",
+          "amountDenominator": "1",
+          "currency": "USDT",
+          "payloadDigest": "f794adda5271d19cdbc3af9aa6f50d561c39da1045ef76479537090b509b6107",
+          "evidenceComplete": true,
+          "attribution": "Resolved"
+        },
+        {
+          "recordId": "19efde33-fdb7-4389-b8ae-7470227faf3e",
+          "eventIdentity": "dc019e0e9b577dc83f80d03b5cf268dc",
+          "source": "Fills",
+          "category": "Fill",
+          "dimension": "QuoteNotional",
+          "amountNumerator": "100",
+          "amountDenominator": "1",
+          "currency": "USDT",
+          "payloadDigest": "89d99e3c2af0649aa4036f6173dce95bfbab6279ed0cfb394e33220a048a3413",
+          "evidenceComplete": true,
+          "attribution": "Resolved"
+        },
+        {
+          "recordId": "5bf69587-6ec9-45a3-b5dd-9d9daa7136c6",
+          "eventIdentity": "r33:2868807965b744202de5c97855dbd209:account:account-marker",
+          "source": "Account",
+          "category": "Adjustment",
+          "dimension": "AccountBalance",
+          "amountNumerator": "0",
+          "amountDenominator": "1",
+          "currency": "USDT",
+          "payloadDigest": "7e0a90ea90f1e61acc761fbb2a951d6203d8bfe76382865a810c1d4c24f20823",
+          "evidenceComplete": true,
+          "attribution": "Resolved"
+        },
+        {
+          "recordId": "ba326e0f-8918-4aff-a739-36f8ddbc8a61",
+          "eventIdentity": "r33:2868807965b744202de5c97855dbd209:costs:costs-marker",
+          "source": "Costs",
+          "category": "TradingFee",
+          "dimension": "TradingFee",
+          "amountNumerator": "0",
+          "amountDenominator": "1",
+          "currency": "USDT",
+          "payloadDigest": "07791aaa92d90cd76638ee5f558736962ab44d4ea23f5b6c0920b9a58321ac92",
+          "evidenceComplete": true,
+          "attribution": "Resolved"
+        },
+        {
+          "recordId": "acec9a5b-59f3-4d81-a238-c7ac66b2995e",
+          "eventIdentity": "r33:2868807965b744202de5c97855dbd209:history:history-marker",
+          "source": "History",
+          "category": "RealizedPnl",
+          "dimension": "RealizedPnl",
+          "amountNumerator": "0",
+          "amountDenominator": "1",
+          "currency": "USDT",
+          "payloadDigest": "52af1de499e9e4ee1353feebd108ca89af063d58144d9128085d5a850867727b",
+          "evidenceComplete": true,
+          "attribution": "Resolved"
+        },
+        {
+          "recordId": "d33b4e60-0232-4c44-a951-c18bd24ed1c2",
+          "eventIdentity": "r33:2868807965b744202de5c97855dbd209:position:position-marker",
+          "source": "Position",
+          "category": "Adjustment",
+          "dimension": "UnrealizedPnl",
+          "amountNumerator": "0",
+          "amountDenominator": "1",
+          "currency": "USDT",
+          "payloadDigest": "2afdc06f9e9d8eb846ba78f97120d7891f05339d2958159821e38944cc2a187d",
+          "evidenceComplete": true,
+          "attribution": "Resolved"
+        }
+      ],
+      "fillEvidence": [
+        {
+          "recordId": "19efde33-fdb7-4389-b8ae-7470227faf3e",
+          "eventIdentity": "dc019e0e9b577dc83f80d03b5cf268dc",
+          "source": "Fills",
+          "category": "Fill",
+          "dimension": "QuoteNotional",
+          "amountNumerator": "100",
+          "amountDenominator": "1",
+          "currency": "USDT",
+          "payloadDigest": "89d99e3c2af0649aa4036f6173dce95bfbab6279ed0cfb394e33220a048a3413",
+          "evidenceComplete": true,
+          "attribution": "Resolved"
+        }
+      ],
+      "settlementReceipts": [
+        {
+          "recordId": "ead613fa-b363-48cf-b40a-295660a7af11",
+          "settlementIdentity": "synthetic-r3.3:3a9253d1132c4050bf0c7588b01a1de4:2868807965b744202de5c97855dbd209",
+          "revision": 1,
+          "dealId": "fac09d59-dfab-4640-a8e7-3b7093213007",
+          "environment": "SYNTHETIC",
+          "receiptDigest": "35dc58628009324e5d77bbdd291e93923c05ddee7dec6139fe402428c7f627a1",
+          "inputEventDigest": "31af6025800f636e4b8d0dea97f63ac05d5a191de10a6c83ab94ea609243d491",
+          "coverageDigest": "c6ae247a54d9cc30e7d2f6fc88626d3de9952e2d0d4f016dc30b30e7ba63fa70",
+          "totalsJson": "{\"PendingOrderCommitment|USDT\":\"100/1\",\"QuoteNotional|USDT\":\"100/1\"}"
+        }
+      ],
+      "cReservationState": {
+        "capacity": {
+          "version": 2,
+          "reservedCount": 1,
+          "activeHolds": 1
+        },
+        "reservations": [
+          {
+            "operationId": "28688079-65b7-4420-2de5-c97855dbd209",
+            "intentId": "3a9253d1-132c-4050-bf0c-7588b01a1de4",
+            "clientOrderId": "r3.3-fac09d59dfab4640a8e73b7093213007-entry",
+            "requestDigest": "229d9f18293b278d15bf86bf168eec3136ac28a27c361f00d8d69e6010ced482",
+            "reservationId": "3a843c78-069e-4b03-8b96-f685369bec04",
+            "receiptId": "a761c2dc-2972-4843-b02d-d8108b19d4ae",
+            "amountNumerator": "100",
+            "amountDenominator": "1",
+            "amountDimension": "QUOTE_NOTIONAL",
+            "amountUnit": "USDT",
+            "initialStatus": "HELD",
+            "receiptDigest": "83a2eb22c6884ba9832262333cf8b4aa0b83c2f4c41b06c16a9c213916da56d8",
+            "currentStatus": "HELD",
+            "stateVersion": 1,
+            "lastDispositionReceiptId": null
+          }
+        ],
+        "dispositionReceipts": []
+      },
+      "cReservationStateStableAcrossRepeatedRestart": true,
+      "marker": ".4commas-r6-crash-after-coordinator-intent-persisted-24948.json",
+      "result": "PASS_AUTO_RECOVERED_IDEMPOTENTLY"
+    },
+    {
+      "boundary": "after-w5-projection",
+      "processTerminationObserved": true,
+      "restartHealth": "local-host-ready",
+      "recoveryState": "reconciled",
+      "recoveredCount": 1,
+      "completedCount": 1,
+      "unknownCount": 0,
+      "dealId": "eab9324d-fcfa-4aa8-955e-efa74e588a75",
+      "financialEventCount": 6,
+      "settlementCount": 1,
+      "durableOperations": [],
+      "coordinatorJournal": {
+        "scopeKey": "c824b0b42f4d40c38a46e337d88e181d|SYNTHETIC|BTCUSDT|2726e410a0154eff8b719b7165e8835c|eab9324dfcfa4aa8955eefa74e588a75|1|6bd117d9cf77bd7bef102543e6699761|1",
+        "schemaVersion": 1,
+        "stateVersion": 4,
+        "snapshotSha256": "1744603D83918DBBDE6FBACCD89C39612CDE5BE1A5F0BC9F217B9C1B455FFBC6",
+        "complete": true,
+        "version": 4,
+        "sequence": 3,
+        "intents": [
+          {
+            "intentId": "ace00fad-6da1-4d8f-b487-918ef4b6d288",
+            "dealId": "eab9324d-fcfa-4aa8-955e-efa74e588a75",
+            "idempotencyKey": "r3.3-eab9324dfcfa4aa8955eefa74e588a75-entry",
+            "requestedAmount": 1,
+            "amountUnit": 1,
+            "state": 4,
+            "sequence": 3,
+            "aggregateVersion": 4,
+            "executedQuantity": 1,
+            "remainingQuantity": 0
+          }
+        ],
+        "fills": [
+          {
+            "eventId": "0aa1bd65-23b1-accd-a53c-c4955ed5823c",
+            "sequence": 3,
+            "intentId": "ace00fad-6da1-4d8f-b487-918ef4b6d288",
+            "venueFillId": "synthetic-venue-fill:0aa1bd6523b1accda53cc4955ed5823c",
+            "quantity": 1,
+            "quantityUnit": 1,
+            "price": 100,
+            "filledAtUtc": "2026-12-16T15:34:18.9228691+03:30",
+            "orderTerminalAfterFill": true
+          }
+        ],
+        "acknowledgements": [
+          {
+            "eventId": "fef997a3-c30c-409f-fe3b-9265debc4254",
+            "intentId": "ace00fad-6da1-4d8f-b487-918ef4b6d288",
+            "evidenceId": "synthetic-venue-ack:fef997a3c30c409ffe3b9265debc4254",
+            "source": 2,
+            "sequence": 2,
+            "observedAtUtc": "2026-12-16T15:34:18.8901521+03:30",
+            "expectedVersion": 2
+          }
+        ],
+        "exposureQuantity": 1,
+        "exposureKnown": true,
+        "quarantined": false,
+        "quarantineReason": null
+      },
+      "financialEvents": [
+        {
+          "recordId": "0a814e77-35b5-4c1b-ab42-f07c82558e85",
+          "eventIdentity": "0aa1bd6523b1accda53cc4955ed5823c",
+          "source": "Fills",
+          "category": "Fill",
+          "dimension": "QuoteNotional",
+          "amountNumerator": "100",
+          "amountDenominator": "1",
+          "currency": "USDT",
+          "payloadDigest": "b99eccf48d3f95a2da3c9b49e1722a52fa9791608850611dc751969c30c10b30",
+          "evidenceComplete": true,
+          "attribution": "Resolved"
+        },
+        {
+          "recordId": "e86c6915-8dd9-46e5-84e0-061c7f256b46",
+          "eventIdentity": "fef997a3c30c409ffe3b9265debc4254",
+          "source": "Orders",
+          "category": "Adjustment",
+          "dimension": "PendingOrderCommitment",
+          "amountNumerator": "100",
+          "amountDenominator": "1",
+          "currency": "USDT",
+          "payloadDigest": "d2a57971454ab2a65a80c8ce26d543facd1930f8230d33a754d7d13c7050e351",
+          "evidenceComplete": true,
+          "attribution": "Resolved"
+        },
+        {
+          "recordId": "4f07f371-87b0-4ced-a2b8-0a8af0e32f6a",
+          "eventIdentity": "r33:3d7b433ba74c9c15e9feeb1f13e8626e:account:account-marker",
+          "source": "Account",
+          "category": "Adjustment",
+          "dimension": "AccountBalance",
+          "amountNumerator": "0",
+          "amountDenominator": "1",
+          "currency": "USDT",
+          "payloadDigest": "b67998347bfc59926b8ebafb0b5800d733de8407476f940a86326d98b60c69f4",
+          "evidenceComplete": true,
+          "attribution": "Resolved"
+        },
+        {
+          "recordId": "85ff972a-233d-44b1-b1db-926c48260573",
+          "eventIdentity": "r33:3d7b433ba74c9c15e9feeb1f13e8626e:costs:costs-marker",
+          "source": "Costs",
+          "category": "TradingFee",
+          "dimension": "TradingFee",
+          "amountNumerator": "0",
+          "amountDenominator": "1",
+          "currency": "USDT",
+          "payloadDigest": "3abab06859f8597b9436017613882b54cee8604eeaa9aa8abfca48199d7e9bfc",
+          "evidenceComplete": true,
+          "attribution": "Resolved"
+        },
+        {
+          "recordId": "ffb753e7-144b-4a5d-bb18-355f089f34ec",
+          "eventIdentity": "r33:3d7b433ba74c9c15e9feeb1f13e8626e:history:history-marker",
+          "source": "History",
+          "category": "RealizedPnl",
+          "dimension": "RealizedPnl",
+          "amountNumerator": "0",
+          "amountDenominator": "1",
+          "currency": "USDT",
+          "payloadDigest": "b46afc805b40a9e48beda6e274aa0a755c4a96e8e549366664c09fb5976d201f",
+          "evidenceComplete": true,
+          "attribution": "Resolved"
+        },
+        {
+          "recordId": "7f777ad8-faf9-4e1d-ad1d-11e39ed794de",
+          "eventIdentity": "r33:3d7b433ba74c9c15e9feeb1f13e8626e:position:position-marker",
+          "source": "Position",
+          "category": "Adjustment",
+          "dimension": "UnrealizedPnl",
+          "amountNumerator": "0",
+          "amountDenominator": "1",
+          "currency": "USDT",
+          "payloadDigest": "931f4506f0a3875c78834b4bc410478e57fdbba9b6af8d73b0c6a685545e8a3c",
+          "evidenceComplete": true,
+          "attribution": "Resolved"
+        }
+      ],
+      "fillEvidence": [
+        {
+          "recordId": "0a814e77-35b5-4c1b-ab42-f07c82558e85",
+          "eventIdentity": "0aa1bd6523b1accda53cc4955ed5823c",
+          "source": "Fills",
+          "category": "Fill",
+          "dimension": "QuoteNotional",
+          "amountNumerator": "100",
+          "amountDenominator": "1",
+          "currency": "USDT",
+          "payloadDigest": "b99eccf48d3f95a2da3c9b49e1722a52fa9791608850611dc751969c30c10b30",
+          "evidenceComplete": true,
+          "attribution": "Resolved"
+        }
+      ],
+      "settlementReceipts": [
+        {
+          "recordId": "fa16f924-69de-4025-9942-8a9acb170751",
+          "settlementIdentity": "synthetic-r3.3:ace00fad6da14d8fb487918ef4b6d288:3d7b433ba74c9c15e9feeb1f13e8626e",
+          "revision": 1,
+          "dealId": "eab9324d-fcfa-4aa8-955e-efa74e588a75",
+          "environment": "SYNTHETIC",
+          "receiptDigest": "799c866dc01250a333ddad996a3e898059afcca06eece94289d3a0dae6dae7cb",
+          "inputEventDigest": "433e5586669b524c7610c9c9b14fa5dbfa7ea8c8f9b043376da54684dd9ef46d",
+          "coverageDigest": "121c25328b3c81306c5dd883a4e56263c4533347ad5fe9ee37c68a85db96216e",
+          "totalsJson": "{\"PendingOrderCommitment|USDT\":\"100/1\",\"QuoteNotional|USDT\":\"100/1\"}"
+        }
+      ],
+      "cReservationState": {
+        "capacity": {
+          "version": 2,
+          "reservedCount": 1,
+          "activeHolds": 1
+        },
+        "reservations": [
+          {
+            "operationId": "3d7b433b-a74c-9c15-e9fe-eb1f13e8626e",
+            "intentId": "ace00fad-6da1-4d8f-b487-918ef4b6d288",
+            "clientOrderId": "r3.3-eab9324dfcfa4aa8955eefa74e588a75-entry",
+            "requestDigest": "60af505688565d0d53eef9b109b1c104ba1c5d3c8a8e2fc2e598565c59537e04",
+            "reservationId": "0f40c739-59ff-4394-866f-00b4e1ad9105",
+            "receiptId": "2854d83e-13b0-4b9a-b712-01ea25a22509",
+            "amountNumerator": "100",
+            "amountDenominator": "1",
+            "amountDimension": "QUOTE_NOTIONAL",
+            "amountUnit": "USDT",
+            "initialStatus": "HELD",
+            "receiptDigest": "ab41517536c4f6d7321e6e51a4ad64988affb8f7870c9857c63209a7e2bb41a8",
+            "currentStatus": "HELD",
+            "stateVersion": 1,
+            "lastDispositionReceiptId": null
+          }
+        ],
+        "dispositionReceipts": []
+      },
+      "cReservationStateStableAcrossRepeatedRestart": true,
+      "marker": ".4commas-r6-crash-after-w5-projection-10388.json",
+      "result": "PASS_AUTO_RECOVERED_IDEMPOTENTLY"
+    },
+    {
+      "boundary": "after-w5-operation-prepared",
+      "processTerminationObserved": true,
+      "restartHealth": "local-host-degraded",
+      "recoveryState": "reconciled-with-holds",
+      "recoveredCount": 0,
+      "completedCount": 0,
+      "unknownCount": 1,
+      "dealId": "86448a4c-f5b7-4c5b-aa25-170c1dff1f8b",
+      "financialEventCount": 0,
+      "settlementCount": 0,
+      "durableOperations": [],
+      "coordinatorJournal": {
+        "scopeKey": "c824b0b42f4d40c38a46e337d88e181d|SYNTHETIC|BTCUSDT|954f087f8c2841bdaa82792277526288|86448a4cf5b74c5baa25170c1dff1f8b|1|7200f8605a43999f7625480c4c8a4036|1",
+        "schemaVersion": 1,
+        "stateVersion": 1,
+        "snapshotSha256": "0DDF8C0CE863697E1380D1E7338FAFB8CD206AF85C49A9F6DF5DE1A85A889981",
+        "complete": true,
+        "version": 1,
+        "sequence": 1,
+        "intents": [
+          {
+            "intentId": "d9713f01-f4ad-4bf7-b6ae-adff2d229b69",
+            "dealId": "86448a4c-f5b7-4c5b-aa25-170c1dff1f8b",
+            "idempotencyKey": "r3.3-86448a4cf5b74c5baa25170c1dff1f8b-entry",
+            "requestedAmount": 1,
+            "amountUnit": 1,
+            "state": 0,
+            "sequence": 1,
+            "aggregateVersion": 1,
+            "executedQuantity": 0,
+            "remainingQuantity": 1
+          }
+        ],
+        "fills": [],
+        "acknowledgements": [],
+        "exposureQuantity": 0,
+        "exposureKnown": true,
+        "quarantined": false,
+        "quarantineReason": null
+      },
+      "financialEvents": [],
+      "fillEvidence": [],
+      "settlementReceipts": [],
+      "cReservationState": {
+        "capacity": {
+          "version": 1,
+          "reservedCount": 0,
+          "activeHolds": 0
+        },
+        "reservations": [],
+        "dispositionReceipts": []
+      },
+      "cReservationStateStableAcrossRepeatedRestart": true,
+      "marker": ".4commas-r6-crash-after-w5-operation-prepared-19848.json",
+      "result": "PASS_UNKNOWN_HELD"
+    },
+    {
+      "boundary": "after-c-reservation-persisted",
+      "processTerminationObserved": true,
+      "restartHealth": "local-host-ready",
+      "recoveryState": "reconciled",
+      "recoveredCount": 1,
+      "completedCount": 1,
+      "unknownCount": 0,
+      "dealId": "7c805d5f-1b96-4f07-9b6d-37e3b841459e",
+      "financialEventCount": 6,
+      "settlementCount": 1,
+      "durableOperations": [],
+      "coordinatorJournal": {
+        "scopeKey": "c824b0b42f4d40c38a46e337d88e181d|SYNTHETIC|BTCUSDT|f85b092075bd4de896627a6e9328c5e5|7c805d5f1b964f079b6d37e3b841459e|1|d4b2d6eadeb004121ed52d129912cd6e|1",
+        "schemaVersion": 1,
+        "stateVersion": 4,
+        "snapshotSha256": "6DBFA6479DF8D94D0AADE002858573E0BF6F4D098F759839735C7C6817063CD7",
+        "complete": true,
+        "version": 4,
+        "sequence": 3,
+        "intents": [
+          {
+            "intentId": "5af0fcfe-2fbf-4afd-afbc-06270566b08b",
+            "dealId": "7c805d5f-1b96-4f07-9b6d-37e3b841459e",
+            "idempotencyKey": "r3.3-7c805d5f1b964f079b6d37e3b841459e-entry",
+            "requestedAmount": 1,
+            "amountUnit": 1,
+            "state": 4,
+            "sequence": 3,
+            "aggregateVersion": 4,
+            "executedQuantity": 1,
+            "remainingQuantity": 0
+          }
+        ],
+        "fills": [
+          {
+            "eventId": "ccdd89e2-2b00-e95a-3620-32b9cc806aee",
+            "sequence": 3,
+            "intentId": "5af0fcfe-2fbf-4afd-afbc-06270566b08b",
+            "venueFillId": "synthetic-venue-fill:ccdd89e22b00e95a362032b9cc806aee",
+            "quantity": 1,
+            "quantityUnit": 1,
+            "price": 100,
+            "filledAtUtc": "2026-12-16T15:34:47.9859688+03:30",
+            "orderTerminalAfterFill": true
+          }
+        ],
+        "acknowledgements": [
+          {
+            "eventId": "1bc39c08-f360-0005-fb03-d4f9c4251e24",
+            "intentId": "5af0fcfe-2fbf-4afd-afbc-06270566b08b",
+            "evidenceId": "synthetic-venue-ack:1bc39c08f3600005fb03d4f9c4251e24",
+            "source": 2,
+            "sequence": 2,
+            "observedAtUtc": "2026-12-16T15:34:47.9451291+03:30",
+            "expectedVersion": 2
+          }
+        ],
+        "exposureQuantity": 1,
+        "exposureKnown": true,
+        "quarantined": false,
+        "quarantineReason": null
+      },
+      "financialEvents": [
+        {
+          "recordId": "2e21f87f-9aa0-452a-a25c-c1352fd3f7bd",
+          "eventIdentity": "1bc39c08f3600005fb03d4f9c4251e24",
+          "source": "Orders",
+          "category": "Adjustment",
+          "dimension": "PendingOrderCommitment",
+          "amountNumerator": "100",
+          "amountDenominator": "1",
+          "currency": "USDT",
+          "payloadDigest": "e1f195a97eb9b770ef2be01c87ebc92dbe6c7ae293915de9851899bdac30b1c6",
+          "evidenceComplete": true,
+          "attribution": "Resolved"
+        },
+        {
+          "recordId": "6e15c337-63fd-4ff2-90e0-7ec0ee5b3299",
+          "eventIdentity": "ccdd89e22b00e95a362032b9cc806aee",
+          "source": "Fills",
+          "category": "Fill",
+          "dimension": "QuoteNotional",
+          "amountNumerator": "100",
+          "amountDenominator": "1",
+          "currency": "USDT",
+          "payloadDigest": "e94a3bf4700ca79608ea7954afa320725499972440901600a52d929fadde9180",
+          "evidenceComplete": true,
+          "attribution": "Resolved"
+        },
+        {
+          "recordId": "7a36a795-0389-42f1-b83e-afabb1f74b2f",
+          "eventIdentity": "r33:10d65698012c91975f6503ea83c9f5a6:account:account-marker",
+          "source": "Account",
+          "category": "Adjustment",
+          "dimension": "AccountBalance",
+          "amountNumerator": "0",
+          "amountDenominator": "1",
+          "currency": "USDT",
+          "payloadDigest": "091d5cf72bb2531db79817808323823f7088b25474cc9b1bcb865ed3a4d4a92d",
+          "evidenceComplete": true,
+          "attribution": "Resolved"
+        },
+        {
+          "recordId": "fd01b94d-54f9-45f8-bf3e-d940794d6f9c",
+          "eventIdentity": "r33:10d65698012c91975f6503ea83c9f5a6:costs:costs-marker",
+          "source": "Costs",
+          "category": "TradingFee",
+          "dimension": "TradingFee",
+          "amountNumerator": "0",
+          "amountDenominator": "1",
+          "currency": "USDT",
+          "payloadDigest": "f323305a1fe67db5c60ef8f086e01a7260a15d110b7cbaa11574470899f7dc76",
+          "evidenceComplete": true,
+          "attribution": "Resolved"
+        },
+        {
+          "recordId": "0fd67376-3219-4bd6-9d80-4b9db34b02fd",
+          "eventIdentity": "r33:10d65698012c91975f6503ea83c9f5a6:history:history-marker",
+          "source": "History",
+          "category": "RealizedPnl",
+          "dimension": "RealizedPnl",
+          "amountNumerator": "0",
+          "amountDenominator": "1",
+          "currency": "USDT",
+          "payloadDigest": "c4d9990da1449e272154e4e2fa1ecfbd9c6e46c743a33eefaae697034096c890",
+          "evidenceComplete": true,
+          "attribution": "Resolved"
+        },
+        {
+          "recordId": "a5acea7f-87fb-438d-8e45-c0acfe9ac5e1",
+          "eventIdentity": "r33:10d65698012c91975f6503ea83c9f5a6:position:position-marker",
+          "source": "Position",
+          "category": "Adjustment",
+          "dimension": "UnrealizedPnl",
+          "amountNumerator": "0",
+          "amountDenominator": "1",
+          "currency": "USDT",
+          "payloadDigest": "c08b9cfc68e6c7464e5ea3f499d2da1e507623716c00a5d0b03bcc63d1fa7d88",
+          "evidenceComplete": true,
+          "attribution": "Resolved"
+        }
+      ],
+      "fillEvidence": [
+        {
+          "recordId": "6e15c337-63fd-4ff2-90e0-7ec0ee5b3299",
+          "eventIdentity": "ccdd89e22b00e95a362032b9cc806aee",
+          "source": "Fills",
+          "category": "Fill",
+          "dimension": "QuoteNotional",
+          "amountNumerator": "100",
+          "amountDenominator": "1",
+          "currency": "USDT",
+          "payloadDigest": "e94a3bf4700ca79608ea7954afa320725499972440901600a52d929fadde9180",
+          "evidenceComplete": true,
+          "attribution": "Resolved"
+        }
+      ],
+      "settlementReceipts": [
+        {
+          "recordId": "1fb1da22-2a24-4856-9cee-56f0aac2d9a1",
+          "settlementIdentity": "synthetic-r3.3:5af0fcfe2fbf4afdafbc06270566b08b:10d65698012c91975f6503ea83c9f5a6",
+          "revision": 1,
+          "dealId": "7c805d5f-1b96-4f07-9b6d-37e3b841459e",
+          "environment": "SYNTHETIC",
+          "receiptDigest": "a96b1be6080c009665079efa9cfd829f0d333a8a8bb38fafd26e3242fa3853c6",
+          "inputEventDigest": "dcd1581618533389e09bf4fe86ddf6460e9ff0c5399e9672bd03e7ac1242453a",
+          "coverageDigest": "d8b9208fe82b63eeca3495f65a9e9f846749689c93230cf65ac8242df066d1dc",
+          "totalsJson": "{\"PendingOrderCommitment|USDT\":\"100/1\",\"QuoteNotional|USDT\":\"100/1\"}"
+        }
+      ],
+      "cReservationState": {
+        "capacity": {
+          "version": 2,
+          "reservedCount": 1,
+          "activeHolds": 1
+        },
+        "reservations": [
+          {
+            "operationId": "10d65698-012c-9197-5f65-03ea83c9f5a6",
+            "intentId": "5af0fcfe-2fbf-4afd-afbc-06270566b08b",
+            "clientOrderId": "r3.3-7c805d5f1b964f079b6d37e3b841459e-entry",
+            "requestDigest": "49012d33e95f6f95b8592ee7ca233a78a674589bd7a889e8f5c7353ceac4e915",
+            "reservationId": "06ac726d-d4fe-44a7-8d91-3d366a6c001a",
+            "receiptId": "ca78eed1-0e12-4d9f-a0a9-a117a8df475f",
+            "amountNumerator": "100",
+            "amountDenominator": "1",
+            "amountDimension": "QUOTE_NOTIONAL",
+            "amountUnit": "USDT",
+            "initialStatus": "HELD",
+            "receiptDigest": "bd4b5646ff037522110ab6be84d2743df5126e6bdfd55666f21874a22e0628ec",
+            "currentStatus": "HELD",
+            "stateVersion": 1,
+            "lastDispositionReceiptId": null
+          }
+        ],
+        "dispositionReceipts": []
+      },
+      "cReservationStateStableAcrossRepeatedRestart": true,
+      "marker": ".4commas-r6-crash-after-c-reservation-persisted-26000.json",
+      "result": "PASS_AUTO_RECOVERED_IDEMPOTENTLY"
+    },
+    {
+      "boundary": "after-dispatch-claim-unknown",
+      "processTerminationObserved": true,
+      "restartHealth": "local-host-degraded",
+      "recoveryState": "reconciled-with-holds",
+      "recoveredCount": 0,
+      "completedCount": 0,
+      "unknownCount": 1,
+      "dealId": "b21b6931-857c-4709-bd4c-091afc494d46",
+      "financialEventCount": 0,
+      "settlementCount": 0,
+      "durableOperations": [],
+      "coordinatorJournal": {
+        "scopeKey": "c824b0b42f4d40c38a46e337d88e181d|SYNTHETIC|BTCUSDT|9086a25f611e41bfa32e88afd49f5862|b21b6931857c4709bd4c091afc494d46|1|db09cc891d57ddbaf1b871ca06dc3ff5|1",
+        "schemaVersion": 1,
+        "stateVersion": 2,
+        "snapshotSha256": "3BC32411DDCE713FC5C624C6325061A6D7BA1CD1F5C2F7C56593043CC903772E",
+        "complete": true,
+        "version": 2,
+        "sequence": 1,
+        "intents": [
+          {
+            "intentId": "fafc81fc-033f-414f-9cd0-53a0029f206f",
+            "dealId": "b21b6931-857c-4709-bd4c-091afc494d46",
+            "idempotencyKey": "r3.3-b21b6931857c4709bd4c091afc494d46-entry",
+            "requestedAmount": 1,
+            "amountUnit": 1,
+            "state": 1,
+            "sequence": 1,
+            "aggregateVersion": 2,
+            "executedQuantity": 0,
+            "remainingQuantity": 1
+          }
+        ],
+        "fills": [],
+        "acknowledgements": [],
+        "exposureQuantity": 0,
+        "exposureKnown": true,
+        "quarantined": false,
+        "quarantineReason": null
+      },
+      "financialEvents": [],
+      "fillEvidence": [],
+      "settlementReceipts": [],
+      "cReservationState": {
+        "capacity": {
+          "version": 2,
+          "reservedCount": 1,
+          "activeHolds": 1
+        },
+        "reservations": [
+          {
+            "operationId": "c1e04aa4-86a7-e3c4-523f-8e67978421e1",
+            "intentId": "fafc81fc-033f-414f-9cd0-53a0029f206f",
+            "clientOrderId": "r3.3-b21b6931857c4709bd4c091afc494d46-entry",
+            "requestDigest": "6b1a1ad1c20ccc7a8bf783ad11d5318186fc4eeb92f155c58ee29892b66c4703",
+            "reservationId": "c2bbde5e-0384-40bd-88ce-2aea8f0f8730",
+            "receiptId": "d63a43a4-e401-4777-8019-ae356395b64e",
+            "amountNumerator": "100",
+            "amountDenominator": "1",
+            "amountDimension": "QUOTE_NOTIONAL",
+            "amountUnit": "USDT",
+            "initialStatus": "HELD",
+            "receiptDigest": "4c0e8e58defb3a9bd35f8a9cd2739a0a863a885fb4c5f203efeb299a2f102dab",
+            "currentStatus": "HELD",
+            "stateVersion": 1,
+            "lastDispositionReceiptId": null
+          }
+        ],
+        "dispositionReceipts": []
+      },
+      "cReservationStateStableAcrossRepeatedRestart": true,
+      "marker": ".4commas-r6-crash-after-dispatch-claim-unknown-11568.json",
+      "result": "PASS_UNKNOWN_HELD"
+    },
+    {
+      "boundary": "after-acknowledgement-persisted",
+      "processTerminationObserved": true,
+      "restartHealth": "local-host-ready",
+      "recoveryState": "reconciled",
+      "recoveredCount": 1,
+      "completedCount": 1,
+      "unknownCount": 0,
+      "dealId": "4a36858e-4c64-4079-adc2-9531c5c5c211",
+      "financialEventCount": 6,
+      "settlementCount": 1,
+      "durableOperations": [],
+      "coordinatorJournal": {
+        "scopeKey": "c824b0b42f4d40c38a46e337d88e181d|SYNTHETIC|BTCUSDT|050c16f98f16451ba74252e8d83da123|4a36858e4c644079adc29531c5c5c211|1|a4f9d90861f2dcc025a3c6f1a32b477d|1",
+        "schemaVersion": 1,
+        "stateVersion": 4,
+        "snapshotSha256": "00BBFFF7437E75E57705749FE7BD876A1F13EF2D8760A015D17048BCBD31E837",
+        "complete": true,
+        "version": 4,
+        "sequence": 3,
+        "intents": [
+          {
+            "intentId": "0725b8df-6d60-4445-a9a3-7627ff722767",
+            "dealId": "4a36858e-4c64-4079-adc2-9531c5c5c211",
+            "idempotencyKey": "r3.3-4a36858e4c644079adc29531c5c5c211-entry",
+            "requestedAmount": 1,
+            "amountUnit": 1,
+            "state": 4,
+            "sequence": 3,
+            "aggregateVersion": 4,
+            "executedQuantity": 1,
+            "remainingQuantity": 0
+          }
+        ],
+        "fills": [
+          {
+            "eventId": "bec3a947-5ec3-77b0-3900-830efc3b21d2",
+            "sequence": 3,
+            "intentId": "0725b8df-6d60-4445-a9a3-7627ff722767",
+            "venueFillId": "synthetic-venue-fill:bec3a9475ec377b03900830efc3b21d2",
+            "quantity": 1,
+            "quantityUnit": 1,
+            "price": 100,
+            "filledAtUtc": "2026-12-16T15:35:12.3538728+03:30",
+            "orderTerminalAfterFill": true
+          }
+        ],
+        "acknowledgements": [
+          {
+            "eventId": "d344914d-4655-fb89-b4b0-4ffaeffc925a",
+            "intentId": "0725b8df-6d60-4445-a9a3-7627ff722767",
+            "evidenceId": "synthetic-venue-ack:d344914d4655fb89b4b04ffaeffc925a",
+            "source": 2,
+            "sequence": 2,
+            "observedAtUtc": "2026-12-16T15:35:10.057227+03:30",
+            "expectedVersion": 2
+          }
+        ],
+        "exposureQuantity": 1,
+        "exposureKnown": true,
+        "quarantined": false,
+        "quarantineReason": null
+      },
+      "financialEvents": [
+        {
+          "recordId": "5f722abb-8bf7-4988-85d0-4ac0c25b8038",
+          "eventIdentity": "bec3a9475ec377b03900830efc3b21d2",
+          "source": "Fills",
+          "category": "Fill",
+          "dimension": "QuoteNotional",
+          "amountNumerator": "100",
+          "amountDenominator": "1",
+          "currency": "USDT",
+          "payloadDigest": "e5560750965e5645cd8a23f2197adc7a2ef706270bb259c151b27d485b0b7578",
+          "evidenceComplete": true,
+          "attribution": "Resolved"
+        },
+        {
+          "recordId": "25d4cf8b-576e-43b1-95b7-03b1c967cf22",
+          "eventIdentity": "d344914d4655fb89b4b04ffaeffc925a",
+          "source": "Orders",
+          "category": "Adjustment",
+          "dimension": "PendingOrderCommitment",
+          "amountNumerator": "100",
+          "amountDenominator": "1",
+          "currency": "USDT",
+          "payloadDigest": "c800837d1041b60af5d85e63cfb261f88c8914b5ef96e50f9d6a9059ceb734c2",
+          "evidenceComplete": true,
+          "attribution": "Resolved"
+        },
+        {
+          "recordId": "b463e1bf-766c-456c-8954-1777a0a2a769",
+          "eventIdentity": "r33:c996a5bbcb0da8881e10270a65d62bca:account:account-marker",
+          "source": "Account",
+          "category": "Adjustment",
+          "dimension": "AccountBalance",
+          "amountNumerator": "0",
+          "amountDenominator": "1",
+          "currency": "USDT",
+          "payloadDigest": "23792b6659e4ce7220df18642b7f37936f91d6e3718e4db02153155b52d8de91",
+          "evidenceComplete": true,
+          "attribution": "Resolved"
+        },
+        {
+          "recordId": "48cf9b98-6d84-4d60-9080-200c1dbe91f9",
+          "eventIdentity": "r33:c996a5bbcb0da8881e10270a65d62bca:costs:costs-marker",
+          "source": "Costs",
+          "category": "TradingFee",
+          "dimension": "TradingFee",
+          "amountNumerator": "0",
+          "amountDenominator": "1",
+          "currency": "USDT",
+          "payloadDigest": "8997098708ef3cdddf9b35ea91965d809fbffb624a14621b567362a053d8f6fe",
+          "evidenceComplete": true,
+          "attribution": "Resolved"
+        },
+        {
+          "recordId": "4ddc881c-3857-441a-ba3f-2f723827cb2a",
+          "eventIdentity": "r33:c996a5bbcb0da8881e10270a65d62bca:history:history-marker",
+          "source": "History",
+          "category": "RealizedPnl",
+          "dimension": "RealizedPnl",
+          "amountNumerator": "0",
+          "amountDenominator": "1",
+          "currency": "USDT",
+          "payloadDigest": "723345a7c4af18cf71b4da8a6ff5658030b2ac8b341307d1a8c4bfb83f91b55b",
+          "evidenceComplete": true,
+          "attribution": "Resolved"
+        },
+        {
+          "recordId": "2478d19a-f808-46cf-8b93-94750be15d94",
+          "eventIdentity": "r33:c996a5bbcb0da8881e10270a65d62bca:position:position-marker",
+          "source": "Position",
+          "category": "Adjustment",
+          "dimension": "UnrealizedPnl",
+          "amountNumerator": "0",
+          "amountDenominator": "1",
+          "currency": "USDT",
+          "payloadDigest": "774bc961fb32c49fdfe9eec2f1b3d8711ccb1af981eb8d944bc0dde90eb3e183",
+          "evidenceComplete": true,
+          "attribution": "Resolved"
+        }
+      ],
+      "fillEvidence": [
+        {
+          "recordId": "5f722abb-8bf7-4988-85d0-4ac0c25b8038",
+          "eventIdentity": "bec3a9475ec377b03900830efc3b21d2",
+          "source": "Fills",
+          "category": "Fill",
+          "dimension": "QuoteNotional",
+          "amountNumerator": "100",
+          "amountDenominator": "1",
+          "currency": "USDT",
+          "payloadDigest": "e5560750965e5645cd8a23f2197adc7a2ef706270bb259c151b27d485b0b7578",
+          "evidenceComplete": true,
+          "attribution": "Resolved"
+        }
+      ],
+      "settlementReceipts": [
+        {
+          "recordId": "f8b55425-30cc-49c8-bff4-6859be3ef2a1",
+          "settlementIdentity": "synthetic-r3.3:0725b8df6d604445a9a37627ff722767:c996a5bbcb0da8881e10270a65d62bca",
+          "revision": 1,
+          "dealId": "4a36858e-4c64-4079-adc2-9531c5c5c211",
+          "environment": "SYNTHETIC",
+          "receiptDigest": "db71f8ac1d59634befc63f827f190a81654ca622e85351415982992fecc2e027",
+          "inputEventDigest": "d4c6baa8fdd245b6103f2944d0ba6db56529eef9e593716e539ab5ef48880de2",
+          "coverageDigest": "b9a815e28acac03eeded759d68f1f905b6fc6c0e0076130904f1af880506cf3c",
+          "totalsJson": "{\"PendingOrderCommitment|USDT\":\"100/1\",\"QuoteNotional|USDT\":\"100/1\"}"
+        }
+      ],
+      "cReservationState": {
+        "capacity": {
+          "version": 2,
+          "reservedCount": 1,
+          "activeHolds": 1
+        },
+        "reservations": [
+          {
+            "operationId": "c996a5bb-cb0d-a888-1e10-270a65d62bca",
+            "intentId": "0725b8df-6d60-4445-a9a3-7627ff722767",
+            "clientOrderId": "r3.3-4a36858e4c644079adc29531c5c5c211-entry",
+            "requestDigest": "a40197362d65340da3a599f7dcdb83a17454ebfd2dee5d8a13fcc4dee3b627b2",
+            "reservationId": "8e6bb7f7-e2be-4ee6-b15b-cad3bd6485c6",
+            "receiptId": "798bfc71-9d4a-4079-98db-d52e2d042d0f",
+            "amountNumerator": "100",
+            "amountDenominator": "1",
+            "amountDimension": "QUOTE_NOTIONAL",
+            "amountUnit": "USDT",
+            "initialStatus": "HELD",
+            "receiptDigest": "e8fdc39c1072a5e3069e2a16a3037ef5a1246d14c1842b362a57cc19a6cf05f5",
+            "currentStatus": "HELD",
+            "stateVersion": 1,
+            "lastDispositionReceiptId": null
+          }
+        ],
+        "dispositionReceipts": []
+      },
+      "cReservationStateStableAcrossRepeatedRestart": true,
+      "marker": ".4commas-r6-crash-after-acknowledgement-persisted-24448.json",
+      "result": "PASS_AUTO_RECOVERED_IDEMPOTENTLY"
+    },
+    {
+      "boundary": "after-fill-persisted",
+      "processTerminationObserved": true,
+      "restartHealth": "local-host-ready",
+      "recoveryState": "reconciled",
+      "recoveredCount": 1,
+      "completedCount": 1,
+      "unknownCount": 0,
+      "dealId": "ac3a2f35-deca-41a2-8962-20b5b4fa670b",
+      "financialEventCount": 6,
+      "settlementCount": 1,
+      "durableOperations": [],
+      "coordinatorJournal": {
+        "scopeKey": "c824b0b42f4d40c38a46e337d88e181d|SYNTHETIC|BTCUSDT|fe9942244b7340a0bac182e2d85c4b64|ac3a2f35deca41a2896220b5b4fa670b|1|13bd98496aef483a69c1e259096c2000|1",
+        "schemaVersion": 1,
+        "stateVersion": 4,
+        "snapshotSha256": "004B4C25D80BF29CB6AF271D337AFADC7E8C360552DC1FF91D598B5AD27F5970",
+        "complete": true,
+        "version": 4,
+        "sequence": 3,
+        "intents": [
+          {
+            "intentId": "ef7d92cc-c6f1-49bd-b375-58f0bb4a80d1",
+            "dealId": "ac3a2f35-deca-41a2-8962-20b5b4fa670b",
+            "idempotencyKey": "r3.3-ac3a2f35deca41a2896220b5b4fa670b-entry",
+            "requestedAmount": 1,
+            "amountUnit": 1,
+            "state": 4,
+            "sequence": 3,
+            "aggregateVersion": 4,
+            "executedQuantity": 1,
+            "remainingQuantity": 0
+          }
+        ],
+        "fills": [
+          {
+            "eventId": "f642bca6-c80b-ad0a-860c-83c4a0a297ad",
+            "sequence": 3,
+            "intentId": "ef7d92cc-c6f1-49bd-b375-58f0bb4a80d1",
+            "venueFillId": "synthetic-venue-fill:f642bca6c80bad0a860c83c4a0a297ad",
+            "quantity": 1,
+            "quantityUnit": 1,
+            "price": 100,
+            "filledAtUtc": "2026-12-16T15:35:25.3268162+03:30",
+            "orderTerminalAfterFill": true
+          }
+        ],
+        "acknowledgements": [
+          {
+            "eventId": "84c8334c-6668-cb40-03de-54f188e2d3c1",
+            "intentId": "ef7d92cc-c6f1-49bd-b375-58f0bb4a80d1",
+            "evidenceId": "synthetic-venue-ack:84c8334c6668cb4003de54f188e2d3c1",
+            "source": 2,
+            "sequence": 2,
+            "observedAtUtc": "2026-12-16T15:35:25.2911276+03:30",
+            "expectedVersion": 2
+          }
+        ],
+        "exposureQuantity": 1,
+        "exposureKnown": true,
+        "quarantined": false,
+        "quarantineReason": null
+      },
+      "financialEvents": [
+        {
+          "recordId": "e889d92c-6fbe-4c7a-a6fa-280157e1f4b6",
+          "eventIdentity": "84c8334c6668cb4003de54f188e2d3c1",
+          "source": "Orders",
+          "category": "Adjustment",
+          "dimension": "PendingOrderCommitment",
+          "amountNumerator": "100",
+          "amountDenominator": "1",
+          "currency": "USDT",
+          "payloadDigest": "1a5eb2cbd8b00313da401f0a5a959879f32491e35483c86d0e7d584848da85d7",
+          "evidenceComplete": true,
+          "attribution": "Resolved"
+        },
+        {
+          "recordId": "dc61a7cd-bf89-4023-a92d-9343dd053100",
+          "eventIdentity": "f642bca6c80bad0a860c83c4a0a297ad",
+          "source": "Fills",
+          "category": "Fill",
+          "dimension": "QuoteNotional",
+          "amountNumerator": "100",
+          "amountDenominator": "1",
+          "currency": "USDT",
+          "payloadDigest": "edea90738e36eda0370d30ac9087871c926b89fb9be13424f9025f241c15aeca",
+          "evidenceComplete": true,
+          "attribution": "Resolved"
+        },
+        {
+          "recordId": "b9247375-9876-4a85-a0a2-a35476505925",
+          "eventIdentity": "r33:90b1d67fe76ae27e0a00df571cf43865:account:account-marker",
+          "source": "Account",
+          "category": "Adjustment",
+          "dimension": "AccountBalance",
+          "amountNumerator": "0",
+          "amountDenominator": "1",
+          "currency": "USDT",
+          "payloadDigest": "84aa295b1da83f357baf92b86ea112922b0c56a1219d0ac431169c2289ed0d51",
+          "evidenceComplete": true,
+          "attribution": "Resolved"
+        },
+        {
+          "recordId": "826c1757-405a-4ee3-8c9e-f86b2bb2c9bd",
+          "eventIdentity": "r33:90b1d67fe76ae27e0a00df571cf43865:costs:costs-marker",
+          "source": "Costs",
+          "category": "TradingFee",
+          "dimension": "TradingFee",
+          "amountNumerator": "0",
+          "amountDenominator": "1",
+          "currency": "USDT",
+          "payloadDigest": "a9ebca94ddb8c4729d7d3a33cc523c09ad9994d401c2a0f00dca8b585f84cd36",
+          "evidenceComplete": true,
+          "attribution": "Resolved"
+        },
+        {
+          "recordId": "4a7e4d0f-c928-4382-aa87-c891e6e6f107",
+          "eventIdentity": "r33:90b1d67fe76ae27e0a00df571cf43865:history:history-marker",
+          "source": "History",
+          "category": "RealizedPnl",
+          "dimension": "RealizedPnl",
+          "amountNumerator": "0",
+          "amountDenominator": "1",
+          "currency": "USDT",
+          "payloadDigest": "e4b95cc285876f1bb54092dbcc89e83c3493781a730c2d370bfe87493bc37234",
+          "evidenceComplete": true,
+          "attribution": "Resolved"
+        },
+        {
+          "recordId": "976705b6-e77c-44db-822d-91c0ecebc364",
+          "eventIdentity": "r33:90b1d67fe76ae27e0a00df571cf43865:position:position-marker",
+          "source": "Position",
+          "category": "Adjustment",
+          "dimension": "UnrealizedPnl",
+          "amountNumerator": "0",
+          "amountDenominator": "1",
+          "currency": "USDT",
+          "payloadDigest": "84bf36c629c1b66749456da33dd099384f89f63caa0a824b2f95567a8703e0ad",
+          "evidenceComplete": true,
+          "attribution": "Resolved"
+        }
+      ],
+      "fillEvidence": [
+        {
+          "recordId": "dc61a7cd-bf89-4023-a92d-9343dd053100",
+          "eventIdentity": "f642bca6c80bad0a860c83c4a0a297ad",
+          "source": "Fills",
+          "category": "Fill",
+          "dimension": "QuoteNotional",
+          "amountNumerator": "100",
+          "amountDenominator": "1",
+          "currency": "USDT",
+          "payloadDigest": "edea90738e36eda0370d30ac9087871c926b89fb9be13424f9025f241c15aeca",
+          "evidenceComplete": true,
+          "attribution": "Resolved"
+        }
+      ],
+      "settlementReceipts": [
+        {
+          "recordId": "0884245a-f417-4290-8d79-c5300b48c53c",
+          "settlementIdentity": "synthetic-r3.3:ef7d92ccc6f149bdb37558f0bb4a80d1:90b1d67fe76ae27e0a00df571cf43865",
+          "revision": 1,
+          "dealId": "ac3a2f35-deca-41a2-8962-20b5b4fa670b",
+          "environment": "SYNTHETIC",
+          "receiptDigest": "882a08385a0fbace179411853a8009f8fd82409c3c5af7b67f3ae084f85f4de0",
+          "inputEventDigest": "f4b5a9984b18bcaa4292f1130c89b01739f70f95e42575af801e3e8c551ee495",
+          "coverageDigest": "da5ff5ea5a795cb235e88e7f6df651fed9a59530c17f75fb1196e5b69b5ed64b",
+          "totalsJson": "{\"PendingOrderCommitment|USDT\":\"100/1\",\"QuoteNotional|USDT\":\"100/1\"}"
+        }
+      ],
+      "cReservationState": {
+        "capacity": {
+          "version": 2,
+          "reservedCount": 1,
+          "activeHolds": 1
+        },
+        "reservations": [
+          {
+            "operationId": "90b1d67f-e76a-e27e-0a00-df571cf43865",
+            "intentId": "ef7d92cc-c6f1-49bd-b375-58f0bb4a80d1",
+            "clientOrderId": "r3.3-ac3a2f35deca41a2896220b5b4fa670b-entry",
+            "requestDigest": "25db80905cd3998cbbd40de4e95decacd241eba4e7ef4890437571a4fae1033e",
+            "reservationId": "b9bcf83c-135f-47ba-ae40-c35e1b7bf0ab",
+            "receiptId": "39680379-7d86-4198-b56a-ca47a185c584",
+            "amountNumerator": "100",
+            "amountDenominator": "1",
+            "amountDimension": "QUOTE_NOTIONAL",
+            "amountUnit": "USDT",
+            "initialStatus": "HELD",
+            "receiptDigest": "f88f02c9bdcb432c71adf02151cc309f00c93f88ed7843c0d1d55f8338962718",
+            "currentStatus": "HELD",
+            "stateVersion": 1,
+            "lastDispositionReceiptId": null
+          }
+        ],
+        "dispositionReceipts": []
+      },
+      "cReservationStateStableAcrossRepeatedRestart": true,
+      "marker": ".4commas-r6-crash-after-fill-persisted-25712.json",
+      "result": "PASS_AUTO_RECOVERED_IDEMPOTENTLY"
+    },
+    {
+      "boundary": "after-first-b06-event-persisted",
+      "processTerminationObserved": true,
+      "restartHealth": "local-host-ready",
+      "recoveryState": "reconciled",
+      "recoveredCount": 1,
+      "completedCount": 1,
+      "unknownCount": 0,
+      "dealId": "e24dec7a-7fff-479e-89b6-1130db398940",
+      "financialEventCount": 6,
+      "settlementCount": 1,
+      "durableOperations": [],
+      "coordinatorJournal": {
+        "scopeKey": "c824b0b42f4d40c38a46e337d88e181d|SYNTHETIC|BTCUSDT|d56939d0da054ab48f84f619aaf9f84e|e24dec7a7fff479e89b61130db398940|1|e792c692b1da70cc6b88031f5430b714|1",
+        "schemaVersion": 1,
+        "stateVersion": 4,
+        "snapshotSha256": "9380674D3D73FFBEDACD8BCD8EDA0932B97E3DC36AAAF1A1025F784EC86EF86D",
+        "complete": true,
+        "version": 4,
+        "sequence": 3,
+        "intents": [
+          {
+            "intentId": "0f0307c5-d28a-4333-b102-83ec33b5b0e1",
+            "dealId": "e24dec7a-7fff-479e-89b6-1130db398940",
+            "idempotencyKey": "r3.3-e24dec7a7fff479e89b61130db398940-entry",
+            "requestedAmount": 1,
+            "amountUnit": 1,
+            "state": 4,
+            "sequence": 3,
+            "aggregateVersion": 4,
+            "executedQuantity": 1,
+            "remainingQuantity": 0
+          }
+        ],
+        "fills": [
+          {
+            "eventId": "6a7c11cd-fce3-91fe-072d-10dd9c2ec370",
+            "sequence": 3,
+            "intentId": "0f0307c5-d28a-4333-b102-83ec33b5b0e1",
+            "venueFillId": "synthetic-venue-fill:6a7c11cdfce391fe072d10dd9c2ec370",
+            "quantity": 1,
+            "quantityUnit": 1,
+            "price": 100,
+            "filledAtUtc": "2026-12-16T15:35:40.5058206+03:30",
+            "orderTerminalAfterFill": true
+          }
+        ],
+        "acknowledgements": [
+          {
+            "eventId": "00ed0ebd-e077-1a3d-0fb1-d17fc7a900fe",
+            "intentId": "0f0307c5-d28a-4333-b102-83ec33b5b0e1",
+            "evidenceId": "synthetic-venue-ack:00ed0ebde0771a3d0fb1d17fc7a900fe",
+            "source": 2,
+            "sequence": 2,
+            "observedAtUtc": "2026-12-16T15:35:40.4643118+03:30",
+            "expectedVersion": 2
+          }
+        ],
+        "exposureQuantity": 1,
+        "exposureKnown": true,
+        "quarantined": false,
+        "quarantineReason": null
+      },
+      "financialEvents": [
+        {
+          "recordId": "a2991873-7684-4ed8-8ff8-4fea519929b3",
+          "eventIdentity": "00ed0ebde0771a3d0fb1d17fc7a900fe",
+          "source": "Orders",
+          "category": "Adjustment",
+          "dimension": "PendingOrderCommitment",
+          "amountNumerator": "100",
+          "amountDenominator": "1",
+          "currency": "USDT",
+          "payloadDigest": "bb14df3e7df68403eb1ef3354eb0cfb45b10948d7dd78917fc803451a55be2c5",
+          "evidenceComplete": true,
+          "attribution": "Resolved"
+        },
+        {
+          "recordId": "a8450c81-e11c-479a-b2d0-0b0c067dedbf",
+          "eventIdentity": "6a7c11cdfce391fe072d10dd9c2ec370",
+          "source": "Fills",
+          "category": "Fill",
+          "dimension": "QuoteNotional",
+          "amountNumerator": "100",
+          "amountDenominator": "1",
+          "currency": "USDT",
+          "payloadDigest": "606264bed7b2c78bd24559299d2fdb83a8f1547ffaf505182bcc7282ef0d0777",
+          "evidenceComplete": true,
+          "attribution": "Resolved"
+        },
+        {
+          "recordId": "5600c53b-6945-4731-8360-c22f8ecee8e6",
+          "eventIdentity": "r33:4142d90c11bcabffda9648d9f0184486:account:account-marker",
+          "source": "Account",
+          "category": "Adjustment",
+          "dimension": "AccountBalance",
+          "amountNumerator": "0",
+          "amountDenominator": "1",
+          "currency": "USDT",
+          "payloadDigest": "301d88f9340d66f40fb1a71a367632b108f9e4b29b47b1d584010426ac963a33",
+          "evidenceComplete": true,
+          "attribution": "Resolved"
+        },
+        {
+          "recordId": "f2ef18a1-98fa-4b5a-9a74-c93e9b8e4b0e",
+          "eventIdentity": "r33:4142d90c11bcabffda9648d9f0184486:costs:costs-marker",
+          "source": "Costs",
+          "category": "TradingFee",
+          "dimension": "TradingFee",
+          "amountNumerator": "0",
+          "amountDenominator": "1",
+          "currency": "USDT",
+          "payloadDigest": "0b44d918d5403490f88ebe41f00f593d9ce2c8735d7b505f1fe9b596ee919805",
+          "evidenceComplete": true,
+          "attribution": "Resolved"
+        },
+        {
+          "recordId": "ee43fff9-0f0e-454c-8593-cca47e9ba9fb",
+          "eventIdentity": "r33:4142d90c11bcabffda9648d9f0184486:history:history-marker",
+          "source": "History",
+          "category": "RealizedPnl",
+          "dimension": "RealizedPnl",
+          "amountNumerator": "0",
+          "amountDenominator": "1",
+          "currency": "USDT",
+          "payloadDigest": "980bd9fd68b35570c6c02d311af29adee9ca32520c6a830d307562ee97b6ca51",
+          "evidenceComplete": true,
+          "attribution": "Resolved"
+        },
+        {
+          "recordId": "9d92d8d6-fda2-45ef-9ab3-caff6bcb26cb",
+          "eventIdentity": "r33:4142d90c11bcabffda9648d9f0184486:position:position-marker",
+          "source": "Position",
+          "category": "Adjustment",
+          "dimension": "UnrealizedPnl",
+          "amountNumerator": "0",
+          "amountDenominator": "1",
+          "currency": "USDT",
+          "payloadDigest": "c6df340ac992b7fc7c906c54f1f7a2e8cfd4d54394bc0245522a524b3f0594fd",
+          "evidenceComplete": true,
+          "attribution": "Resolved"
+        }
+      ],
+      "fillEvidence": [
+        {
+          "recordId": "a8450c81-e11c-479a-b2d0-0b0c067dedbf",
+          "eventIdentity": "6a7c11cdfce391fe072d10dd9c2ec370",
+          "source": "Fills",
+          "category": "Fill",
+          "dimension": "QuoteNotional",
+          "amountNumerator": "100",
+          "amountDenominator": "1",
+          "currency": "USDT",
+          "payloadDigest": "606264bed7b2c78bd24559299d2fdb83a8f1547ffaf505182bcc7282ef0d0777",
+          "evidenceComplete": true,
+          "attribution": "Resolved"
+        }
+      ],
+      "settlementReceipts": [
+        {
+          "recordId": "76099c58-9204-43c2-a177-02685714edc4",
+          "settlementIdentity": "synthetic-r3.3:0f0307c5d28a4333b10283ec33b5b0e1:4142d90c11bcabffda9648d9f0184486",
+          "revision": 1,
+          "dealId": "e24dec7a-7fff-479e-89b6-1130db398940",
+          "environment": "SYNTHETIC",
+          "receiptDigest": "859a25dde9d9a6ceeb9df9f0a39d6ec9c640654713fe9d98b6a285b31661f527",
+          "inputEventDigest": "51700bb2eac644a91f45260afc68137f3b6e5d8f7d478f86c4c3441865a1e6ef",
+          "coverageDigest": "ddced6715974c204c9354d4ed3a319f1a89131c7f51779d32c33edcb41296b56",
+          "totalsJson": "{\"PendingOrderCommitment|USDT\":\"100/1\",\"QuoteNotional|USDT\":\"100/1\"}"
+        }
+      ],
+      "cReservationState": {
+        "capacity": {
+          "version": 2,
+          "reservedCount": 1,
+          "activeHolds": 1
+        },
+        "reservations": [
+          {
+            "operationId": "4142d90c-11bc-abff-da96-48d9f0184486",
+            "intentId": "0f0307c5-d28a-4333-b102-83ec33b5b0e1",
+            "clientOrderId": "r3.3-e24dec7a7fff479e89b61130db398940-entry",
+            "requestDigest": "bad6e5a75286932b548df8ba3d5ab772dc29bfe47d2e1ea49bd9f3a4a011d70a",
+            "reservationId": "07dc9f2b-d6fe-4bdf-b1de-5b07f93c9c9a",
+            "receiptId": "aae79ab4-581e-4e54-988d-85874bb513aa",
+            "amountNumerator": "100",
+            "amountDenominator": "1",
+            "amountDimension": "QUOTE_NOTIONAL",
+            "amountUnit": "USDT",
+            "initialStatus": "HELD",
+            "receiptDigest": "46e358a5f31ed1cb7a4f5e466d5dbbbcc0642e4d37f58c5d3f50b761acd23fa6",
+            "currentStatus": "HELD",
+            "stateVersion": 1,
+            "lastDispositionReceiptId": null
+          }
+        ],
+        "dispositionReceipts": []
+      },
+      "cReservationStateStableAcrossRepeatedRestart": true,
+      "marker": ".4commas-r6-crash-after-first-b06-event-persisted-24900.json",
+      "result": "PASS_AUTO_RECOVERED_IDEMPOTENTLY"
+    },
+    {
+      "boundary": "after-settlement-persisted",
+      "processTerminationObserved": true,
+      "restartHealth": "local-host-ready",
+      "recoveryState": "reconciled",
+      "recoveredCount": 1,
+      "completedCount": 1,
+      "unknownCount": 0,
+      "dealId": "0f5dcb6e-a0dd-4401-a2f7-4fad98b46be9",
+      "financialEventCount": 6,
+      "settlementCount": 1,
+      "durableOperations": [],
+      "coordinatorJournal": {
+        "scopeKey": "c824b0b42f4d40c38a46e337d88e181d|SYNTHETIC|BTCUSDT|438544249fca497b848a57b140232bee|0f5dcb6ea0dd4401a2f74fad98b46be9|1|43bfa5064c02f82be064052c2e6a8d5d|1",
+        "schemaVersion": 1,
+        "stateVersion": 4,
+        "snapshotSha256": "0D3405A533E01F1939DF7BCD151414AF806BD3707F0F81143E18E5C2C4807991",
+        "complete": true,
+        "version": 4,
+        "sequence": 3,
+        "intents": [
+          {
+            "intentId": "74475127-cfe9-4e83-9cc8-692460788880",
+            "dealId": "0f5dcb6e-a0dd-4401-a2f7-4fad98b46be9",
+            "idempotencyKey": "r3.3-0f5dcb6ea0dd4401a2f74fad98b46be9-entry",
+            "requestedAmount": 1,
+            "amountUnit": 1,
+            "state": 4,
+            "sequence": 3,
+            "aggregateVersion": 4,
+            "executedQuantity": 1,
+            "remainingQuantity": 0
+          }
+        ],
+        "fills": [
+          {
+            "eventId": "507a38fb-e3d6-8ca7-8671-f9638050e0a9",
+            "sequence": 3,
+            "intentId": "74475127-cfe9-4e83-9cc8-692460788880",
+            "venueFillId": "synthetic-venue-fill:507a38fbe3d68ca78671f9638050e0a9",
+            "quantity": 1,
+            "quantityUnit": 1,
+            "price": 100,
+            "filledAtUtc": "2026-12-16T15:35:56.2059812+03:30",
+            "orderTerminalAfterFill": true
+          }
+        ],
+        "acknowledgements": [
+          {
+            "eventId": "ad3d08eb-4ae7-e07c-98b2-a85036078a95",
+            "intentId": "74475127-cfe9-4e83-9cc8-692460788880",
+            "evidenceId": "synthetic-venue-ack:ad3d08eb4ae7e07c98b2a85036078a95",
+            "source": 2,
+            "sequence": 2,
+            "observedAtUtc": "2026-12-16T15:35:56.1371399+03:30",
+            "expectedVersion": 2
+          }
+        ],
+        "exposureQuantity": 1,
+        "exposureKnown": true,
+        "quarantined": false,
+        "quarantineReason": null
+      },
+      "financialEvents": [
+        {
+          "recordId": "10fd39e0-6e61-43f6-803b-fa4820cb6e60",
+          "eventIdentity": "507a38fbe3d68ca78671f9638050e0a9",
+          "source": "Fills",
+          "category": "Fill",
+          "dimension": "QuoteNotional",
+          "amountNumerator": "100",
+          "amountDenominator": "1",
+          "currency": "USDT",
+          "payloadDigest": "0f4a543ef148e5373d2cc10a34755d1703c42a25856dd81e1b94bfc90a743248",
+          "evidenceComplete": true,
+          "attribution": "Resolved"
+        },
+        {
+          "recordId": "3aff13dc-b624-46e8-999f-1702d4978455",
+          "eventIdentity": "ad3d08eb4ae7e07c98b2a85036078a95",
+          "source": "Orders",
+          "category": "Adjustment",
+          "dimension": "PendingOrderCommitment",
+          "amountNumerator": "100",
+          "amountDenominator": "1",
+          "currency": "USDT",
+          "payloadDigest": "7c83337799ff97191824b7d9908142e072fb46de49a528a7bd47ca6d4c13f132",
+          "evidenceComplete": true,
+          "attribution": "Resolved"
+        },
+        {
+          "recordId": "fdd33339-6a4e-488d-a4b6-7b3e1bc881cf",
+          "eventIdentity": "r33:45e60964769053d3dd85a94954daac3d:account:account-marker",
+          "source": "Account",
+          "category": "Adjustment",
+          "dimension": "AccountBalance",
+          "amountNumerator": "0",
+          "amountDenominator": "1",
+          "currency": "USDT",
+          "payloadDigest": "21118f06b9248c9f537f423ad2c645502d1a91459283bb940d3fa989e363339f",
+          "evidenceComplete": true,
+          "attribution": "Resolved"
+        },
+        {
+          "recordId": "5cd23321-ee0a-4bf8-9d6a-34c9d20d0f00",
+          "eventIdentity": "r33:45e60964769053d3dd85a94954daac3d:costs:costs-marker",
+          "source": "Costs",
+          "category": "TradingFee",
+          "dimension": "TradingFee",
+          "amountNumerator": "0",
+          "amountDenominator": "1",
+          "currency": "USDT",
+          "payloadDigest": "f3c16133c3035788277ab884c0beee1c8414c06c246926fd81102f190a699423",
+          "evidenceComplete": true,
+          "attribution": "Resolved"
+        },
+        {
+          "recordId": "c98e9673-1a17-4ed2-a74d-1b2ed4644eb0",
+          "eventIdentity": "r33:45e60964769053d3dd85a94954daac3d:history:history-marker",
+          "source": "History",
+          "category": "RealizedPnl",
+          "dimension": "RealizedPnl",
+          "amountNumerator": "0",
+          "amountDenominator": "1",
+          "currency": "USDT",
+          "payloadDigest": "09029a14c892ac8608908bbe9eb47415bec273928ce41d6bbeaac5e370c0ecbd",
+          "evidenceComplete": true,
+          "attribution": "Resolved"
+        },
+        {
+          "recordId": "0cc7f251-a41e-40f6-a6e5-d5e3284d6910",
+          "eventIdentity": "r33:45e60964769053d3dd85a94954daac3d:position:position-marker",
+          "source": "Position",
+          "category": "Adjustment",
+          "dimension": "UnrealizedPnl",
+          "amountNumerator": "0",
+          "amountDenominator": "1",
+          "currency": "USDT",
+          "payloadDigest": "ec943535627c8cf2e5d504d9bc7db64ccf6e54b9fa9d4fa19c8d0d54fd1672a9",
+          "evidenceComplete": true,
+          "attribution": "Resolved"
+        }
+      ],
+      "fillEvidence": [
+        {
+          "recordId": "10fd39e0-6e61-43f6-803b-fa4820cb6e60",
+          "eventIdentity": "507a38fbe3d68ca78671f9638050e0a9",
+          "source": "Fills",
+          "category": "Fill",
+          "dimension": "QuoteNotional",
+          "amountNumerator": "100",
+          "amountDenominator": "1",
+          "currency": "USDT",
+          "payloadDigest": "0f4a543ef148e5373d2cc10a34755d1703c42a25856dd81e1b94bfc90a743248",
+          "evidenceComplete": true,
+          "attribution": "Resolved"
+        }
+      ],
+      "settlementReceipts": [
+        {
+          "recordId": "28228222-aa0c-4e0d-8adb-eb31815cdf3d",
+          "settlementIdentity": "synthetic-r3.3:74475127cfe94e839cc8692460788880:45e60964769053d3dd85a94954daac3d",
+          "revision": 1,
+          "dealId": "0f5dcb6e-a0dd-4401-a2f7-4fad98b46be9",
+          "environment": "SYNTHETIC",
+          "receiptDigest": "17a844e87bef1730fbcbbd15d4687a52e11445612ff8bc1ddec0bfdbafaf9b3c",
+          "inputEventDigest": "2c7d51c55dd781aabcbe7a80b6bd0643693316cd52b15ef38618e8fbefca7240",
+          "coverageDigest": "6b9030607fd1051a89cfdd111e9d82939bb3e2461fbf117f3b24a37e0dbea4c7",
+          "totalsJson": "{\"PendingOrderCommitment|USDT\":\"100/1\",\"QuoteNotional|USDT\":\"100/1\"}"
+        }
+      ],
+      "cReservationState": {
+        "capacity": {
+          "version": 2,
+          "reservedCount": 1,
+          "activeHolds": 1
+        },
+        "reservations": [
+          {
+            "operationId": "45e60964-7690-53d3-dd85-a94954daac3d",
+            "intentId": "74475127-cfe9-4e83-9cc8-692460788880",
+            "clientOrderId": "r3.3-0f5dcb6ea0dd4401a2f74fad98b46be9-entry",
+            "requestDigest": "7bc97c6509eb3205d98cbd9d0139ee430a3a741448f3e9f3567d3e284442737a",
+            "reservationId": "df0b53af-0335-4b59-83be-873acbc74d07",
+            "receiptId": "74d5038e-fe07-404c-995a-c1f6cfb23125",
+            "amountNumerator": "100",
+            "amountDenominator": "1",
+            "amountDimension": "QUOTE_NOTIONAL",
+            "amountUnit": "USDT",
+            "initialStatus": "HELD",
+            "receiptDigest": "dec7209022d9cc9058daaf1796892b929bf519faacfd08c8d53d94aab596103e",
+            "currentStatus": "HELD",
+            "stateVersion": 1,
+            "lastDispositionReceiptId": null
+          }
+        ],
+        "dispositionReceipts": []
+      },
+      "cReservationStateStableAcrossRepeatedRestart": true,
+      "marker": ".4commas-r6-crash-after-settlement-persisted-4020.json",
+      "result": "PASS_AUTO_RECOVERED_IDEMPOTENTLY"
+    },
+    {
+      "boundary": "after-deal-open-persisted",
+      "processTerminationObserved": true,
+      "restartHealth": "local-host-ready",
+      "recoveryState": "reconciled",
+      "recoveredCount": 0,
+      "completedCount": 1,
+      "unknownCount": 0,
+      "dealId": "3166ba62-bef4-4ecf-9fe2-d25236714d4d",
+      "financialEventCount": 6,
+      "settlementCount": 1,
+      "durableOperations": [],
+      "coordinatorJournal": {
+        "scopeKey": "c824b0b42f4d40c38a46e337d88e181d|SYNTHETIC|BTCUSDT|d3cb2d77cc5442429e23bf5b8f30a041|3166ba62bef44ecf9fe2d25236714d4d|1|c7993243b024167c9e30b40732c29af0|1",
+        "schemaVersion": 1,
+        "stateVersion": 4,
+        "snapshotSha256": "0F17F2BB4B0688A7D7C667BEF3E24049025E6299134E55C4E6CDAE7DF4E2BB1D",
+        "complete": true,
+        "version": 4,
+        "sequence": 3,
+        "intents": [
+          {
+            "intentId": "102cf3e6-3787-46af-b7c5-971b1c6a477a",
+            "dealId": "3166ba62-bef4-4ecf-9fe2-d25236714d4d",
+            "idempotencyKey": "r3.3-3166ba62bef44ecf9fe2d25236714d4d-entry",
+            "requestedAmount": 1,
+            "amountUnit": 1,
+            "state": 4,
+            "sequence": 3,
+            "aggregateVersion": 4,
+            "executedQuantity": 1,
+            "remainingQuantity": 0
+          }
+        ],
+        "fills": [
+          {
+            "eventId": "4c586a49-9e5f-6821-9da9-6f6b0faf151f",
+            "sequence": 3,
+            "intentId": "102cf3e6-3787-46af-b7c5-971b1c6a477a",
+            "venueFillId": "synthetic-venue-fill:4c586a499e5f68219da96f6b0faf151f",
+            "quantity": 1,
+            "quantityUnit": 1,
+            "price": 100,
+            "filledAtUtc": "2026-12-16T15:36:10.1645167+03:30",
+            "orderTerminalAfterFill": true
+          }
+        ],
+        "acknowledgements": [
+          {
+            "eventId": "03ce1ae2-cfd0-67c4-bbe6-ec53afc3ffe7",
+            "intentId": "102cf3e6-3787-46af-b7c5-971b1c6a477a",
+            "evidenceId": "synthetic-venue-ack:03ce1ae2cfd067c4bbe6ec53afc3ffe7",
+            "source": 2,
+            "sequence": 2,
+            "observedAtUtc": "2026-12-16T15:36:10.1345964+03:30",
+            "expectedVersion": 2
+          }
+        ],
+        "exposureQuantity": 1,
+        "exposureKnown": true,
+        "quarantined": false,
+        "quarantineReason": null
+      },
+      "financialEvents": [
+        {
+          "recordId": "36d8c2a2-8b8e-4945-9d20-18b3dd0e0626",
+          "eventIdentity": "03ce1ae2cfd067c4bbe6ec53afc3ffe7",
+          "source": "Orders",
+          "category": "Adjustment",
+          "dimension": "PendingOrderCommitment",
+          "amountNumerator": "100",
+          "amountDenominator": "1",
+          "currency": "USDT",
+          "payloadDigest": "5d3910a6b1cc1b38f5e84bfd0bc4088b2e22c30a5e8b303b40d07253278fa87f",
+          "evidenceComplete": true,
+          "attribution": "Resolved"
+        },
+        {
+          "recordId": "6874541e-d6a1-42be-8736-9959c4fbb56a",
+          "eventIdentity": "4c586a499e5f68219da96f6b0faf151f",
+          "source": "Fills",
+          "category": "Fill",
+          "dimension": "QuoteNotional",
+          "amountNumerator": "100",
+          "amountDenominator": "1",
+          "currency": "USDT",
+          "payloadDigest": "f924614d547ab9e23e2cc9a467d491f69b2880a9ed64a77c07209e89a0c9c8e6",
+          "evidenceComplete": true,
+          "attribution": "Resolved"
+        },
+        {
+          "recordId": "fe42158e-7bab-4bd5-9ace-a3647e942b7c",
+          "eventIdentity": "r33:ef3588fa2e2b399a7aa06e89342c16bb:account:account-marker",
+          "source": "Account",
+          "category": "Adjustment",
+          "dimension": "AccountBalance",
+          "amountNumerator": "0",
+          "amountDenominator": "1",
+          "currency": "USDT",
+          "payloadDigest": "aae4f8efeda870663f16428c92adf4681bf2d85374822a8f05c71d18393987a9",
+          "evidenceComplete": true,
+          "attribution": "Resolved"
+        },
+        {
+          "recordId": "343cfcc1-ee38-4ddd-9643-af9ce355a945",
+          "eventIdentity": "r33:ef3588fa2e2b399a7aa06e89342c16bb:costs:costs-marker",
+          "source": "Costs",
+          "category": "TradingFee",
+          "dimension": "TradingFee",
+          "amountNumerator": "0",
+          "amountDenominator": "1",
+          "currency": "USDT",
+          "payloadDigest": "8c470351e743bb4d6788fdae9ef04e62ff9b148208566f98970ce50620e6b0bb",
+          "evidenceComplete": true,
+          "attribution": "Resolved"
+        },
+        {
+          "recordId": "f01da3a2-48c4-45ea-a5e8-db2f71de7cb0",
+          "eventIdentity": "r33:ef3588fa2e2b399a7aa06e89342c16bb:history:history-marker",
+          "source": "History",
+          "category": "RealizedPnl",
+          "dimension": "RealizedPnl",
+          "amountNumerator": "0",
+          "amountDenominator": "1",
+          "currency": "USDT",
+          "payloadDigest": "23941055c7eb30fe4955e954f89b1b3ddeb87f417e7afb9ee7e5e04a370b2c49",
+          "evidenceComplete": true,
+          "attribution": "Resolved"
+        },
+        {
+          "recordId": "77a6fe44-4be1-4335-81f0-0f4d04508017",
+          "eventIdentity": "r33:ef3588fa2e2b399a7aa06e89342c16bb:position:position-marker",
+          "source": "Position",
+          "category": "Adjustment",
+          "dimension": "UnrealizedPnl",
+          "amountNumerator": "0",
+          "amountDenominator": "1",
+          "currency": "USDT",
+          "payloadDigest": "bb854dc2988229fc8ddb3f0e20d7558cfb0b8cbd9c2e000d91557e58bca1fe5b",
+          "evidenceComplete": true,
+          "attribution": "Resolved"
+        }
+      ],
+      "fillEvidence": [
+        {
+          "recordId": "6874541e-d6a1-42be-8736-9959c4fbb56a",
+          "eventIdentity": "4c586a499e5f68219da96f6b0faf151f",
+          "source": "Fills",
+          "category": "Fill",
+          "dimension": "QuoteNotional",
+          "amountNumerator": "100",
+          "amountDenominator": "1",
+          "currency": "USDT",
+          "payloadDigest": "f924614d547ab9e23e2cc9a467d491f69b2880a9ed64a77c07209e89a0c9c8e6",
+          "evidenceComplete": true,
+          "attribution": "Resolved"
+        }
+      ],
+      "settlementReceipts": [
+        {
+          "recordId": "344c4928-e49e-4e13-b01c-4580c6316b0f",
+          "settlementIdentity": "synthetic-r3.3:102cf3e6378746afb7c5971b1c6a477a:ef3588fa2e2b399a7aa06e89342c16bb",
+          "revision": 1,
+          "dealId": "3166ba62-bef4-4ecf-9fe2-d25236714d4d",
+          "environment": "SYNTHETIC",
+          "receiptDigest": "f737d2d8f6ca8f0418692e242690f12aeef81526a7a6fa8f933458c74175eddd",
+          "inputEventDigest": "e6b9e03bb19fb8f425201056a503a6ecd762a24b03d19af98e9ebd003552e3d1",
+          "coverageDigest": "90af73128b75630e689b68d550fd0cf2425afe84711f83da16714e3e3a035be1",
+          "totalsJson": "{\"PendingOrderCommitment|USDT\":\"100/1\",\"QuoteNotional|USDT\":\"100/1\"}"
+        }
+      ],
+      "cReservationState": {
+        "capacity": {
+          "version": 2,
+          "reservedCount": 1,
+          "activeHolds": 1
+        },
+        "reservations": [
+          {
+            "operationId": "ef3588fa-2e2b-399a-7aa0-6e89342c16bb",
+            "intentId": "102cf3e6-3787-46af-b7c5-971b1c6a477a",
+            "clientOrderId": "r3.3-3166ba62bef44ecf9fe2d25236714d4d-entry",
+            "requestDigest": "47bad76feff5f5db71267468310132c25bba77ee0a9349ff4150cc1b839de4b6",
+            "reservationId": "ab32ac25-c566-4e10-adb4-60e4cc2725d1",
+            "receiptId": "8a3cdfa0-f2d9-4a49-bc5d-3ecb26607280",
+            "amountNumerator": "100",
+            "amountDenominator": "1",
+            "amountDimension": "QUOTE_NOTIONAL",
+            "amountUnit": "USDT",
+            "initialStatus": "HELD",
+            "receiptDigest": "cc7adc215d3f45a2d79dce0fdcd0f22e4734e0f20bbddc52270eeda482f65d32",
+            "currentStatus": "HELD",
+            "stateVersion": 1,
+            "lastDispositionReceiptId": null
+          }
+        ],
+        "dispositionReceipts": []
+      },
+      "cReservationStateStableAcrossRepeatedRestart": true,
+      "marker": ".4commas-r6-crash-after-deal-open-persisted-27300.json",
+      "result": "PASS_ALREADY_COMPLETED"
+    }
+  ],
+  "markerSecurity": [
+    {
+      "case": "default-release-build-ignores-crash-environment",
+      "hostSurvivedRequest": true,
+      "markerCount": 0,
+      "result": "PASS_CRASH_SEAM_DISABLED_BY_DEFAULT"
+    },
+    {
+      "case": "pre-existing-marker-is-not-replaced",
+      "hostSurvivedRequest": true,
+      "markerCount": 1,
+      "sentinelPreserved": true,
+      "result": "PASS_CREATE_NEW_COLLISION"
+    },
+    {
+      "case": "absolute-root-outside-disposable-contract",
+      "hostSurvivedRequest": true,
+      "markerCount": 0,
+      "result": "PASS_REJECTED_UNAUTHORIZED_ROOT"
+    },
+    {
+      "case": "path-traversal-root",
+      "hostSurvivedRequest": true,
+      "markerCount": 0,
+      "result": "PASS_REJECTED_UNAUTHORIZED_ROOT"
+    },
+    {
+      "case": "junction-root",
+      "hostSurvivedRequest": true,
+      "markerCount": 0,
+      "result": "PASS_REJECTED_UNAUTHORIZED_ROOT"
+    }
+  ],
+  "totals": {
+    "failed": 0,
+    "markerSecurityChecks": 5,
+    "alreadyCompletedBeforeRestart": 1,
+    "automaticallyRecovered": 8,
+    "scenarios": 11,
+    "unknownSafelyHeld": 2
+  }
+}
+

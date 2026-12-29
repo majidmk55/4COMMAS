@@ -1,0 +1,177 @@
+@using System.Text.Json
+@page "/recovery"
+@inject IJSRuntime JS
+
+<PageTitle>۴کاماز · بازیابی</PageTitle>
+<div class="page-heading">
+    <div><p class="eyebrow">اعتماد و دوام</p><h1>بازیابی</h1><p class="subheading">آشتی پایدار میان چرخهٔ معامله و سوابق مالی</p></div>
+    <button class="button button-secondary" disabled="@_refreshing" @onclick="RefreshAsync">@(_refreshing ? "در حال بررسی…" : "بررسی و بازیابی امن")</button>
+</div>
+
+@if (_status is null)
+{
+    <div class="loading-card" role="status">در حال دریافت وضعیت از API احراز هویت‌شدهٔ Host…</div>
+}
+else
+{
+    <section class="notice @(_status.MutationsAllowed ? "notice-info" : "notice-warning")" role="status">
+        <div>
+            <strong>@StatusTitle(_status)</strong>
+            <p>@StatusGuidance(_status)</p>
+            <p>آخرین بررسی UTC <span class="mono" dir="ltr">@_status.ReconciledAtUtc.ToString("O")</span></p>
+        </div>
+    </section>
+    <section class="metric-grid" aria-label="آمار بازیابی">
+        <article class="metric-card"><span>بازیابی خودکار</span><strong>@_status.RecoveredCount</strong><small>ادامه از سوابق پایدار</small></article>
+        <article class="metric-card"><span>تکمیل راستی‌آزمایی‌شده</span><strong>@_status.CompletedCount</strong><small>هماهنگ‌کننده، W5، C، B06 و تسویه</small></article>
+        <article class="metric-card"><span>UNKNOWN نگه‌داشته‌شده</span><strong>@_status.UnknownCount</strong><small>بدون تلاش مجدد</small></article>
+        <article class="metric-card"><span>قرنطینه</span><strong>@_status.QuarantinedCount</strong><small>سوابق متناقض یا ناقص</small></article>
+    </section>
+
+    @if (_status.Items.Count == 0)
+    {
+        <section class="empty-state"><div class="empty-icon">↻</div><h2>سابقهٔ نیازمند بازیابی وجود ندارد</h2><p>وضعیت از پاسخ زندهٔ Host خوانده شده است.</p></section>
+    }
+    else
+    {
+        <div class="table-shell recovery-desktop-table"><table class="data-table"><thead><tr><th>معامله</th><th>طبقه‌بندی</th><th>Intent</th><th>Operation</th><th>راهنمای اپراتور</th><th>جزئیات</th></tr></thead><tbody>
+        @foreach (var item in _status.Items)
+        {
+            <tr>
+                <td class="mono">@(item.DealId == Guid.Empty ? "—" : item.DealId.ToString("D"))<br /><small>@item.DealState</small></td>
+                <td><span class="status-badge @(item.Classification == "COMPLETED" ? "status-neutral" : "status-warning")">@ClassificationLabel(item.Classification)</span></td>
+                <td class="mono">@(item.IntentId?.ToString("D") ?? "—")</td>
+                <td class="mono">@(item.OperationId?.ToString("D") ?? "—")</td>
+                <td>@item.OperatorAction</td>
+                <td>@(item.Detail ?? "—")</td>
+            </tr>
+        }
+        </tbody></table></div>
+        <div class="recovery-card-list" aria-label="سوابق بازیابی">
+            @foreach (var item in _status.Items)
+            {
+                <article class="recovery-card">
+                    <div class="recovery-card-field"><span>معامله</span><div class="recovery-card-value"><span class="mono" dir="ltr">@(item.DealId == Guid.Empty ? "—" : item.DealId.ToString("D"))</span><small>@item.DealState</small></div></div>
+                    <div class="recovery-card-field"><span>طبقه‌بندی</span><div class="recovery-card-value"><span class="status-badge @(item.Classification == "COMPLETED" ? "status-neutral" : "status-warning")">@ClassificationLabel(item.Classification)</span></div></div>
+                    <div class="recovery-card-field"><span>Intent</span><span class="recovery-card-value mono" dir="ltr">@(item.IntentId?.ToString("D") ?? "—")</span></div>
+                    <div class="recovery-card-field"><span>Operation</span><span class="recovery-card-value mono" dir="ltr">@(item.OperationId?.ToString("D") ?? "—")</span></div>
+                    <div class="recovery-card-field"><span>راهنمای اپراتور</span><p class="recovery-card-copy" dir="ltr">@item.OperatorAction</p></div>
+                    <div class="recovery-card-field"><span>جزئیات</span><p class="recovery-card-copy" dir="ltr">@(item.Detail ?? "—")</p></div>
+                </article>
+            }
+        </div>
+    }
+
+    @if (_operations is { Count: > 0 })
+    {
+        <section class="panel"><div class="panel-heading"><div><p class="eyebrow">W5 پایدار</p><h2>عملیات و رسیدها</h2></div></div>
+        <div class="table-shell recovery-desktop-table"><table class="data-table"><thead><tr><th>Operation</th><th>وضعیت</th><th>نسخهٔ Intent</th><th>حساب</th><th>محیط</th><th>پیوند رسید</th><th>درخواست SHA-256</th></tr></thead><tbody>
+        @foreach (var operation in _operations)
+        {
+            <tr><td class="mono">@operation.OperationId</td><td><span class="status-badge @(operation.State == "Unknown" ? "status-warning" : "status-neutral")">@operation.State</span></td><td>@operation.IntentVersion</td><td class="mono">@operation.AccountScope</td><td class="mono">@operation.ExecutionScope</td><td>@(operation.HasBoundReceipt ? operation.RecoveryState : "بدون رسید")</td><td class="mono">@operation.RequestDigest</td></tr>
+        }
+        </tbody></table></div>
+        <div class="recovery-card-list" aria-label="عملیات و رسیدها">
+            @foreach (var operation in _operations)
+            {
+                <article class="recovery-card">
+                    <div class="recovery-card-field"><span>Operation</span><span class="recovery-card-value mono" dir="ltr">@operation.OperationId</span></div>
+                    <div class="recovery-card-field"><span>وضعیت</span><span class="recovery-card-value"><span class="status-badge @(operation.State == "Unknown" ? "status-warning" : "status-neutral")">@operation.State</span></span></div>
+                    <div class="recovery-card-field"><span>نسخهٔ Intent</span><span class="recovery-card-value">@operation.IntentVersion</span></div>
+                    <div class="recovery-card-field"><span>حساب</span><span class="recovery-card-value mono" dir="ltr">@operation.AccountScope</span></div>
+                    <div class="recovery-card-field"><span>محیط</span><span class="recovery-card-value mono" dir="ltr">@operation.ExecutionScope</span></div>
+                    <div class="recovery-card-field"><span>پیوند رسید</span><span class="recovery-card-value">@(operation.HasBoundReceipt ? operation.RecoveryState : "بدون رسید")</span></div>
+                    <div class="recovery-card-field"><span>درخواست SHA-256</span><span class="recovery-card-value mono" dir="ltr">@operation.RequestDigest</span></div>
+                </article>
+            }
+        </div></section>
+    }
+}
+
+@if (_loadError is not null)
+{
+    <section class="notice notice-warning" role="alert"><p>@_loadError</p></section>
+}
+
+@code {
+    private static readonly System.Text.Json.JsonSerializerOptions JsonOptions = new(System.Text.Json.JsonSerializerDefaults.Web);
+    private SyntheticRecoveryStatus? _status;
+    private IReadOnlyList<RecoveryOperationView>? _operations;
+    private string? _loadError;
+    private bool _refreshing;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender) await LoadAsync(reconcile: false);
+    }
+
+    private async Task RefreshAsync() => await LoadAsync(reconcile: true);
+
+    private async Task LoadAsync(bool reconcile)
+    {
+        _refreshing = true;
+        _loadError = null;
+        try
+        {
+            if (reconcile)
+            {
+                var reconciled = await JS.InvokeAsync<RecoveryApiResponse>("fourCommasRecoveryApi.request",
+                    "POST", "/api/v1/recovery/reconcile", null);
+                if (!reconciled.Ok) throw ReadProblem(reconciled);
+                _status = ReadData<SyntheticRecoveryStatus>(reconciled);
+            }
+            else
+            {
+                var status = await JS.InvokeAsync<RecoveryApiResponse>("fourCommasRecoveryApi.request",
+                    "GET", "/api/v1/recovery/status", null);
+                if (!status.Ok) throw ReadProblem(status);
+                _status = ReadData<SyntheticRecoveryStatus>(status);
+            }
+            var operations = await JS.InvokeAsync<RecoveryApiResponse>("fourCommasRecoveryApi.request",
+                "GET", "/api/v1/recovery/operations", null);
+            if (!operations.Ok) throw ReadProblem(operations);
+            _operations = ReadData<List<RecoveryOperationView>>(operations);
+        }
+        catch (Exception ex) when (ex is JSException or InvalidOperationException or JsonException)
+        {
+            _loadError = ex.Message;
+        }
+        finally
+        {
+            _refreshing = false;
+            await InvokeAsync(StateHasChanged);
+        }
+    }
+
+    private static T ReadData<T>(RecoveryApiResponse response) =>
+        JsonSerializer.Deserialize<T>(response.Data?.GetRawText() ?? "null", JsonOptions)
+        ?? throw new JsonException("Host returned an empty recovery response.");
+
+    private static InvalidOperationException ReadProblem(RecoveryApiResponse response)
+    {
+        var problem = response.Data?.Deserialize<RecoveryApiProblem>(JsonOptions);
+        return new InvalidOperationException(problem?.Detail ?? problem?.Title ?? $"Recovery API returned HTTP {response.Status}.");
+    }
+
+    private static string StatusTitle(SyntheticRecoveryStatus status) => status.State switch
+    {
+        "reconciled" => "سوابق پایدار آشتی داده شد",
+        "reconciling" => "بازیابی در حال اجراست",
+        "not-started" => "بازیابی هنوز اجرا نشده است",
+        _ => "عملیات حساس مسدود است"
+    };
+
+    private static string StatusGuidance(SyntheticRecoveryStatus status) => status.MutationsAllowed
+        ? "فعال‌سازی مصنوعی محلی فقط پس از این آشتی موفق مجاز است. هیچ اتصال یا سفارش واقعی فعال نیست."
+        : "UNKNOWN را دوباره ارسال نکنید و رزرو را آزاد نکنید. سوابق و شناسه‌های اصلی را حفظ کرده و علت را بررسی کنید.";
+
+    private static string ClassificationLabel(string classification) => classification switch
+    {
+        "COMPLETED" => "تکمیل‌شده و بررسی‌شده",
+        "SAFE_TO_RESUME" => "ادامهٔ امن",
+        "UNKNOWN_HELD" => "UNKNOWN نگه‌داشته‌شده",
+        "RECONCILIATION_REQUIRED" => "نیازمند آشتی اپراتور",
+        "INCONSISTENT_QUARANTINED" => "قرنطینهٔ ناسازگاری",
+        _ => "مسدود"
+    };
+}

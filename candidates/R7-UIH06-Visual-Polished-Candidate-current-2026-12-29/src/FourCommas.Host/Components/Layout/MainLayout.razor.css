@@ -1,0 +1,28 @@
+.page {
+    position: relative;
+    display: flex;
+    min-height: 100vh;
+    flex-direction: row;
+}
+
+main { flex: 1; min-width: 0; }
+.sidebar {
+    z-index: 2;
+    width: 248px;
+    min-height: 100vh;
+    flex: 0 0 248px;
+    background: #112d40;
+    color: #e6eff3;
+    box-shadow: -3px 0 16px #0f2c3b0d;
+}
+
+.environment-ribbon { position: sticky; top: 0; z-index: 1; }
+.content { min-height: calc(100vh - 48px); }
+
+#blazor-error-ui .dismiss { cursor: pointer; position: absolute; left: 14px; top: 8px; }
+
+@media (max-width: 760px) {
+    .page { display: block; }
+    .sidebar { width: 100%; min-height: 0; }
+    .environment-ribbon { position: relative; }
+}

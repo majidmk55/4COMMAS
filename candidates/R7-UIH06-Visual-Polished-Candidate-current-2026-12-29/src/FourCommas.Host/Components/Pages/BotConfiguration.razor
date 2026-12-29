@@ -1,0 +1,178 @@
+@page "/bots/new"
+@page "/bots/{Id:guid}/edit"
+@inject ProductWorkspaceService Workspace
+@inject NavigationManager Navigation
+
+<PageTitle>۴کاماز · پیکربندی ربات</PageTitle>
+
+<div class="page-heading">
+    <div><p class="eyebrow">ربات‌ها / پیکربندی</p><h1>@(_editing ? "ویرایش پیکربندی" : "ساخت پیکربندی")</h1><p class="subheading">محاسبه با اعداد دقیق؛ بدون اتصال به صرافی یا قیمت زنده</p></div>
+    <a class="button button-secondary" href="/bots">بازگشت به فهرست</a>
+</div>
+
+<section class="notice notice-warning"><span class="notice-mark">!</span><p>این فرم فقط پیکربندی را ذخیره می‌کند. Long تنها جهت محاسباتی تأییدشدهٔ فعلی است؛ فعال‌سازی، سفارش‌گذاری و Short مسدود هستند.</p></section>
+
+@if (_loading)
+{
+    <div class="loading-card">در حال بارگذاری پیکربندی…</div>
+}
+else
+{
+    <EditForm Model="_form" OnValidSubmit="SaveAsync">
+        <div class="form-layout">
+            <div class="form-column">
+                <section class="panel form-panel">
+                    <div class="panel-heading"><div><p class="eyebrow">۱ · مشخصات</p><h2>اطلاعات پایه</h2></div></div>
+                    <div class="field-grid">
+                        <label>نام پیکربندی<InputText class="form-control" @bind-Value="_form.Name" maxlength="120" /></label>
+                        <label>نماد<InputText class="form-control text-ltr" @bind-Value="_form.Symbol" maxlength="30" placeholder="BTCUSDT" /></label>
+                    </div>
+                    <p class="field-help">نماد به‌صورت کد متنی ذخیره می‌شود؛ پروفایل صرافی یا دسترس‌پذیری نماد هنوز تأیید نشده است.</p>
+                </section>
+
+                <section class="panel form-panel">
+                    <div class="panel-heading"><div><p class="eyebrow">۲ · ورود و DCA</p><h2>مقادیر برنامه</h2></div><span class="status-badge status-neutral">ارز مظنه: تأیید نشده</span></div>
+                    <div class="field-grid">
+                        <label>قیمت اولیه<InputText class="form-control text-ltr" @bind-Value="_form.InitialPrice" inputmode="decimal" /></label>
+                        <label>ارزش هر سفارش پایه<InputText class="form-control text-ltr" @bind-Value="_form.BaseQuoteAmount" inputmode="decimal" /></label>
+                        <label>تعداد سفارش‌های میانگین‌گیری<InputNumber class="form-control" @bind-Value="_form.AveragingOrderCount" min="0" max="29" /></label>
+                        <label>جهت<InputSelect class="form-select" @bind-Value="_form.Side"><option value="Long">Long</option><option value="Short" disabled>Short · تأیید نشده</option></InputSelect></label>
+                        <label>حالت میانگین‌گیری<InputSelect class="form-select" @bind-Value="_form.AveragingMode"><option value="Position">Position averaging</option><option value="Order">Order averaging</option></InputSelect></label>
+                        <label>روش اندازه‌گذاری<InputSelect class="form-select" @bind-Value="_form.SizingMethod"><option value="FixedOrderValue">Fixed order value</option><option value="FixedCoin">Fixed coin</option></InputSelect></label>
+                        <label>فاصلهٔ قیمت (%)<InputText class="form-control text-ltr" @bind-Value="_form.PriceDeviationPercent" inputmode="decimal" /></label>
+                        <label>ضریب فاصلهٔ قیمت<InputText class="form-control text-ltr" @bind-Value="_form.PriceDeviationMultiplier" inputmode="decimal" /></label>
+                        <label>ضریب حجم<InputText class="form-control text-ltr" @bind-Value="_form.VolumeMultiplier" inputmode="decimal" /></label>
+                    </div>
+                    <p class="field-help">مقادیر اعشاری به‌صورت متن دقیق پردازش می‌شوند؛ جداکنندهٔ اعشار نقطه است. در این پیش‌نمایش، مقدار سفارش پایه ارزش ارز مظنه است. در روش Fixed coin، مقدار کوین سفارش پایه از تقسیم این ارزش بر قیمت اولیه محاسبه می‌شود. پیش‌نمایش ارزش اسمی را از مارجین جدا نگه می‌دارد.</p>
+                </section>
+
+                @if (!string.IsNullOrWhiteSpace(_error))
+                {
+                    <div class="notice notice-danger" role="alert"><span class="notice-mark">!</span><p>@_error</p></div>
+                }
+                @if (!string.IsNullOrWhiteSpace(_savedMessage))
+                {
+                    <div class="notice notice-success" role="status"><span class="notice-mark">✓</span><p>@_savedMessage</p></div>
+                }
+
+                <div class="form-actions">
+                    <button class="button button-secondary" type="button" @onclick="CalculatePreview">محاسبهٔ پیش‌نمایش</button>
+                    <button class="button button-primary" type="submit" disabled="@_saving">@(_editing ? "ذخیرهٔ نسخهٔ تازه" : "ذخیرهٔ پیکربندی")</button>
+                </div>
+            </div>
+
+            <aside class="panel preview-panel">
+                <p class="eyebrow">خروجی محاسبه</p><h2>پیش‌نمایش طرح DCA</h2>
+                @if (_preview is null)
+                {
+                    <div class="preview-empty"><span>∑</span><p>مقادیر را وارد و «محاسبهٔ پیش‌نمایش» را بزنید.</p></div>
+                }
+                else
+                {
+                    <div class="plan-total"><span>ارزش اسمی برنامه</span><strong><span dir="ltr">@_preview.RequiredQuoteNotional</span> <small>ارز مظنه تأیید نشده</small></strong><p>مارجین محاسبه نشده است؛ اعتبار واحد و محدودیت برای این نماد تأیید نشده است.</p></div>
+                    <div class="plan-total"><span>قیمت میانگین نظری</span><strong dir="ltr">@_preview.TheoreticalAveragePrice</strong><p>@_preview.TotalOrderCount سفارش · محاسبهٔ دقیق</p></div>
+                    <div class="table-shell plan-table"><table class="data-table"><thead><tr><th>سفارش</th><th>قیمت</th><th>مقدار پایه</th><th>ارزش اسمی</th></tr></thead><tbody>
+                        @foreach (var order in _preview.Orders)
+                        {
+                            <tr><td>@(order.IsBase ? "پایه" : $"AO{order.Index}")</td><td dir="ltr">@order.Price</td><td dir="ltr">@order.CoinQuantity</td><td dir="ltr">@order.QuoteNotional</td></tr>
+                        }
+                    </tbody></table></div>
+                }
+                <div class="preview-note"><strong>پروفایل نماد تأیید نشده</strong><p>این خروجی تبدیل مقدار به قواعد قرارداد صرافی یا تصمیم پذیرش ریسک نیست.</p></div>
+            </aside>
+        </div>
+    </EditForm>
+}
+
+@code {
+    [Parameter] public Guid? Id { get; set; }
+    private readonly FormModel _form = new();
+    private DcaPlanView? _preview;
+    private bool _editing;
+    private bool _loading;
+    private bool _saving;
+    private int _expectedVersion;
+    private string? _error;
+    private string? _savedMessage;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        _editing = Id.HasValue;
+        if (!_editing || Id is not Guid botId || botId == Guid.Empty) return;
+        _loading = true;
+        var bot = await Workspace.GetBotAsync(botId);
+        if (bot is null)
+        {
+            _error = "پیکربندی موردنظر پیدا نشد.";
+            _loading = false;
+            return;
+        }
+        _expectedVersion = bot.ConfigurationVersion;
+        _form.Name = bot.Configuration.Name;
+        _form.Symbol = bot.Configuration.Symbol;
+        _form.InitialPrice = bot.Configuration.InitialPrice;
+        _form.BaseQuoteAmount = bot.Configuration.BaseQuoteAmount;
+        _form.AveragingOrderCount = bot.Configuration.AveragingOrderCount;
+        _form.AveragingMode = bot.Configuration.AveragingMode;
+        _form.SizingMethod = bot.Configuration.SizingMethod;
+        _form.PriceDeviationPercent = bot.Configuration.PriceDeviationPercent ?? string.Empty;
+        _form.PriceDeviationMultiplier = bot.Configuration.PriceDeviationMultiplier ?? string.Empty;
+        _form.VolumeMultiplier = bot.Configuration.VolumeMultiplier ?? string.Empty;
+        _form.Side = bot.Configuration.Side;
+        _preview = bot.Plan;
+        _loading = false;
+    }
+
+    private void CalculatePreview()
+    {
+        _error = null;
+        _savedMessage = null;
+        try
+        {
+            var (_, plan) = ProductWorkspaceService.ValidateAndCalculate(ToRequest());
+            _preview = new DcaPlanView(plan.Orders.Select(x => new PlannedOrderView(x.Index, x.IsBase,
+                ProductWorkspaceService.FormatExact(x.Price), x.PriceGapPercent is { } gap ? ProductWorkspaceService.FormatExact(gap) : null,
+                ProductWorkspaceService.FormatExact(x.CoinQuantity), ProductWorkspaceService.FormatExact(x.QuoteNotional))).ToArray(),
+                ProductWorkspaceService.FormatExact(plan.RequiredQuoteNotional), ProductWorkspaceService.FormatExact(plan.TheoreticalAveragePrice),
+                plan.TotalOrderCount);
+        }
+        catch (ProductInputException ex) { _error = $"{ex.Field}: {ex.Message}"; }
+    }
+
+    private async Task SaveAsync()
+    {
+        _saving = true;
+        _error = null;
+        _savedMessage = null;
+        try
+        {
+            var request = ToRequest();
+            var saved = _editing
+                ? await Workspace.UpdateBotAsync(Id!.Value, _expectedVersion, request)
+                : await Workspace.CreateBotAsync(request);
+            Navigation.NavigateTo($"/bots/{saved.Id:D}");
+        }
+        catch (ProductInputException ex) { _error = $"{ex.Field}: {ex.Message}"; }
+        catch (Exception) { _error = "ذخیره انجام نشد. وضعیت پایگاه داده را بررسی کنید و دوباره تلاش کنید."; }
+        finally { _saving = false; }
+    }
+
+    private BotConfigurationRequest ToRequest() => new(_form.Name, _form.Symbol, _form.InitialPrice,
+        _form.BaseQuoteAmount, _form.AveragingOrderCount, _form.AveragingMode, _form.SizingMethod,
+        _form.PriceDeviationPercent, _form.PriceDeviationMultiplier, _form.VolumeMultiplier, _form.Side);
+
+    private sealed class FormModel
+    {
+        public string Name { get; set; } = "";
+        public string Symbol { get; set; } = "BTCUSDT";
+        public string InitialPrice { get; set; } = "50000";
+        public string BaseQuoteAmount { get; set; } = "25";
+        public int AveragingOrderCount { get; set; } = 2;
+        public string AveragingMode { get; set; } = "Position";
+        public string SizingMethod { get; set; } = "FixedOrderValue";
+        public string PriceDeviationPercent { get; set; } = "1";
+        public string PriceDeviationMultiplier { get; set; } = "1";
+        public string VolumeMultiplier { get; set; } = "1";
+        public string Side { get; set; } = "Long";
+    }
+}

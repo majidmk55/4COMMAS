@@ -1,0 +1,47 @@
+@page "/bots"
+@inject ProductWorkspaceService Workspace
+
+<PageTitle>۴کاماز · ربات‌ها</PageTitle>
+
+<div class="page-heading">
+    <div><p class="eyebrow">پیکربندی</p><h1>ربات‌ها</h1><p class="subheading">پیکربندی‌های محلی و پیش‌نمایش محاسبهٔ دقیق DCA</p></div>
+    <a class="button button-primary" href="/bots/new">پیکربندی تازه <span aria-hidden="true">＋</span></a>
+</div>
+
+<section class="notice notice-info"><span class="notice-mark" aria-hidden="true">i</span><p>ذخیرهٔ پیکربندی هیچ معامله‌ای را آغاز نمی‌کند. وضعیت حساب و پروفایل نماد هنوز تأیید نشده است.</p></section>
+
+@if (_bots is null)
+{
+    <div class="loading-card">در حال بارگذاری پیکربندی‌ها…</div>
+}
+else if (_bots.Count == 0)
+{
+    <section class="empty-state"><div class="empty-icon">▤</div><h2>هنوز پیکربندی رباتی ندارید</h2><p>یک پیکربندی Long بسازید تا طرح DCA دقیق و محدودیت‌های آن را مرور کنید.</p><a class="button button-primary" href="/bots/new">ساخت اولین پیکربندی</a></section>
+}
+else
+{
+    <div class="table-shell">
+        <table class="data-table">
+            <thead><tr><th>نام</th><th>نماد</th><th>جهت</th><th>تعداد سفارش</th><th>بودجهٔ برنامه‌ریزی‌شده</th><th>وضعیت</th><th></th></tr></thead>
+            <tbody>
+                @foreach (var bot in _bots)
+                {
+                    <tr>
+                        <td><strong>@bot.Name</strong><small>نسخهٔ پیکربندی @bot.ConfigurationVersion</small></td>
+                        <td><span dir="ltr">@bot.Symbol</span></td>
+                        <td>لانگ</td>
+                        <td>@bot.Plan.TotalOrderCount</td>
+                        <td><span dir="ltr">@bot.Plan.RequiredQuoteNotional</span> <small>USDT · ارزش اسمی</small></td>
+                        <td><span class="status-badge status-neutral">پیکربندی‌شده · غیرفعال</span></td>
+                        <td><a href="/bots/@bot.Id">جزئیات</a></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+
+@code {
+    private IReadOnlyList<BotConfigurationView>? _bots;
+    protected override async Task OnInitializedAsync() => _bots = await Workspace.ListBotsAsync();
+}

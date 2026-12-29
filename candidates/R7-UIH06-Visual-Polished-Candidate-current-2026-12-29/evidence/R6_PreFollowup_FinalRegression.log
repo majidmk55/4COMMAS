@@ -1,0 +1,14 @@
+  FourCommas.Domain -> D:\44COMMAS\4Commas.App.R3.3-R6-IntegratedRecovery-2026-12-15\source\src\FourCommas.Domain\bin\Debug\net10.0\FourCommas.Domain.dll
+  FourCommas.Persistence -> D:\44COMMAS\4Commas.App.R3.3-R6-IntegratedRecovery-2026-12-15\source\src\FourCommas.Persistence\bin\Debug\net10.0\FourCommas.Persistence.dll
+  FourCommas.OfflineIntegration -> D:\44COMMAS\4Commas.App.R3.3-R6-IntegratedRecovery-2026-12-15\source\src\FourCommas.OfflineIntegration\bin\Debug\net10.0\FourCommas.OfflineIntegration.dll
+  FourCommas.Persistence.Tests -> D:\44COMMAS\4Commas.App.R3.3-R6-IntegratedRecovery-2026-12-15\source\tests\FourCommas.Persistence.Tests\bin\Debug\net10.0\FourCommas.Persistence.Tests.dll
+Test run for D:\44COMMAS\4Commas.App.R3.3-R6-IntegratedRecovery-2026-12-15\source\tests\FourCommas.Persistence.Tests\bin\Debug\net10.0\FourCommas.Persistence.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+  FourCommas.Host -> D:\44COMMAS\4Commas.App.R3.3-R6-IntegratedRecovery-2026-12-15\source\src\FourCommas.Host\bin\Debug\net10.0\FourCommas.Host.dll
+  FourCommas.Domain.Tests -> D:\44COMMAS\4Commas.App.R3.3-R6-IntegratedRecovery-2026-12-15\source\tests\FourCommas.Domain.Tests\bin\Debug\net10.0\FourCommas.Domain.Tests.dll
+Test run for D:\44COMMAS\4Commas.App.R3.3-R6-IntegratedRecovery-2026-12-15\source\tests\FourCommas.Domain.Tests\bin\Debug\net10.0\FourCommas.Domain.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:    99, Skipped:     0, Total:    99, Duration: 15 s - FourCommas.Domain.Tests.dll (net10.0)
+
+Passed!  - Failed:     0, Passed:   100, Skipped:     0, Total:   100, Duration: 2 m 9 s - FourCommas.Persistence.Tests.dll (net10.0)

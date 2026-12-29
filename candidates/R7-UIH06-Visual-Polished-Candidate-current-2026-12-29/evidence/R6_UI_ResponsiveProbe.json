@@ -1,0 +1,35 @@
+{
+  "evidence": "R6 candidate-local authenticated browser observation",
+  "observedDateLocal": "2026-12-15",
+  "hostProfile": "Development, loopback-only, synthetic account and data",
+  "authentication": "Authenticated local browser session",
+  "screenshotRetained": false,
+  "mobile": {
+    "viewport": "390x844",
+    "documentWidth": 375,
+    "bodyWidth": 375,
+    "recoveryCardsDisplay": "grid",
+    "desktopTableDisplay": "none",
+    "unknownCards": 1,
+    "originalDealIntentOperationAndGuidanceVisible": true
+  },
+  "desktop": {
+    "viewport": "1440x900",
+    "documentWidth": 1440,
+    "bodyWidth": 1440,
+    "recoveryCardsDisplay": "none",
+    "desktopTableDisplay": "block",
+    "unknownRows": 1,
+    "originalUnknownOperationVisible": true
+  },
+  "home": {
+    "hostRecoveryUnknownCount": 1,
+    "w5RecoveryUnknownCount": 0,
+    "w5PreparedCount": 0
+  },
+  "botDetails": {
+    "activationBlockedGuidanceVisible": true,
+    "activationButtonDisabled": true
+  },
+  "qualification": "This browser observation does not alter the authoritative W6 matrix. W6 remains NOT_RUN because prohibited-egress denial evidence and approved visual references are missing."
+}

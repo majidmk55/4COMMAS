@@ -1,0 +1,62 @@
+@page "/deals"
+@inject ProductWorkspaceService Workspace
+@inject IServiceProvider Services
+
+<PageTitle>۴کاماز · معاملات</PageTitle>
+<div class="page-heading"><div><p class="eyebrow">عملیات / معاملات</p><h1>معاملات</h1><p class="subheading">سوابق محلی و وضعیت تأییدشدهٔ موقعیت</p></div><a class="button button-secondary" href="/positions">نمای موقعیت‌ها</a></div>
+<section class="workspace-strip" aria-label="خلاصه معاملات"><div><span>منبع</span><strong>دفتر محلی</strong></div><div><span>تعداد معاملات</span><strong>@(_deals?.Count.ToString() ?? "—")</strong></div><div><span>موقعیت</span><strong>@_positionSource</strong></div></section>
+@if (_deals is null)
+{
+    <div class="loading-card" role="status">در حال خواندن معاملات…</div>
+}
+else
+{
+    <section class="panel workspace-panel">
+        <div class="panel-heading"><div><p class="eyebrow">فهرست</p><h2>معاملات ذخیره‌شده</h2></div><span class="status-badge status-neutral">@_deals.Count ردیف</span></div>
+        @if (_deals.Count == 0)
+        {
+            <div class="empty-state"><div class="empty-icon" aria-hidden="true">◫</div><h2>معامله‌ای ثبت نشده است</h2><p>فهرست از سوابق پایدار محلی خوانده می‌شود.</p></div>
+        }
+        else
+        {
+            <div class="table-shell"><table class="data-table workspace-table"><thead><tr><th>نماد / ربات</th><th>وضعیت</th><th>مقدار موقعیت</th><th>میانگین ورود</th><th>آخرین تغییر</th><th>جزئیات</th></tr></thead><tbody>
+            @foreach (var deal in _deals)
+            {
+                _progress.TryGetValue(deal.Id, out var progress);
+                <tr><td><strong dir="ltr">@deal.Symbol</strong><small>@deal.BotName</small></td>
+                    <td><span class="status-badge @StateClass(deal.State)" dir="ltr">@deal.State</span></td>
+                    <td class="numeric-cell">@(progress?.State == "POSITION_VERIFIED" ? progress.PositionQuantity : "ناموجود")</td>
+                    <td class="numeric-cell">@(progress?.State == "POSITION_VERIFIED" ? $"{progress.AverageEntryNumerator}/{progress.AverageEntryDenominator} USDT" : "ناموجود")</td>
+                    <td><time dir="ltr" datetime="@deal.UpdatedAtUtc.ToString("O")">@deal.UpdatedAtUtc.ToLocalTime().ToString("yyyy-MM-dd HH:mm")</time></td>
+                    <td><a class="button button-secondary deal-detail-link" href="/deals/@deal.Id" aria-label="جزئیات معامله @deal.Symbol @deal.Id">مشاهده</a></td></tr>
+            }
+            </tbody></table></div>
+        }
+    </section>
+}
+@code {
+    private IReadOnlyList<DealView>? _deals;
+    private readonly Dictionary<Guid, SyntheticAveragingProgressView> _progress = [];
+    private SyntheticExecutionService? _syntheticExecution;
+    private string _positionSource = "synthetic workflow disabled; no position authority";
+    protected override async Task OnInitializedAsync()
+    {
+        _deals = await Workspace.ListDealsAsync();
+        _syntheticExecution = Services.GetService<SyntheticExecutionService>();
+        if (_syntheticExecution is null) return;
+
+        _positionSource = "development-only synthetic evidence";
+        foreach (var deal in _deals)
+        {
+            try
+            {
+                _progress[deal.Id] = await _syntheticExecution.ReadAveragingProgressAsync(deal.Id);
+            }
+            catch (Exception)
+            {
+                _positionSource = "synthetic status unavailable; position remains UNKNOWN";
+            }
+        }
+    }
+    private static string StateClass(string state) => state == "SyntheticOpen" ? "status-active" : "status-neutral";
+}

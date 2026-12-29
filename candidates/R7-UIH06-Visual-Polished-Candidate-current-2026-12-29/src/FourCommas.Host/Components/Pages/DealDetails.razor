@@ -1,0 +1,132 @@
+@page "/deals/{Id:guid}"
+@inject ProductWorkspaceService Workspace
+@inject SyntheticExecutionService SyntheticExecution
+@inject SyntheticStartupReconciliation Recovery
+@inject IJSRuntime Browser
+
+<PageTitle>۴کاماز · جزئیات معامله</PageTitle>
+<div class="page-heading"><div><p class="eyebrow"><a href="/deals">معاملات</a> / جزئیات</p><h1>جزئیات معامله</h1><p class="subheading">اطلاعات از سوابق Host و snapshot محلی؛ فیلدهای بدون قرارداد تأییدشده نشان‌گذاری شده‌اند.</p></div><a class="button button-secondary" href="/deals">بازگشت به معاملات</a></div>
+@if (_error is not null)
+{
+    <section class="notice notice-warning" role="alert"><div><strong>خواندن اطلاعات معامله با خطا روبه‌رو شد</strong><p>@_error</p></div></section>
+}
+@if (!_loaded)
+{
+    <div class="loading-card" role="status">در حال خواندن جزئیات معامله…</div>
+}
+else if (_deal is null)
+{
+    <section class="empty-state"><h2>معامله پیدا نشد یا داده در دسترس نیست</h2><p>هیچ دادهٔ نمونه‌ای برای این شناسه نمایش داده نمی‌شود.</p></section>
+}
+else
+{
+    <section class="panel"><div class="panel-heading"><div><p class="eyebrow">نمای کلی · منبع: Deal store</p><h2 class="mono" dir="ltr">@_deal.Symbol</h2></div><span class="status-badge status-neutral">@_deal.State</span></div>
+    <dl class="status-list"><div><dt>شناسهٔ معامله</dt><dd class="mono" dir="ltr">@_deal.Id</dd></div><div><dt>ربات</dt><dd>@_deal.BotName</dd></div><div><dt>وضعیت فعلی</dt><dd>@_deal.State</dd></div><div><dt>نسخهٔ پیکربندی</dt><dd>@_deal.ConfigurationVersion</dd></div><div><dt>نسخهٔ معامله</dt><dd>@_deal.Version</dd></div><div><dt>آخرین تغییر</dt><dd dir="ltr">@_deal.UpdatedAtUtc.ToLocalTime().ToString("yyyy-MM-dd HH:mm:ss")</dd></div><div><dt>جهت</dt><dd>در قرارداد نمای معامله موجود نیست</dd></div></dl></section>
+
+    <section class="panel"><div class="panel-heading"><div><p class="eyebrow">ورود اولیه</p><h2>Entry</h2></div><span class="status-badge status-warning">موجود نیست</span></div><p>قیمت و مقدار پرشدن Entry از قرارداد فعلی نمای UI قابل خواندن نیست؛ از مقدار نظری پیکربندی به‌عنوان fill استفاده نشده است.</p></section>
+
+    <section class="panel"><div class="panel-heading"><div><p class="eyebrow">دادهٔ محلی هماهنگ‌کننده</p><h2>پیشرفت میانگین‌گیری</h2></div><span class="status-badge @(_progress?.State == "POSITION_VERIFIED" ? "status-neutral" : "status-warning")">@(_progress?.State ?? "در دسترس نیست")</span></div>
+    @if (_progress?.State == "POSITION_VERIFIED")
+    {<dl class="status-list"><div><dt>مقدار پوزیشن</dt><dd dir="ltr">@_progress.PositionQuantity</dd></div><div><dt>میانگین ورود دقیق</dt><dd dir="ltr">@_progress.AverageEntryNumerator / @_progress.AverageEntryDenominator</dd></div><div><dt>میانگین‌گیری بعدی</dt><dd>@(_progress.NextAveragingOrder?.ToString() ?? "وجود ندارد")</dd></div><div><dt>آستانهٔ بعدی</dt><dd dir="ltr">@(_progress.NextAveragingThreshold ?? "در دسترس نیست")</dd></div></dl>}
+    else {<p>پوزیشن و میانگین ورود از snapshot فعلی قابل تأیید نیستند.</p>}
+    </section>
+
+    <section class="panel"><div class="panel-heading"><div><p class="eyebrow">سفارش‌های پایدار</p><h2>سفارش‌ها</h2></div><span class="status-badge status-warning">قرارداد UI در دسترس نیست</span></div><p>شناسه و وضعیت سفارش، مقدار و پرشدن جزئی، نقش، و وضعیت آشتی از endpoint فعلی Host در دسترس نیست.</p></section>
+    <section class="panel"><div class="panel-heading"><div><p class="eyebrow">سوابق execution</p><h2>Fillهای منفرد</h2></div><span class="status-badge status-warning">قرارداد UI در دسترس نیست</span></div><p>هیچ fill منفردی از روی رویدادهای مالی بازسازی یا تکرار نمی‌شود؛ API فعلی این هویت‌ها را برای نمایش ارائه نمی‌کند.</p></section>
+
+    <SyntheticExitEvidence Model="_exit" Deal="_deal" />
+
+    <section class="panel"><div class="panel-heading"><div><p class="eyebrow">فقط دادهٔ قطعی</p><h2>خلاصهٔ مالی و موقعیت</h2></div><span class="status-badge status-warning">جمع‌بندی مالی تأییدشده موجود نیست</span></div>
+    @if (_progress?.State == "POSITION_VERIFIED") {<dl class="status-list"><div><dt>مقدار پوزیشن</dt><dd dir="ltr">@_progress.PositionQuantity</dd></div><div><dt>میانگین ورود</dt><dd dir="ltr">@_progress.AverageEntryNumerator / @_progress.AverageEntryDenominator</dd></div><div><dt>وضعیت منبع</dt><dd>تأییدشده از snapshot مصنوعی هماهنگ‌کننده</dd></div></dl>} else {<p>مقدار پوزیشن و میانگین ورود قابل تأیید نیستند.</p>}
+    <p>سرمایهٔ مصرف‌شده، PnL محقق‌نشده/محقق‌شده، کارمزد و funding از روی fillها محاسبه نمی‌شوند؛ سیاست settlement/PnL به‌عنوان قرارداد کامل در دسترس نیست.</p>
+    <h3>رویدادهای دفتر مالی · منبع: B06 persisted events</h3>
+    @if (_events is null) {<p role="status">رویدادهای مالی قابل خواندن نیستند.</p>}
+    else if (_events.Count == 0) {<p>رویداد مالی برای این معامله ثبت نشده است.</p>}
+    else {<div class="table-shell"><table class="data-table"><thead><tr><th>هویت رویداد</th><th>نوع</th><th>مقدار دقیق ثبت‌شده</th><th>ارز/بعد</th><th>زمان UTC</th><th>شواهد</th></tr></thead><tbody>@foreach (var e in _events){<tr><td class="mono">@e.EventIdentity</td><td>@e.Category</td><td class="mono">@e.AmountNumerator / @e.AmountDenominator</td><td>@e.Dimension · @e.Currency</td><td class="mono" dir="ltr">@e.OccurredAtUtc.ToString("O")</td><td>@(e.EvidenceComplete ? "کامل" : "ناقص") · @e.Attribution</td></tr>}</tbody></table></div>}
+    <h3>رسیدهای settlement · رسید پایدار، نه محاسبهٔ PnL</h3>
+    @if (_settlements is null) {<p role="status">وضعیت رسیدها قابل خواندن نیست.</p>}
+    else if (_settlements.Count == 0) {<p>رسید settlement برای این معامله وجود ندارد.</p>}
+    else {<div class="table-shell"><table class="data-table"><thead><tr><th>شناسه</th><th>Revision</th><th>خلاصهٔ قراردادی ذخیره‌شده</th><th>Digest</th><th>ثبت UTC</th></tr></thead><tbody>@foreach (var s in _settlements){<tr><td class="mono">@s.SettlementIdentity</td><td>@s.Revision</td><td class="mono">@s.TotalsJson</td><td class="mono">@s.ReceiptDigest</td><td class="mono" dir="ltr">@s.CreatedAtUtc.ToString("O")</td></tr>}</tbody></table></div>}
+    </section>
+
+    <section class="panel"><h2>وضعیت رزرو سرمایه</h2><p role="status">وضعیت مستقل رزرو برای این معامله در قرارداد خواندن فعلی موجود نیست. آزادسازی سرمایه تأیید نشده است.</p></section>
+
+    <section class="panel"><div class="panel-heading"><div><p class="eyebrow">تصمیم Host</p><h2>بازیابی و آشتی</h2></div><span class="status-badge @(_recoveryItem?.Classification is null ? "status-warning" : _recoveryItem.Classification == "COMPLETED" ? "status-neutral" : "status-warning")">@(_recoveryItem?.Classification ?? Recovery.Snapshot.State)</span></div>
+    @if (Recovery.Snapshot.State == "reconciling") {<p role="status">بازیابی در حال اجراست؛ تا نتیجهٔ Host، وضعیت را موفق تلقی نکنید.</p>}
+    else if (_recoveryItem is not null) {<p><strong>@_recoveryItem.OperatorAction</strong></p><p>@(_recoveryItem.Detail ?? "جزئیات بیشتری از Host دریافت نشد.")</p><p>Intent: <span class="mono">@(_recoveryItem.IntentId?.ToString("D") ?? "—")</span> · Operation: <span class="mono">@(_recoveryItem.OperationId?.ToString("D") ?? "—")</span></p>}
+    else if (Recovery.Snapshot.State == "reconciled") {<p>Host وضعیت بازیابی را reconciled اعلام کرده است. برای این معامله مورد unresolved در snapshot گزارش نشده است.</p>}
+    else {<p>وضعیت recovery هنوز قابل تأیید نیست. اقدام مجدد خودکار انجام نمی‌شود.</p>}
+    <p>آخرین snapshot Host: <span class="mono" dir="ltr">@Recovery.Snapshot.ReconciledAtUtc.ToString("O")</span> · UNKNOWN شمارش‌شده: @Recovery.Snapshot.UnknownCount · قرنطینه: @Recovery.Snapshot.QuarantinedCount</p>
+    </section>
+
+    <section class="panel"><div class="panel-heading"><div><p class="eyebrow">Timeline</p><h2>فعالیت معامله</h2></div><span class="status-badge status-neutral">سوابق ثبت‌شده</span></div>
+    @if ((_events?.Count ?? 0) == 0 && (_settlements?.Count ?? 0) == 0) {<p>رویداد یا رسید ثبت‌شده‌ای برای timeline موجود نیست.</p>}
+    else {<ol class="deal-activity">@if (_events is not null){@foreach(var e in _events){<li><time class="mono" datetime="@e.OccurredAtUtc.ToString("O")">@e.OccurredAtUtc.ToLocalTime().ToString("yyyy-MM-dd HH:mm:ss")</time><strong>@e.Category</strong><span>@e.EventIdentity · @(e.EvidenceComplete ? "evidence کامل" : "evidence ناقص")</span></li>}}@if (_settlements is not null){@foreach(var s in _settlements){<li><time class="mono" datetime="@s.CreatedAtUtc.ToString("O")">@s.CreatedAtUtc.ToLocalTime().ToString("yyyy-MM-dd HH:mm:ss")</time><strong>رسید settlement ذخیره شد</strong><span>@s.SettlementIdentity · revision @s.Revision</span></li>}}</ol>}
+    </section>
+}
+@code {
+    [Parameter] public Guid Id { get; set; }
+    private SyntheticExitReadModel? _exit;
+    private Guid? _exitRequestedFor;
+    private sealed record ExitResponse(bool Ok, string? Body);
+    private DealView? _deal;
+    private SyntheticAveragingProgressView? _progress;
+    private IReadOnlyList<FinancialEventView>? _events;
+    private IReadOnlyList<SettlementView>? _settlements;
+    private SyntheticRecoveryItem? _recoveryItem;
+    private bool _loaded;
+    private string? _error;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        _loaded = false;
+        _error = null;
+        _deal = null;
+        _exit = null;
+        _exitRequestedFor = null;
+        _progress = null;
+        _events = null;
+        _settlements = null;
+        _recoveryItem = null;
+        try
+        {
+            _deal = (await Workspace.ListDealsAsync()).FirstOrDefault(x => x.Id == Id);
+            if (_deal is null) return;
+            try { _progress = await SyntheticExecution.ReadAveragingProgressAsync(Id); }
+            catch (Exception) { _error = "Averaging status unavailable."; }
+            try { _events = (await Workspace.ListFinancialEventsAsync(Id)).Where(x => x.DealId == Id).ToArray(); }
+            catch (Exception) { _error = JoinError(_error, "Financial event history unavailable."); }
+            try { _settlements = (await Workspace.ListSettlementsAsync()).Where(x => x.DealId == Id).ToArray(); }
+            catch (Exception) { _error = JoinError(_error, "Settlement receipts unavailable."); }
+            _recoveryItem = Recovery.Snapshot.Items.SingleOrDefault(x => x.DealId == Id);
+        }
+        catch (Exception) { _error = "Deal overview unavailable."; }
+        finally { _loaded = true; }
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!_loaded || _deal is null || _exitRequestedFor == Id) return;
+        var requested = Id;
+        _exitRequestedFor = requested;
+        try
+        {
+            // Same-origin authenticated GET using the existing browser cookie.
+            var response = await Browser.InvokeAsync<ExitResponse>("fourCommasRecoveryApi.readSyntheticExit",
+                requested.ToString("D"));
+            if (Id != requested) return;
+            _exit = response.Ok && response.Body is not null
+                ? System.Text.Json.JsonSerializer.Deserialize<SyntheticExitReadModel>(response.Body,
+                    new System.Text.Json.JsonSerializerOptions(System.Text.Json.JsonSerializerDefaults.Web))
+                : null;
+        }
+        catch (Exception)
+        {
+            if (Id != requested) return;
+            _exit = null;
+        }
+        await InvokeAsync(StateHasChanged);
+    }
+
+    private static string JoinError(string? current, string next) => current is null ? next : $"{current} · {next}";
+}

@@ -1,0 +1,33 @@
+@page "/analytics"
+@inject ProductWorkspaceService Workspace
+
+<PageTitle>۴کاماز · تحلیل</PageTitle>
+<div class="page-heading"><div><p class="eyebrow">گزارش‌ها / تحلیل</p><h1>تحلیل سوابق مالی</h1><p class="subheading">شمارش رویدادهای ثبت‌شده به تفکیک نوع و وضعیت شواهد</p></div><a href="/ledger" class="button button-secondary">دفتر مالی</a></div>
+<section class="notice notice-info"><span class="notice-mark">i</span><p>گزارش از حداکثر ۲۵۰ رویداد اخیر محلی تهیه می‌شود؛ بازه فقط روی همین ردیف‌ها اعمال می‌شود. سود، بازده و ارزش لحظه‌ای بدون قرارداد محاسبه نمایش داده نمی‌شوند.</p></section>
+<section class="panel workspace-panel"><div class="panel-heading"><div><p class="eyebrow">بازه UTC</p><h2>فیلتر گزارش</h2></div></div>
+    <div class="analytics-filters"><label>از تاریخ UTC <input type="date" @bind="_from" /></label><label>تا تاریخ UTC (شامل) <input type="date" @bind="_to" /></label></div>
+    @if (_from > _to) { <p role="alert">تاریخ شروع باید پیش از پایان باشد.</p> }
+</section>
+@if (_events is null) { <p role="status">در حال خواندن رویدادها…</p> }
+else if (_from <= _to)
+{
+    var selected = _events.Where(e => e.OccurredAtUtc.UtcDateTime.Date >= _from.Date && e.OccurredAtUtc.UtcDateTime.Date <= _to.Date).ToArray();
+    <section class="workspace-strip"><div><span>رویدادها</span><strong>@selected.Length</strong></div><div><span>شواهد کامل</span><strong>@selected.Count(e => e.EvidenceComplete)</strong></div><div><span>شواهد ناقص</span><strong>@selected.Count(e => !e.EvidenceComplete)</strong></div></section>
+    <section class="panel workspace-panel"><div class="panel-heading"><div><p class="eyebrow">تفکیک</p><h2>رویدادها بر اساس نوع</h2></div></div>
+    @if (selected.Length == 0) { <div class="empty-state"><div class="empty-icon" aria-hidden="true">▥</div><h2>رویدادی در این بازه ثبت نشده است</h2><p>بازهٔ گزارش را تغییر دهید یا دفتر مالی را بررسی کنید.</p></div> }
+    else
+    {
+        <div class="table-shell"><table class="data-table workspace-table"><thead><tr><th>نوع</th><th>تعداد</th><th>کامل</th><th>ناقص</th></tr></thead><tbody>
+        @foreach (var group in selected.GroupBy(e => e.Category).OrderBy(g => g.Key))
+        { <tr><td>@group.Key</td><td>@group.Count()</td><td>@group.Count(e => e.EvidenceComplete)</td><td>@group.Count(e => !e.EvidenceComplete)</td></tr> }
+        </tbody></table></div>
+    }
+    </section>
+}
+@code {
+    private IReadOnlyList<FinancialEventView>? _events;
+    private DateTime _from = DateTime.UtcNow.Date.AddDays(-30);
+    private DateTime _to = DateTime.UtcNow.Date;
+    protected override async Task OnInitializedAsync() => _events = await Workspace.ListFinancialEventsAsync();
+}
+

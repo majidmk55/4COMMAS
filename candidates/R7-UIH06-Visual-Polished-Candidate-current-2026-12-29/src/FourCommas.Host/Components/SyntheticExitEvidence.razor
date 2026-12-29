@@ -1,0 +1,67 @@
+@namespace FourCommas.Host.Components
+
+<section class="panel">
+    <div class="panel-heading">
+        <div><p class="eyebrow">شواهد پایدار · Synthetic</p><h2>Take Profit / Stop Loss</h2></div>
+        <span class="status-badge status-warning">@(CanDisplay ? Model!.State : "در دسترس نیست")</span>
+    </div>
+    @if (!CanDisplay)
+    {
+        <p role="status">شواهد معتبر و تازهٔ خروج برای این معامله در دسترس نیست.</p>
+        @if (Model is { Complete: false } && Model.DealId == Deal?.Id && Model.AccountId == Deal?.AccountId)
+        {
+            <p class="mono" dir="ltr">@Model.UnavailableReason</p>
+        }
+    }
+    else
+    {
+        var exit = Model!;
+        <dl class="status-list">
+            <div><dt>نسل موقعیت / نسخه راهبرد</dt><dd>@exit.PositionGeneration / @exit.StrategyRevision</dd></div>
+            <div><dt>نقش خروج</dt><dd>@(exit.Role ?? "قصد خروج ثبت نشده")</dd></div>
+            <div><dt>شناسه قصد</dt><dd class="mono" dir="ltr">@(exit.IntentId?.ToString("D") ?? "—")</dd></div>
+            @if (exit.IntentId is not null)
+            {
+                <div><dt>ترتیب خروج</dt><dd>@exit.ExitOrdinal</dd></div>
+                <div><dt>مقدار ثابت</dt><dd dir="ltr">@exit.FrozenQuantity @exit.QuantityUnit</dd></div>
+                <div><dt>Digest قصد</dt><dd class="mono" dir="ltr">@exit.PayloadDigest</dd></div>
+            }
+            <div><dt>تصمیم ثبت‌شده</dt><dd>@exit.TriggerDecision</dd></div>
+            <div><dt>Bid / Ask</dt><dd dir="ltr">@exit.Bid / @exit.Ask</dd></div>
+            <div><dt>زمان مشاهده UTC / توالی</dt><dd dir="ltr">@exit.QuoteObservedAtUtc?.ToString("O") / @exit.QuoteSequence</dd></div>
+            <div><dt>شناسه مشاهده</dt><dd class="mono" dir="ltr">@exit.QuoteIdentity</dd></div>
+            <div><dt>Digest مشاهده</dt><dd class="mono" dir="ltr">@exit.QuotePayloadDigest</dd></div>
+            <div><dt>مقدار پرشده ثبت‌شده</dt><dd dir="ltr">@(exit.CumulativeFilledQuantity?.ToString(System.Globalization.CultureInfo.InvariantCulture) ?? "—")</dd></div>
+            <div><dt>باقیمانده بازسازی‌شده</dt><dd dir="ltr">@(exit.ResidualQuantity?.ToString(System.Globalization.CultureInfo.InvariantCulture) ?? "—")</dd></div>
+            <div><dt>آشتی</dt><dd>@exit.ReconciliationStatus</dd></div>
+            <div><dt>دلیل عدم تکرار</dt><dd>@(exit.NoRetryReason ?? "—")</dd></div>
+            <div><dt>رسید رزرو</dt><dd class="mono" dir="ltr">@(exit.ReservationReceiptId?.ToString("D") ?? "در دسترس نیست")</dd></div>
+            <div><dt>وضعیت رزرو</dt><dd>@(exit.ReservationDisposition ?? "در دسترس نیست")</dd></div>
+            <div><dt>مقدار رزرو ثبت‌شده</dt><dd dir="ltr">@(exit.ReservedQuantity ?? "—")</dd></div>
+        </dl>
+        @if (exit.Fills.Count > 0)
+        {
+            <div class="table-shell"><table class="data-table">
+                <thead><tr><th>Fill</th><th>مقدار / واحد</th><th>قیمت</th><th>زمان UTC</th><th>توالی</th></tr></thead>
+                <tbody>
+                @foreach (var fill in exit.Fills)
+                {
+                    <tr><td class="mono">@fill.FillId</td><td dir="ltr">@fill.Quantity @fill.QuantityUnit</td><td>@fill.Price</td><td dir="ltr">@fill.FilledAtUtc.ToString("O")</td><td>@fill.Sequence</td></tr>
+                }
+                </tbody>
+            </table></div>
+        }
+        else { <p>Fill خروج ثبت‌شده‌ای در شواهد کامل موجود نیست.</p> }
+    }
+    <p>باقیمانده بازسازی‌شده، تأیید مستقل بسته‌شدن یا مجوز آزادسازی رزرو نیست.</p>
+</section>
+
+@code {
+    [Parameter] public SyntheticExitReadModel? Model { get; set; }
+    [Parameter] public DealView? Deal { get; set; }
+
+    private bool CanDisplay => Model is { Complete: true, Freshness: "FRESH", Environment: "SYNTHETIC" }
+        && Deal is not null && Model.DealId == Deal.Id && Model.AccountId == Deal.AccountId
+        && Model.StrategyRevision == Deal.ConfigurationVersion && Model.PositionGeneration > 0
+        && Model.Fills.All(fill => Model.IntentId == fill.IntentId);
+}

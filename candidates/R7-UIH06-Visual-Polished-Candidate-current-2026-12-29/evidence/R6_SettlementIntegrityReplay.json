@@ -1,0 +1,47 @@
+{
+  "suite": "R6 settlement replay and readback integrity regressions",
+  "recordedAtUtc": "2026-12-16T12:11:03Z",
+  "verification": {
+    "classification": "HISTORICAL_PRE_FOLLOWUP_RUN",
+    "command": "& 'D:\\44COMMAS\\_tools\\dotnet-10.0.404\\dotnet.exe' test .\\FourCommas.sln --no-restore -p:RestoreLockedMode=true --logger \"console;verbosity=minimal\"",
+    "sdk": "10.0.404",
+    "domainTestsPassed": 99,
+    "persistenceTestsPassed": 100,
+    "totalPassed": 199,
+    "failed": 0,
+    "skipped": 0,
+    "log": "R6_PreFollowup_FinalRegression.log",
+    "supersededBy": "finalRegression"
+  },
+  "finalRegression": {
+    "command": "& 'D:\\44COMMAS\\_tools\\dotnet-10.0.404\\dotnet.exe' test 'FourCommas.sln' --configuration Release --no-restore --logger 'console;verbosity=minimal'",
+    "sdk": "10.0.404",
+    "domainTestsPassed": 100,
+    "persistenceTestsPassed": 100,
+    "totalPassed": 200,
+    "failed": 0,
+    "skipped": 0,
+    "log": "R6_FinalRegression.log"
+  },
+  "settlementIntegrityChecks": [
+    "Canonical receipt JSON matches persisted settlement fields and receipt SHA-256",
+    "Input event digest is recomputed from linked event identities and payload digests",
+    "Coverage digest is recomputed from linked coverage identities and coverage-key digests",
+    "Linked event payloads are canonical and match their payload digests",
+    "Linked coverage evidence is canonical and matches its coverage-key digest",
+    "Persisted exact-rational event contributions reproduce settlement totals",
+    "Receipt-linked evidence matches its account, deal, environment, scope, interval, and contract revision",
+    "Request-bound recovery readback compares current scoped event and selected coverage identities with the immutable receipt",
+    "Latched financial and coverage conflicts prevent exact replay"
+  ],
+  "regressions": [
+    { "name": "Settlement_exact_replay_validates_and_preserves_the_original_receipt", "result": "PASS" },
+    { "name": "Settlement_replay_and_readback_reject_a_tampered_receipt_digest", "result": "PASS" },
+    { "name": "Settlement_replay_recomputes_event_digest_from_linked_financial_events", "result": "PASS" },
+    { "name": "Settlement_replay_rejects_a_modified_persisted_event_contribution", "result": "PASS" },
+    { "name": "Settlement_replay_rejects_a_changed_current_event_set", "result": "PASS" },
+    { "name": "Settlement_replay_rejects_superseded_current_coverage", "result": "PASS" }
+  ],
+  "corruptionSimulation": "Direct row alterations occurred only in disposable test SQLite databases. Tests removed the append-only trigger on the disposable fixture when simulating on-disk corruption. No historical or product database was modified.",
+  "qualification": "INTEGRATED_OFFLINE / PARTIAL"
+}

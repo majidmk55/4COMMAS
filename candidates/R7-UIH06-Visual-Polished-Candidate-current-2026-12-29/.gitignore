@@ -1,0 +1,14 @@
+.dotnet/
+**/bin/
+**/obj/
+**/TestResults/
+.vs/
+.idea/
+*.user
+*.suo
+*.db
+*.db-shm
+*.db-wal
+artifacts/
+secrets.json
+appsettings.Local.json

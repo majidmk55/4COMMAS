@@ -1,0 +1,57 @@
+@page "/positions"
+@inject ProductWorkspaceService Workspace
+@inject IServiceProvider Services
+
+<PageTitle>۴کاماز · موقعیت‌ها</PageTitle>
+<div class="page-heading"><div><p class="eyebrow">عملیات / موقعیت‌ها</p><h1>موقعیت‌ها</h1><p class="subheading">نمای فقط خواندنی موقعیت‌های مصنوعی از سوابق محلی</p></div><a href="/deals" class="button button-secondary">معاملات</a></div>
+<section class="notice notice-info"><span class="notice-mark">i</span><p>موقعیت فقط با snapshot تأییدشده نمایش داده می‌شود. نبود شواهد به معنی موقعیت صفر نیست.</p></section>
+<section class="panel workspace-panel">
+    <div class="panel-heading"><div><p class="eyebrow">موقعیت‌های محلی</p><h2>تفکیک موقعیت</h2></div></div>
+    @if (_rows is null) { <p role="status">در حال خواندن…</p> }
+    else if (_rows.Count == 0) { <div class="empty-state"><div class="empty-icon" aria-hidden="true">▥</div><h2>موقعیتی برای نمایش وجود ندارد</h2><p>سوابق معامله پس از ثبت محلی در اینجا بررسی می‌شوند.</p></div> }
+    else
+    {
+        @if (_unavailableReason is not null) { <p class="notice notice-warning" role="status">@_unavailableReason</p> }
+        <div class="table-shell"><table class="data-table workspace-table"><thead><tr><th>نماد</th><th>وضعیت شواهد</th><th>مقدار</th><th>میانگین ورود دقیق</th><th>معامله</th></tr></thead><tbody>
+        @foreach (var row in _rows)
+        {
+            <tr><td><strong dir="ltr">@row.Deal.Symbol</strong><small>@row.Deal.BotName</small></td>
+                <td><span class="status-badge @(row.Progress?.State == "POSITION_VERIFIED" ? "status-active" : "status-warning")" dir="ltr">@(row.Progress?.State ?? "UNKNOWN")</span></td>
+                <td class="numeric-cell">@(row.Progress?.State == "POSITION_VERIFIED" ? row.Progress.PositionQuantity : "ناموجود")</td>
+                <td class="numeric-cell">@(row.Progress?.State == "POSITION_VERIFIED" ? $"{row.Progress.AverageEntryNumerator}/{row.Progress.AverageEntryDenominator} USDT" : "ناموجود")</td>
+                <td><a href="/deals/@row.Deal.Id" class="button button-secondary deal-detail-link">جزئیات</a></td></tr>
+        }
+        </tbody></table></div>
+    }
+</section>
+@code {
+    private sealed record PositionRow(DealView Deal, SyntheticAveragingProgressView? Progress);
+    private IReadOnlyList<PositionRow>? _rows;
+    private string? _unavailableReason;
+    protected override async Task OnInitializedAsync()
+    {
+        var deals = await Workspace.ListDealsAsync();
+        var execution = Services.GetService<SyntheticExecutionService>();
+        if (execution is null)
+        {
+            _unavailableReason = "Development-only synthetic workflow is disabled. Position authority is unavailable; this is not a zero-position report.";
+            _rows = deals.Select(deal => new PositionRow(deal, null)).ToArray();
+            return;
+        }
+
+        var rows = new List<PositionRow>();
+        foreach (var deal in deals)
+        {
+            try
+            {
+                rows.Add(new(deal, await execution.ReadAveragingProgressAsync(deal.Id)));
+            }
+            catch (Exception)
+            {
+                _unavailableReason = "One or more synthetic position snapshots could not be read. Affected positions remain UNKNOWN.";
+                rows.Add(new(deal, null));
+            }
+        }
+        _rows = rows;
+    }
+}

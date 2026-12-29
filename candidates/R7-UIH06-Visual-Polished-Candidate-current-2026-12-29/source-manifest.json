@@ -1,0 +1,1337 @@
+[
+  {
+    "path": ".gitignore",
+    "bytes": 136,
+    "sha256": "ac71ad0a4c56dbc256e2c333335d05e2be481644c4218207cf04f4df92520476"
+  },
+  {
+    "path": "AGENTS.md",
+    "bytes": 979,
+    "sha256": "5e5f1c0cf15571e8aab187f8c813ede8b305bf54a1fa8b269a7a4d625397f8ba"
+  },
+  {
+    "path": "Directory.Build.props",
+    "bytes": 398,
+    "sha256": "68546f25b3efeefec49fb9d018a6f87f42e7290234199d02392b8a7fc8448aa2"
+  },
+  {
+    "path": "Directory.Packages.props",
+    "bytes": 784,
+    "sha256": "7f8990c9d82bf8cd15e69c2c83411e073abe660c102d0133ee07f0e5af2b623b"
+  },
+  {
+    "path": "docs\\CREDENTIAL_LIFECYCLE.md",
+    "bytes": 2682,
+    "sha256": "31a69e1452264552ec84f801745056aa01b46e19a05b5dc4fcb5917c777d0053"
+  },
+  {
+    "path": "docs\\P7_IMPLEMENTATION_STATUS.md",
+    "bytes": 38321,
+    "sha256": "5fee444121428c06938f4043ba627a67b838bc3846a2ddb7e7c43fd4b64c880c"
+  },
+  {
+    "path": "docs\\P8A_CALCULATION_STATUS_2026-11-19.md",
+    "bytes": 8160,
+    "sha256": "7553ebc08fc2a5d6646736242e575df9f3131e1568a780be588cce999bdf9b01"
+  },
+  {
+    "path": "docs\\W8_READINESS_PREPARATION_2026-12-12.md",
+    "bytes": 9800,
+    "sha256": "b245722398329e29cc1871b7af565292f5099d38cd976ffd99de9af970f7a675"
+  },
+  {
+    "path": "dotnet-tools.json",
+    "bytes": 195,
+    "sha256": "9bde58e6dcbcdc1c6e69b8718e2f443c1fc94bd05e8dc78cd4f987ba0d69f6e4"
+  },
+  {
+    "path": "evidence\\R6_FinalRegression.log",
+    "bytes": 1805,
+    "sha256": "d38131fd07929f39ee4082b6856fc548eff35a744b5067a5d0c818776c44d998"
+  },
+  {
+    "path": "evidence\\R6_PreFollowup_FinalRegression.log",
+    "bytes": 1792,
+    "sha256": "423d1686fb64a5e5f1816186345102c08a721b96712dbc14074637991818a39c"
+  },
+  {
+    "path": "evidence\\R6_ProcessCrashMatrix_FINAL.json",
+    "bytes": 81866,
+    "sha256": "3c59edb6e014b372c0516eacdf8f50fd128b80c85caa843a52909f11fbb16cfd"
+  },
+  {
+    "path": "evidence\\R6_ProcessCrashMatrix_FINAL.log",
+    "bytes": 83466,
+    "sha256": "fed8750071b6aaf57c4e63eec0a5b9baa27abeae6151115887d7143b02cd4cbd"
+  },
+  {
+    "path": "evidence\\R6_ReleaseBuild.log",
+    "bytes": 1427,
+    "sha256": "7b215020d83a8b4403f240296619d21e00c208501eb1109e26cebe62d29750c8"
+  },
+  {
+    "path": "evidence\\R6_SettlementIntegrityReplay.json",
+    "bytes": 2754,
+    "sha256": "9394adcea5ac494765ac16012d126d1c787be9a4dc2af4949932388b70e19153"
+  },
+  {
+    "path": "evidence\\R6_UI_ResponsiveProbe.json",
+    "bytes": 1169,
+    "sha256": "508a8af00e65e88def71ce31d79cd4c02b48f91d10371235c84cdab41c55e5bd"
+  },
+  {
+    "path": "FourCommas.sln",
+    "bytes": 10944,
+    "sha256": "5123810a4e09bc2d009aac5edc4baef605d0ab8335527587197a206516088618"
+  },
+  {
+    "path": "global.json",
+    "bytes": 109,
+    "sha256": "5d9f7839d9ec35739ede461f8ab097a24129d3d454d3d04815ac10bf67d83b88"
+  },
+  {
+    "path": "launch-local-host.ps1",
+    "bytes": 2974,
+    "sha256": "4dbc6c59fd0d109d8de89d1e8d828715cf4eade36afb079ce466906cc43b888b"
+  },
+  {
+    "path": "README.md",
+    "bytes": 4069,
+    "sha256": "60de2734f9cfa8a5cf0d4a549a278ca017cba97733f469d986247aa02f07f7d5"
+  },
+  {
+    "path": "src\\FourCommas.Domain\\Class1.cs",
+    "bytes": 64,
+    "sha256": "15ab74d74d7e25389ec12e32333262432777a09d3aec18094c3f6ecf8eb7c065"
+  },
+  {
+    "path": "src\\FourCommas.Domain\\FourCommas.Domain.csproj",
+    "bytes": 219,
+    "sha256": "61e3f2d043e37f0db4be1d8083dd31bebbfbb8fde2cf027327db2556c16bc385"
+  },
+  {
+    "path": "src\\FourCommas.Domain\\packages.lock.json",
+    "bytes": 66,
+    "sha256": "2241481b7e74dcdcd600303146b730ecc12cbd8e49aa55755ef95ee499fe229a"
+  },
+  {
+    "path": "src\\FourCommas.Domain\\Trading\\BcReservationReceipt.cs",
+    "bytes": 9550,
+    "sha256": "e95a1e5188240152ccfce09f229d2e6ed407e6f2a5d839700439b1acc2d51f27"
+  },
+  {
+    "path": "src\\FourCommas.Domain\\Trading\\CapabilityStatus.cs",
+    "bytes": 296,
+    "sha256": "a9375077230dfac32640e6d83072375aa1bde243b1957953b51d7eeca5ab4028"
+  },
+  {
+    "path": "src\\FourCommas.Domain\\Trading\\DcaAveragingProgress.cs",
+    "bytes": 3193,
+    "sha256": "a13ea2544df225af25e62ad4dc08d79127e3fa5452e4d07bfb32fe1832d4b597"
+  },
+  {
+    "path": "src\\FourCommas.Domain\\Trading\\DcaOrderCoordinator.cs",
+    "bytes": 50140,
+    "sha256": "7b14654a60b400c310095943d682450b7e01625953c72d300bbf16fb1d44a9e1"
+  },
+  {
+    "path": "src\\FourCommas.Domain\\Trading\\DcaOrderMinimumPolicy.cs",
+    "bytes": 2308,
+    "sha256": "1e200444c90f4707cd2340afa6afcb3d4ea029226e79d167fae039a34a1a19fa"
+  },
+  {
+    "path": "src\\FourCommas.Domain\\Trading\\DcaPlanCalculator.cs",
+    "bytes": 15848,
+    "sha256": "b198fa15031d79698e8f5e9bfbfae0a5eb082e3f15438155b027a7c07e4b2790"
+  },
+  {
+    "path": "src\\FourCommas.Domain\\Trading\\DcaRiskContractV2.cs",
+    "bytes": 4679,
+    "sha256": "8d10056ffc5a75b6adaae876ffe299a312026cd0f003df8d1e456d34405bc1ca"
+  },
+  {
+    "path": "src\\FourCommas.Domain\\Trading\\DcaRiskReserveCalculator.cs",
+    "bytes": 5309,
+    "sha256": "9e0f21ae694e93c2828ee1513bfa8d7a5faf8379d6c9ba9eea4cdc1c838e1e7b"
+  },
+  {
+    "path": "src\\FourCommas.Domain\\Trading\\DealState.cs",
+    "bytes": 197,
+    "sha256": "68a3067b2a0d74135eff8020675ce52c78d14149123156dbfaeb67be5b16b6d7"
+  },
+  {
+    "path": "src\\FourCommas.Domain\\Trading\\DomainEvent.cs",
+    "bytes": 242,
+    "sha256": "3d35235f115104ce05ff143d92ea499089dcc1a705e78c3afc7cde1a609347b2"
+  },
+  {
+    "path": "src\\FourCommas.Domain\\Trading\\FinancialContracts.cs",
+    "bytes": 45777,
+    "sha256": "59acd6ca53499c3d830cc684714e30e67313fa7281d066d274b284ac6d65a7cd"
+  },
+  {
+    "path": "src\\FourCommas.Domain\\Trading\\OrderIntent.cs",
+    "bytes": 6194,
+    "sha256": "d0209cc225d616e6f7b97734a042ccb169414df40aad38e2564fb0caa5a19aa3"
+  },
+  {
+    "path": "src\\FourCommas.Domain\\Trading\\SyntheticLongExitTrigger.cs",
+    "bytes": 1923,
+    "sha256": "760b80b6cdb92dfc610d3c580dd11868344b27744776a39fde2b39ecf598ffdc"
+  },
+  {
+    "path": "src\\FourCommas.Domain\\Trading\\SyntheticSettlement.cs",
+    "bytes": 3880,
+    "sha256": "5f805f58c90c09801d91ed1fb217af1dd72eb0f1b1f7ed3e7099e6293fabb28f"
+  },
+  {
+    "path": "src\\FourCommas.Domain\\Trading\\SyntheticSettlementEvidence.cs",
+    "bytes": 10758,
+    "sha256": "4ff91c9e1e3d620383280781a2f1060093d930d7f48639ff022f89e3399fd9a2"
+  },
+  {
+    "path": "src\\FourCommas.Domain\\Trading\\SyntheticTerminalReview.cs",
+    "bytes": 3604,
+    "sha256": "8dd2079fd7630e30d9714e72c5b2d0ecb71641064a2efab0646d580513c79621"
+  },
+  {
+    "path": "src\\FourCommas.Domain\\Trading\\TradingRecords.cs",
+    "bytes": 5036,
+    "sha256": "1660e8638adb7e73e76a37f62593c25a84bf40423473f8f41d5179723b03ceda"
+  },
+  {
+    "path": "src\\FourCommas.Domain\\Weex\\SyntheticPositionReview.cs",
+    "bytes": 2083,
+    "sha256": "173b432ce467276991c43ba780fe2dc73bb5cebfaf0efce91733cf279de66660"
+  },
+  {
+    "path": "src\\FourCommas.Domain\\Weex\\WeexV3Offline.cs",
+    "bytes": 3882,
+    "sha256": "ab98215ef87fb2920a91d455b66f64593b33d8c5ce151fb867d3f8a914ca91b4"
+  },
+  {
+    "path": "src\\FourCommas.Domain\\Weex\\WeexV3SyntheticReconciliation.cs",
+    "bytes": 3441,
+    "sha256": "cc7902f5bd6369e14674c87ad2f8aa277d1765bef0d6aebba28107debac1d17b"
+  },
+  {
+    "path": "src\\FourCommas.Host\\appsettings.Development.json",
+    "bytes": 305,
+    "sha256": "17a47c39108e50cbef49a5bb86a366fe7e415f721b4e6736bbf1fa858a4eb71d"
+  },
+  {
+    "path": "src\\FourCommas.Host\\appsettings.json",
+    "bytes": 151,
+    "sha256": "200332b434757a0054a3d356c91cde01f2c48712be8aa2bcb0f3e973619f06e3"
+  },
+  {
+    "path": "src\\FourCommas.Host\\Components\\_Imports.razor",
+    "bytes": 444,
+    "sha256": "232e25dcc89fe09cc3d063fd70e5e5100a1cfbb28774f916841b9073ff172b1c"
+  },
+  {
+    "path": "src\\FourCommas.Host\\Components\\App.razor",
+    "bytes": 775,
+    "sha256": "270553c8bf173764147176a01e10e9ccd75fe58b66cf7066331eb3f6be0b4856"
+  },
+  {
+    "path": "src\\FourCommas.Host\\Components\\Layout\\MainLayout.razor",
+    "bytes": 802,
+    "sha256": "c8387e2b8c65bb61f2f9ef1909e371d21cde330e911b57718767ed66ac888627"
+  },
+  {
+    "path": "src\\FourCommas.Host\\Components\\Layout\\MainLayout.razor.css",
+    "bytes": 661,
+    "sha256": "852be532ee0759befafb7ba9a81234dce970c5c7e5f91bf323a98fbe36f5eb1f"
+  },
+  {
+    "path": "src\\FourCommas.Host\\Components\\Layout\\NavMenu.razor",
+    "bytes": 1958,
+    "sha256": "9023acba738fe28a54af4b83d1ead0f33b5338487ff992b6c7ea2ddc7344228f"
+  },
+  {
+    "path": "src\\FourCommas.Host\\Components\\Layout\\NavMenu.razor.css",
+    "bytes": 2190,
+    "sha256": "ae42c719a1b90028339f861d5082e234f49d7a2b39908723b7d058aed8a1d894"
+  },
+  {
+    "path": "src\\FourCommas.Host\\Components\\Layout\\ReconnectModal.razor",
+    "bytes": 1362,
+    "sha256": "e1c8308c1ec6656c8f5cd50df3f1879b614e43109ad6b1e23ab26d6f1007c6db"
+  },
+  {
+    "path": "src\\FourCommas.Host\\Components\\Layout\\ReconnectModal.razor.css",
+    "bytes": 3873,
+    "sha256": "ba73539337ecff370e1ce8ebb9ebc0992d6ed100080a29f4bcac888f1ce1abd8"
+  },
+  {
+    "path": "src\\FourCommas.Host\\Components\\Layout\\ReconnectModal.razor.js",
+    "bytes": 2448,
+    "sha256": "e6efaff747ceb6d105cc4daa1cc18c3979b2f77224fc1686a8baeb9eeea67465"
+  },
+  {
+    "path": "src\\FourCommas.Host\\Components\\Pages\\Analytics.razor",
+    "bytes": 3094,
+    "sha256": "4cc2649f74924b93536b3ae4d5d3acad2bf4cc8d50c4e6d53896237bbc902c9a"
+  },
+  {
+    "path": "src\\FourCommas.Host\\Components\\Pages\\BotConfiguration.razor",
+    "bytes": 11546,
+    "sha256": "913ffe23841f000bacc386082aeaed81bd6c26ce6a4d397086bcfa98647471f8"
+  },
+  {
+    "path": "src\\FourCommas.Host\\Components\\Pages\\BotDetails.razor",
+    "bytes": 7541,
+    "sha256": "342d0df3e652d7b0a167bbc9076da84db922ab7755ca2519a6eb3bf21a78e57a"
+  },
+  {
+    "path": "src\\FourCommas.Host\\Components\\Pages\\Bots.razor",
+    "bytes": 2498,
+    "sha256": "50d6b4628ca42964611f97a1d90f1f94e4e8da93677eb83dc627005296a5fca8"
+  },
+  {
+    "path": "src\\FourCommas.Host\\Components\\Pages\\DealDetails.razor",
+    "bytes": 13228,
+    "sha256": "f31f9be107322a430200e305428691549ce5bcfeb6879d18b5ac7b38a52fee3c"
+  },
+  {
+    "path": "src\\FourCommas.Host\\Components\\Pages\\Deals.razor",
+    "bytes": 3920,
+    "sha256": "c5d30b66d82aec94c52cd9d09aa9436d9b644ae84caeb209cef3962ce55a48b6"
+  },
+  {
+    "path": "src\\FourCommas.Host\\Components\\Pages\\Error.razor",
+    "bytes": 1215,
+    "sha256": "e77473780e53f2ba6d42105b745d3eca7cdbdaec1d407bc46a8ce9338b43eb29"
+  },
+  {
+    "path": "src\\FourCommas.Host\\Components\\Pages\\Home.razor",
+    "bytes": 7113,
+    "sha256": "464bd9873a137b295d142a7bacb4a890de1d58550c50beb9898336bb98f0774c"
+  },
+  {
+    "path": "src\\FourCommas.Host\\Components\\Pages\\Ledger.razor",
+    "bytes": 3156,
+    "sha256": "6b9a94cd71a6c69951194bd4e75655062afe886001f62b4ebc219dd4f700370d"
+  },
+  {
+    "path": "src\\FourCommas.Host\\Components\\Pages\\NotFound.razor",
+    "bytes": 126,
+    "sha256": "c267b98a248a516f8ca8c79dd8410d9f09d9ad302466e65c6b9b959b5ffc7cbd"
+  },
+  {
+    "path": "src\\FourCommas.Host\\Components\\Pages\\Positions.razor",
+    "bytes": 3712,
+    "sha256": "c53dac27ab5bd2072892d30b32915500c17850b846ab6698d108ed71540d514d"
+  },
+  {
+    "path": "src\\FourCommas.Host\\Components\\Pages\\Recovery.razor",
+    "bytes": 11128,
+    "sha256": "77a02b1b501d9bf2af3d61cf0fef4f1dca00d33ef1bd81465a58863df64ebd62"
+  },
+  {
+    "path": "src\\FourCommas.Host\\Components\\Pages\\Settings.razor",
+    "bytes": 1702,
+    "sha256": "0e58f6440ec7079a40439be6cf66bfc37297cba7f450a54499c8cd7024590eff"
+  },
+  {
+    "path": "src\\FourCommas.Host\\Components\\Routes.razor",
+    "bytes": 300,
+    "sha256": "d8ad5bf563c9a858dc9d74bddb4a437f4347cd1cfce5fc81147d324668100c4e"
+  },
+  {
+    "path": "src\\FourCommas.Host\\Components\\SyntheticExitEvidence.razor",
+    "bytes": 4457,
+    "sha256": "00c010dc37806ea523c969525aa3c1c65dfc9a032c99ccd9cd8c75c44eefeb94"
+  },
+  {
+    "path": "src\\FourCommas.Host\\DatabaseBackupHostedService.cs",
+    "bytes": 2254,
+    "sha256": "bbcc409416c766c170024af67669e0cf62c51dd07358c4ed6e5d4e778bc89ebd"
+  },
+  {
+    "path": "src\\FourCommas.Host\\DealDetailUiContracts.cs",
+    "bytes": 1201,
+    "sha256": "12aeb83c3dcca5e68cddca8d22734507a00b7014e49c30e4cd61065f2bc2215c"
+  },
+  {
+    "path": "src\\FourCommas.Host\\FourCommas.Host.csproj",
+    "bytes": 714,
+    "sha256": "2cf0b693c87eb07d969cb92793912d64183afced3a11641bedb99ec735eeb35d"
+  },
+  {
+    "path": "src\\FourCommas.Host\\LocalAccountBoundary.cs",
+    "bytes": 3288,
+    "sha256": "0a8f45ef10ab9dcb5a495fefe02f028fa6d509e45aa1215ebc14e4e543330ba6"
+  },
+  {
+    "path": "src\\FourCommas.Host\\packages.lock.json",
+    "bytes": 12083,
+    "sha256": "42b39c5f2a07b807c2dce74cb5c13429e1fadcf9bfa9f4316bc9496d98c0c74d"
+  },
+  {
+    "path": "src\\FourCommas.Host\\ProductApiEndpoints.cs",
+    "bytes": 11803,
+    "sha256": "b59f0a35a0e0cfd76436518c2b9d3041927db2a6ae7c17106e2e029c6f3ff26b"
+  },
+  {
+    "path": "src\\FourCommas.Host\\ProductWorkspaceService.cs",
+    "bytes": 27566,
+    "sha256": "ddfd84c43e57db4df4c5f8527e52d5b1bc846472f078c3218539cabdbb5234f6"
+  },
+  {
+    "path": "src\\FourCommas.Host\\Program.cs",
+    "bytes": 20497,
+    "sha256": "08bfdce9f97d010ab82815c9c591758912cef663e2d00177c9dbd5613efbb410"
+  },
+  {
+    "path": "src\\FourCommas.Host\\Properties\\launchSettings.json",
+    "bytes": 390,
+    "sha256": "398d18dd6e3cf01050141ab8e98698ccd48e75af751652287b499ae1990de15d"
+  },
+  {
+    "path": "src\\FourCommas.Host\\R6SyntheticCrashInjection.cs",
+    "bytes": 13569,
+    "sha256": "694fdaa0e0fb455dbe952a12e48696f2b245dec4aa09269f798508e3af4e2ef0"
+  },
+  {
+    "path": "src\\FourCommas.Host\\RecoveryApiResponse.cs",
+    "bytes": 221,
+    "sha256": "bbba1b33a005d3e69c577914aeff55370f559a1503e9e755c44877bf1344e888"
+  },
+  {
+    "path": "src\\FourCommas.Host\\SyntheticDealConfigurationSnapshot.cs",
+    "bytes": 1639,
+    "sha256": "6591bc4afb2d845b5a24acd85353a53e99a69fd5bde226f559368d9ca95d50ec"
+  },
+  {
+    "path": "src\\FourCommas.Host\\SyntheticExecutionService.cs",
+    "bytes": 37754,
+    "sha256": "f3699809046f3d737f58df7ca570e38200bd8c696e5eb7847870a8f984f4c93f"
+  },
+  {
+    "path": "src\\FourCommas.Host\\SyntheticExitContinuation.cs",
+    "bytes": 7695,
+    "sha256": "f7d2fdb155e51d318f0ba099f0a03187138ef892853ab236ba1720d4f7a851d3"
+  },
+  {
+    "path": "src\\FourCommas.Host\\SyntheticExitEvaluation.cs",
+    "bytes": 19091,
+    "sha256": "3621e048070c4aa788d2dfaca455154c960ed674255970aa192d308804512ff1"
+  },
+  {
+    "path": "src\\FourCommas.Host\\SyntheticExitFixturePolicy.cs",
+    "bytes": 267,
+    "sha256": "81001dc4f383afc40e36aa3bc8788e434aa13bbfe894b7cb2c817a13ba80b7de"
+  },
+  {
+    "path": "src\\FourCommas.Host\\SyntheticExitProjectionCommit.cs",
+    "bytes": 5423,
+    "sha256": "02f19222f77e86a8a9c9a76dd3d4ede03b7bc134f5b961c9f4b1fd07a1a7aae4"
+  },
+  {
+    "path": "src\\FourCommas.Host\\SyntheticExitProjectionReadback.cs",
+    "bytes": 2299,
+    "sha256": "a25b7ceabc823202297d5eb9b0c3bbc818a9ea555f8064469903c575a0b12ee7"
+  },
+  {
+    "path": "src\\FourCommas.Host\\SyntheticExitReadContract.cs",
+    "bytes": 14905,
+    "sha256": "561ed295bc50cfcf1306cff7a2c8ad2f31f2279b14b4fddbbce0436420535cf9"
+  },
+  {
+    "path": "src\\FourCommas.Host\\SyntheticHostSettlementService.cs",
+    "bytes": 21098,
+    "sha256": "41c9881dc2693650fccb729a20caa527a7bd1e2a8f081d6a2370482f25ebccaa"
+  },
+  {
+    "path": "src\\FourCommas.Host\\SyntheticO2CommitmentSnapshotBuilder.cs",
+    "bytes": 13958,
+    "sha256": "79c9bf7aed9c6969746cdff38cfeed0d5fda25e6b518e90e14bbe0e3d39f33af"
+  },
+  {
+    "path": "src\\FourCommas.Host\\SyntheticRecoveryEngine.cs",
+    "bytes": 86138,
+    "sha256": "60a70222877c9db117595e7e5a2b88fe799ecf48ee6190e380a1da6d10fd5d3c"
+  },
+  {
+    "path": "src\\FourCommas.Host\\SyntheticStartupReconciliation.cs",
+    "bytes": 2526,
+    "sha256": "785d427e99734a87b9ce25764c1506c9022ca78a64e0d8e10fe0e80b52f2877d"
+  },
+  {
+    "path": "src\\FourCommas.Host\\wwwroot\\app.css",
+    "bytes": 14606,
+    "sha256": "4631fae5c38c6f1a8953918a397e05e4a159972d3b6e83a7da775687ac96ce9b"
+  },
+  {
+    "path": "src\\FourCommas.Host\\wwwroot\\favicon.png",
+    "bytes": 1148,
+    "sha256": "e265ac0f2dda1e5dfa65b1adf330722bb3ef7789115283604d8cd19f098f1f08"
+  },
+  {
+    "path": "src\\FourCommas.Host\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css",
+    "bytes": 70329,
+    "sha256": "632e7f841a919a6536309d532b03f6697a133baf8e8f3acb98922c0b65b2e07f"
+  },
+  {
+    "path": "src\\FourCommas.Host\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css.map",
+    "bytes": 203221,
+    "sha256": "c404fe9f6e4513986f3a38f67c6e1874ec2bd5b97822500904d83a3db84b4f61"
+  },
+  {
+    "path": "src\\FourCommas.Host\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.min.css",
+    "bytes": 51795,
+    "sha256": "e670c73068b27d91e5dd45de3ee84b0d047d9dc3df051d4725e64b5f224d576e"
+  },
+  {
+    "path": "src\\FourCommas.Host\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.min.css.map",
+    "bytes": 115986,
+    "sha256": "9202fec7056633c20eb35e659e81edf5d691d8b44c8811bf7188143dc290398e"
+  },
+  {
+    "path": "src\\FourCommas.Host\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.css",
+    "bytes": 70403,
+    "sha256": "099c6817cce368b97256472f5420e573c09e411d70d5132bbe0631df472cf243"
+  },
+  {
+    "path": "src\\FourCommas.Host\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.css.map",
+    "bytes": 203225,
+    "sha256": "fec890500f325fcdf48fe70be1a98a1d8df206d9f79fccf7120f95675e5ff749"
+  },
+  {
+    "path": "src\\FourCommas.Host\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.min.css",
+    "bytes": 51870,
+    "sha256": "bccc5372f902e0bcbb2e2013dc6f32132f44a53afb1607b849ccd6a74effa779"
+  },
+  {
+    "path": "src\\FourCommas.Host\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.min.css.map",
+    "bytes": 116063,
+    "sha256": "ec674e970ed4ff083269e52d166c4fcf9fcca6176f5523ed54e3a54e7f5cdf74"
+  },
+  {
+    "path": "src\\FourCommas.Host\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.css",
+    "bytes": 12065,
+    "sha256": "968f5823cd8e174defa2376ef97391dfe0d1acb229321a7364d9876cce420cc0"
+  },
+  {
+    "path": "src\\FourCommas.Host\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.css.map",
+    "bytes": 129371,
+    "sha256": "45727f4198817c75e83ed5d1d84802f9b168da97b71ad6d93bbdb646d88b1b34"
+  },
+  {
+    "path": "src\\FourCommas.Host\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.min.css",
+    "bytes": 10126,
+    "sha256": "97cbede68a33bfde7c78c77d4c5b0f016825f4924af5829f6d54acf2672143ce"
+  },
+  {
+    "path": "src\\FourCommas.Host\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.min.css.map",
+    "bytes": 51369,
+    "sha256": "d1ea954fada4a912c987da13a8b7881f852742c92a56389bf219767d7c65e258"
+  },
+  {
+    "path": "src\\FourCommas.Host\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.css",
+    "bytes": 12058,
+    "sha256": "57ca6c9c7a094bf30f9425d6c1cfc9ded1ada7d7378061519aab08420a67f868"
+  },
+  {
+    "path": "src\\FourCommas.Host\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.css.map",
+    "bytes": 129386,
+    "sha256": "3a8415c21ec0ae9edb5682b66624f1d92fff2ab9cfad23f33d9f770aa08c85ef"
+  },
+  {
+    "path": "src\\FourCommas.Host\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.min.css",
+    "bytes": 10198,
+    "sha256": "ffc8e1f217043052b24ba8285aa9cdbbbb7713364f0867506603bab02908f2d2"
+  },
+  {
+    "path": "src\\FourCommas.Host\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.min.css.map",
+    "bytes": 63943,
+    "sha256": "f75d33c3eacc75c8342ece3c013a7ae6f127f2b7791ef3f138a9b6c77fc20482"
+  },
+  {
+    "path": "src\\FourCommas.Host\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.css",
+    "bytes": 107823,
+    "sha256": "d81b9b80d50f950485ff4c0b15c45743f623ce4f6fb146c301e2b640cfa1fb2a"
+  },
+  {
+    "path": "src\\FourCommas.Host\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.css.map",
+    "bytes": 267535,
+    "sha256": "35f8eb73852bf45bf6a0112cc10588c819cd0cff7dabe2e12fecfde79dced1c6"
+  },
+  {
+    "path": "src\\FourCommas.Host\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.min.css",
+    "bytes": 85352,
+    "sha256": "2b213dc5b28ef42b98c741d7a482a0b1622f5e401f213b62435ef68f6eb0991b"
+  },
+  {
+    "path": "src\\FourCommas.Host\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.min.css.map",
+    "bytes": 180381,
+    "sha256": "ac70e68a9e09673b9a18e71243541242b21b1b411bdd98daf7086a485d736085"
+  },
+  {
+    "path": "src\\FourCommas.Host\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.css",
+    "bytes": 107691,
+    "sha256": "1fac2405b4b08ee6b6bde2684e1268e2ecb5eb58e9f833a2653968525719eaa4"
+  },
+  {
+    "path": "src\\FourCommas.Host\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.css.map",
+    "bytes": 267476,
+    "sha256": "a74055ab955efdda2104875f6eb66ca1036ed36252b0a875834c1bca242251a5"
+  },
+  {
+    "path": "src\\FourCommas.Host\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.min.css",
+    "bytes": 85281,
+    "sha256": "18052e9ba163c10f07ad719aa054671d3a9040ba658d719abd3ee6057f04f6a5"
+  },
+  {
+    "path": "src\\FourCommas.Host\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.min.css.map",
+    "bytes": 180217,
+    "sha256": "a3c5cadf699c63f15f70e4350f61c9bd5b99d184d74944590cb5c22b47e741e0"
+  },
+  {
+    "path": "src\\FourCommas.Host\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.css",
+    "bytes": 281046,
+    "sha256": "18a105d7cb38e01e5ed0ca255c092992a2e211b39594a7fa57262bfc6fc4ea9c"
+  },
+  {
+    "path": "src\\FourCommas.Host\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.css.map",
+    "bytes": 679755,
+    "sha256": "2b3355477a7b51919b6bde1d9c2b6573a8d78cae6ead23e267f78d9ca4e60e4c"
+  },
+  {
+    "path": "src\\FourCommas.Host\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.min.css",
+    "bytes": 232803,
+    "sha256": "3c8f27e6009ccfd710a905e6dcf12d0ee3c6f2ac7da05b0572d3e0d12e736fc8"
+  },
+  {
+    "path": "src\\FourCommas.Host\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.min.css.map",
+    "bytes": 589892,
+    "sha256": "f12338536350a422c64d02d6e43ff1dea493c3156ad823fe19761cdd5d56c05b"
+  },
+  {
+    "path": "src\\FourCommas.Host\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.css",
+    "bytes": 280259,
+    "sha256": "8f91385c88f5a7590d9c38b4c75b5e5fd457a21d7f14d94fbc230bf589918764"
+  },
+  {
+    "path": "src\\FourCommas.Host\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.css.map",
+    "bytes": 679615,
+    "sha256": "ddb61652289560c65fbf6c2ae499d722c1e540a8122acfd57118af823819d61a"
+  },
+  {
+    "path": "src\\FourCommas.Host\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.min.css",
+    "bytes": 232911,
+    "sha256": "879944ecd9bc4a4788a411c763137df6ca4fdd5b8614a97935982ca1c8a5ef39"
+  },
+  {
+    "path": "src\\FourCommas.Host\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.min.css.map",
+    "bytes": 589087,
+    "sha256": "ad3cd79677a971bfef80502207e53b3834007ce9492df337818e8853b78800d9"
+  },
+  {
+    "path": "src\\FourCommas.Host\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js",
+    "bytes": 207819,
+    "sha256": "9a4a11a15db88d5fab08f59c1c34796b03f1f15bb3cc928dd226e1c59f7f59a3"
+  },
+  {
+    "path": "src\\FourCommas.Host\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js.map",
+    "bytes": 444579,
+    "sha256": "5aae1a596d6b41d27eea8020cb525073d2018c72fd4f730a7d74c136a3afd367"
+  },
+  {
+    "path": "src\\FourCommas.Host\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.min.js",
+    "bytes": 80721,
+    "sha256": "0833b2e9c3a26c258476c46266e6877fc75218625162e0460be9a3a098a61c6c"
+  },
+  {
+    "path": "src\\FourCommas.Host\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.min.js.map",
+    "bytes": 332090,
+    "sha256": "5e3e0763164143baaa1ca0706b6100ba0452f911d6ce9713b48e3dbe07b35125"
+  },
+  {
+    "path": "src\\FourCommas.Host\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.js",
+    "bytes": 135829,
+    "sha256": "7b189764d243c2e7177ee8dedc26d73dbb92ebe12bcb7cfdb0ffa9826be1f270"
+  },
+  {
+    "path": "src\\FourCommas.Host\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.js.map",
+    "bytes": 305438,
+    "sha256": "10f44b829a9691a84bc449fa0948dd33be91218230d71747c136de1ecb2e8ffe"
+  },
+  {
+    "path": "src\\FourCommas.Host\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.min.js",
+    "bytes": 73935,
+    "sha256": "4197454f564d765cb8ae681406d5e65c54bd054d454dafac3deea1efde2c1514"
+  },
+  {
+    "path": "src\\FourCommas.Host\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.min.js.map",
+    "bytes": 222455,
+    "sha256": "4ec6eff33e9594d815113f31bf3ff22e8fefe622474c08f62788648633f5ac73"
+  },
+  {
+    "path": "src\\FourCommas.Host\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.js",
+    "bytes": 145401,
+    "sha256": "f945bcd36c2055f9e36926ddc321cb954ec056995bd164e83a5bcdd429f321a7"
+  },
+  {
+    "path": "src\\FourCommas.Host\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.js.map",
+    "bytes": 306606,
+    "sha256": "f56afb1f17bc802243a081e1e713f6f65757bc2de43761a489f423f5cf2f631e"
+  },
+  {
+    "path": "src\\FourCommas.Host\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.min.js",
+    "bytes": 60635,
+    "sha256": "de040986d9a3ed89d5d5f9ad6d5727015e9e238c2cd13af8f1b55909386d0864"
+  },
+  {
+    "path": "src\\FourCommas.Host\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.min.js.map",
+    "bytes": 220561,
+    "sha256": "648d357bf9ece3bdc62af0021b831c82025dc6f15f148c38c6ca704221bc61ee"
+  },
+  {
+    "path": "src\\FourCommas.Host\\wwwroot\\recovery-api.js",
+    "bytes": 982,
+    "sha256": "5c46aecd99dbab3073efa9e6f245bdbca9b2e6a2b0ece6c96a67129fa2876e4d"
+  },
+  {
+    "path": "src\\FourCommas.OfflineIntegration\\DResultEnvelopeV1.cs",
+    "bytes": 2868,
+    "sha256": "a6617347208eaa80748e6dbb933b4009b3e8bd93dd5065d364326a5655c0d9eb"
+  },
+  {
+    "path": "src\\FourCommas.OfflineIntegration\\FourCommas.OfflineIntegration.csproj",
+    "bytes": 406,
+    "sha256": "d5ae751af71b381853c43182dd359339be1d5791aea8ba181a12fa204ce52f7b"
+  },
+  {
+    "path": "src\\FourCommas.OfflineIntegration\\HostSettlementEvidence.cs",
+    "bytes": 6127,
+    "sha256": "d7139f23e563a4f761e11db5ff0058b56f9a03dab3a434a6bcd9d8a9b93f58b8"
+  },
+  {
+    "path": "src\\FourCommas.OfflineIntegration\\OfflineBcdFinancialIntegrationService.cs",
+    "bytes": 72439,
+    "sha256": "56affbcbde3ba4bb37e4d2e396ae5d60f889cfb6c3e6e2a799a87aca6d9ea87e"
+  },
+  {
+    "path": "src\\FourCommas.OfflineIntegration\\OfflineBcdWorkflowService.cs",
+    "bytes": 10348,
+    "sha256": "420da1b6180704c362a0ba1e53e1ef8d8b0034d5a6a86d20f48a69e1d1449962"
+  },
+  {
+    "path": "src\\FourCommas.OfflineIntegration\\packages.lock.json",
+    "bytes": 16090,
+    "sha256": "f7470962ce57fac64b58e8da81782c80a70459e4f055f2576214b2d07d95d7a0"
+  },
+  {
+    "path": "src\\FourCommas.OfflineIntegration\\SqliteSyntheticCReservationStore.cs",
+    "bytes": 61594,
+    "sha256": "d6e27be3669245c2ba963a03d7e8b903b2a26338b1f881d6477ddb1991c2c161"
+  },
+  {
+    "path": "src\\FourCommas.OfflineIntegration\\SyntheticExecutionAuthority.cs",
+    "bytes": 20353,
+    "sha256": "cdde4b938e3ab76528d356e633b9a2bf16af0d7a94650f91741ae86e9a17c285"
+  },
+  {
+    "path": "src\\FourCommas.OfflineIntegration\\SyntheticO2RiskFixture.cs",
+    "bytes": 5595,
+    "sha256": "d00349ff7b1eb8f83ed4484352c433a312e254705e9d3a1a87d6c85a199614bc"
+  },
+  {
+    "path": "src\\FourCommas.OfflineIntegration\\SyntheticRiskAdmissionAdapter.cs",
+    "bytes": 4824,
+    "sha256": "818cbb8b14f78c6a82bbb207407febc35d115628f62c6daedd0840e1a59e0763"
+  },
+  {
+    "path": "src\\FourCommas.OfflineIntegration\\SyntheticSessionD\\DecimalParser.cs",
+    "bytes": 4028,
+    "sha256": "0dbc45396d8ba0905bb5e9177c47f1b2aea9f7a76c5259945f4cdc3d12835b35"
+  },
+  {
+    "path": "src\\FourCommas.OfflineIntegration\\SyntheticSessionD\\DecimalValue.cs",
+    "bytes": 11099,
+    "sha256": "e8b2cddb2a5fe5ca5613ba00f387f930052ee256fdef4ed1b52a399b8533c3fb"
+  },
+  {
+    "path": "src\\FourCommas.OfflineIntegration\\SyntheticSessionD\\ExactDivision.cs",
+    "bytes": 10161,
+    "sha256": "19555890647b2625492a9daa88e96357f51c9e46b41462bc29d5534947a4a683"
+  },
+  {
+    "path": "src\\FourCommas.OfflineIntegration\\SyntheticSessionD\\ResourceBudget.cs",
+    "bytes": 8144,
+    "sha256": "f2a6268ea8bb40e65480fcb5b803dbea261b5fe681df16addb53e9d374fef6c2"
+  },
+  {
+    "path": "src\\FourCommas.OfflineIntegration\\SyntheticSessionD\\SyntheticSessionDNumericAdapter.cs",
+    "bytes": 1802,
+    "sha256": "aab24e4543725294735138277259540d67e583147d544e87cb8176315dec9754"
+  },
+  {
+    "path": "src\\FourCommas.Persistence\\BackupHealthState.cs",
+    "bytes": 1191,
+    "sha256": "4b331a6d04655d7eff79cedc539368d7b11cf85e7964242e05d926ca549932f6"
+  },
+  {
+    "path": "src\\FourCommas.Persistence\\BackupRetentionPolicy.cs",
+    "bytes": 3727,
+    "sha256": "faf38254a850bbc6d136e66b5f3b5b9b5bc86954df35654aa2f9a1ee69b1f7e0"
+  },
+  {
+    "path": "src\\FourCommas.Persistence\\Class1.cs",
+    "bytes": 69,
+    "sha256": "cca4eb21679b7f8debe62ab000453c096e6684b40f0c6cf75244effd94465401"
+  },
+  {
+    "path": "src\\FourCommas.Persistence\\CoordinatorIntentProjection.cs",
+    "bytes": 12792,
+    "sha256": "0aaaf323089fba0824976ac3ab13d7b6279c820912b3e073adcbc6d2fd1a703c"
+  },
+  {
+    "path": "src\\FourCommas.Persistence\\DatabaseBackupService.cs",
+    "bytes": 8031,
+    "sha256": "386fd38eea3bed70762f66d8406fdcca62c4d206bbef5374828faf5b557861e4"
+  },
+  {
+    "path": "src\\FourCommas.Persistence\\DesignTimeTradingDbContextFactory.cs",
+    "bytes": 493,
+    "sha256": "415e055ac8dcb0d2a1b6e72710c29cd69e6245e0c5bd7ddd1964bb74a948e048"
+  },
+  {
+    "path": "src\\FourCommas.Persistence\\DurableIntentStore.cs",
+    "bytes": 14183,
+    "sha256": "fd245ceb099c906cbe3f19d403a493a7c38af23dbfb1d3ce69957c94c6824601"
+  },
+  {
+    "path": "src\\FourCommas.Persistence\\DurableReceiptContracts.cs",
+    "bytes": 7428,
+    "sha256": "ecba8f25dd3b8c2b3f8b91c14707dfbad777d5df71a334068907df149cea5203"
+  },
+  {
+    "path": "src\\FourCommas.Persistence\\Entities\\BotRow.cs",
+    "bytes": 408,
+    "sha256": "9b1e5dbcaf4d3401f1444ebceb46ef6e66867e379e714c463e0982969dad3eb8"
+  },
+  {
+    "path": "src\\FourCommas.Persistence\\Entities\\DealRow.cs",
+    "bytes": 605,
+    "sha256": "1af702c4c538710611bd4daf1a8b27678753b113d8bacba6fb5ea2c48b7c8d0e"
+  },
+  {
+    "path": "src\\FourCommas.Persistence\\Entities\\DomainEventRow.cs",
+    "bytes": 428,
+    "sha256": "c078277f3a05b8c1c1839494fbf681ad0f8140c35a0edbc754d99100cbf54b3c"
+  },
+  {
+    "path": "src\\FourCommas.Persistence\\Entities\\DurableOperationRow.cs",
+    "bytes": 610,
+    "sha256": "131c511c2f70b9b6b865c0fa80804754ea2c1150acea8c0218b0137ebf4ef24d"
+  },
+  {
+    "path": "src\\FourCommas.Persistence\\Entities\\FinancialEventConflictRow.cs",
+    "bytes": 727,
+    "sha256": "a279c7ddadb8d3ba14d38f6ff473d5ee0512340ec1b6f38d51f244e10edb34a7"
+  },
+  {
+    "path": "src\\FourCommas.Persistence\\Entities\\FinancialEventRow.cs",
+    "bytes": 1850,
+    "sha256": "0c3ba343ca677955a2b018baec4db543b662bd9e282328b5326acb70709aa349"
+  },
+  {
+    "path": "src\\FourCommas.Persistence\\Entities\\FinancialHistoryCoverageConflictRow.cs",
+    "bytes": 435,
+    "sha256": "4f119f6d1439feebb8395cce02e827b818766ba2a3f5680fb54d600782491016"
+  },
+  {
+    "path": "src\\FourCommas.Persistence\\Entities\\FinancialHistoryCoverageRow.cs",
+    "bytes": 1624,
+    "sha256": "09bf519a95bcd8be76ca6dc648460dc6644aad796b0d65a6f88beb45c201be99"
+  },
+  {
+    "path": "src\\FourCommas.Persistence\\Entities\\FinancialSettlementReceiptCoverageRow.cs",
+    "bytes": 187,
+    "sha256": "b2ef35b1560803c651e5068ffe5ffcd7fc59225bf611003806b50228c6a5df3e"
+  },
+  {
+    "path": "src\\FourCommas.Persistence\\Entities\\FinancialSettlementReceiptEventRow.cs",
+    "bytes": 393,
+    "sha256": "a0774b2c46b90c7da87b3b3ba15ea18c1f742c13e04417e96627db2029ed341b"
+  },
+  {
+    "path": "src\\FourCommas.Persistence\\Entities\\FinancialSettlementReceiptRow.cs",
+    "bytes": 1035,
+    "sha256": "3b9a54695b65bc97e4cbb394d71041873c341fabde4bed838bf6f6c0c99a1ce5"
+  },
+  {
+    "path": "src\\FourCommas.Persistence\\Entities\\IntentReceiptBindingRow.cs",
+    "bytes": 869,
+    "sha256": "703681ccf8f11d300737e6a026cc4dcafcc3826cec88fa29abfbd7376047c1c7"
+  },
+  {
+    "path": "src\\FourCommas.Persistence\\Entities\\OrderIntentRow.cs",
+    "bytes": 658,
+    "sha256": "162e0d60e52134b65d2140fff0ad265773fe9c6d92675d9800c08983991bb49d"
+  },
+  {
+    "path": "src\\FourCommas.Persistence\\FinancialEventStore.cs",
+    "bytes": 66513,
+    "sha256": "a677743fad56923eca2632cf0cc06f0938d6737f3a55b23d6608d8293e84426f"
+  },
+  {
+    "path": "src\\FourCommas.Persistence\\FinancialLedgerContracts.cs",
+    "bytes": 6747,
+    "sha256": "35b738e4e762d32d15c7031329e841244e801ab3e2d523c1c8ff2a95a265ae28"
+  },
+  {
+    "path": "src\\FourCommas.Persistence\\FourCommas.Persistence.csproj",
+    "bytes": 592,
+    "sha256": "268871ce31b23abe3933ed00081cbaf6536ef2444a09a65784869b9b20e9b658"
+  },
+  {
+    "path": "src\\FourCommas.Persistence\\IDurableIntentStore.cs",
+    "bytes": 1097,
+    "sha256": "06370e547690c1a929b6d2ef1066323c7545deef511f9e2a0da42c4efc47c644"
+  },
+  {
+    "path": "src\\FourCommas.Persistence\\IntentReceiptRecoveryService.cs",
+    "bytes": 2919,
+    "sha256": "72ab6113a3429289d7bde8e581d48402003bd5a37e27ee73ea6a3a8ef81fd30a"
+  },
+  {
+    "path": "src\\FourCommas.Persistence\\Migrations\\20261118174719_InitialLocalSchema.cs",
+    "bytes": 5990,
+    "sha256": "263d98c08c9213312ef97abf52feb99d9c4c4fd755eaf1dbb2e6802242674325"
+  },
+  {
+    "path": "src\\FourCommas.Persistence\\Migrations\\20261118174719_InitialLocalSchema.Designer.cs",
+    "bytes": 6672,
+    "sha256": "24e4c5eb2f107c5f7f06540ea3d6d5db8a524db81ce89a2d90c64636daec9285"
+  },
+  {
+    "path": "src\\FourCommas.Persistence\\Migrations\\20261212133240_BindReservationReceipt.cs",
+    "bytes": 5941,
+    "sha256": "cd0bc9206d5e1227712278734736acca2f660ef4094de3e477f5f885fab2157d"
+  },
+  {
+    "path": "src\\FourCommas.Persistence\\Migrations\\20261212133240_BindReservationReceipt.Designer.cs",
+    "bytes": 12922,
+    "sha256": "0d4b7b93387ed7aa8d74859a9b17939f9fddce1c6a20d44f51ac4fc62eb987e7"
+  },
+  {
+    "path": "src\\FourCommas.Persistence\\Migrations\\20261212170000_AddB06FinancialLedger.cs",
+    "bytes": 20475,
+    "sha256": "ccac8b571c481adedf3fce2d5b7bc11c86f986d68527b93f0c57ab8f85ba5f12"
+  },
+  {
+    "path": "src\\FourCommas.Persistence\\Migrations\\20261213090500_PreserveB06ConflictEventEvidence.cs",
+    "bytes": 872,
+    "sha256": "c43a8b048fe2a2517ed3265084841623f0a77136eb7cec3ca3a1902faffbb80f"
+  },
+  {
+    "path": "src\\FourCommas.Persistence\\Migrations\\20261213090500_PreserveB06ConflictEventEvidence.Designer.cs",
+    "bytes": 37846,
+    "sha256": "2464d27f0262fe329ddec8bb320af6e27723c17ed9e5ea23251fa54d422e2aa6"
+  },
+  {
+    "path": "src\\FourCommas.Persistence\\Migrations\\20261214010000_AddScopedFinancialHistoryIndexes.cs",
+    "bytes": 1704,
+    "sha256": "eee3cd982feb3af0839712b93a890dcd5515142009b7704976e2af306696c9d5"
+  },
+  {
+    "path": "src\\FourCommas.Persistence\\Migrations\\20261215010000_AddBotOwnership.cs",
+    "bytes": 1499,
+    "sha256": "293c7966b8caf7ce870cdf7f8030594b7b059c475dc95161b28c83f91e36bbb7"
+  },
+  {
+    "path": "src\\FourCommas.Persistence\\Migrations\\TradingDbContextModelSnapshot.cs",
+    "bytes": 38865,
+    "sha256": "a809387ee31b5b6b581f9afb8c6aff51d017acbe0c1592287548a903d48538d9"
+  },
+  {
+    "path": "src\\FourCommas.Persistence\\packages.lock.json",
+    "bytes": 15698,
+    "sha256": "5f4a50e9800e6919b0d3c78c3314c2c203173fff53ec62cf28727251add229dc"
+  },
+  {
+    "path": "src\\FourCommas.Persistence\\Security\\ISecretStore.cs",
+    "bytes": 350,
+    "sha256": "49535fd31cf08de5536a5ec1b67782fb87d69a226871a18e7da3c5ebdc5138ca"
+  },
+  {
+    "path": "src\\FourCommas.Persistence\\Security\\WindowsCredentialManagerSecretStore.cs",
+    "bytes": 5740,
+    "sha256": "8a17200b300c9b4ebf8ec12ae57a5743fb48d15989b9d1a942e311604f412477"
+  },
+  {
+    "path": "src\\FourCommas.Persistence\\SqliteDatabaseInitializer.cs",
+    "bytes": 14415,
+    "sha256": "ec17669fef26e404c8dfbd494c8b85231b2e5a3de3a1b2fd31cc3ea330599f86"
+  },
+  {
+    "path": "src\\FourCommas.Persistence\\SqliteDcaIntentJournal.cs",
+    "bytes": 23498,
+    "sha256": "b0b7c1c827d28b84ac21fa061332964864cdb2ade3efafe61a0f581d371e08d7"
+  },
+  {
+    "path": "src\\FourCommas.Persistence\\SqliteFullSynchronousInterceptor.cs",
+    "bytes": 2102,
+    "sha256": "43d2cfe30f2eb3c4db3f07f0c8de2196281e65ffd807556fce58b4a68b557213"
+  },
+  {
+    "path": "src\\FourCommas.Persistence\\SyntheticSettlementStore.cs",
+    "bytes": 24824,
+    "sha256": "38b9f727b64a532ab1acc94f863962e379803b26a1dcc9d225f08c811cffa143"
+  },
+  {
+    "path": "src\\FourCommas.Persistence\\TradingDbContext.cs",
+    "bytes": 19317,
+    "sha256": "cd321517820f048840e0b28c5a7be476b99cce5d5f55bea0f4c0fa34a24d0eec"
+  },
+  {
+    "path": "tests\\FourCommas.Domain.Tests\\DcaOrderCoordinatorTests.cs",
+    "bytes": 34374,
+    "sha256": "f56cbb826819b5a702accf535bb751971a06d48edab55a3f3b8058aa8ae90627"
+  },
+  {
+    "path": "tests\\FourCommas.Domain.Tests\\DcaPlanCalculatorTests.cs",
+    "bytes": 13094,
+    "sha256": "aed6351156c56c89e4b555ca822d07513a90dc4812a3833d7aaabcebef3dd540"
+  },
+  {
+    "path": "tests\\FourCommas.Domain.Tests\\DcaRiskContractV2Tests.cs",
+    "bytes": 3115,
+    "sha256": "3f3f03ac8d9acb7c636d11390925de4da5bf19663c54b232bcf1346ba8fce9b4"
+  },
+  {
+    "path": "tests\\FourCommas.Domain.Tests\\DeterministicOrderSimulator.cs",
+    "bytes": 1950,
+    "sha256": "7084c29adfd51fadc83d38e9b5b58dcabb9218d8a3d683f95473f17f2f627fe2"
+  },
+  {
+    "path": "tests\\FourCommas.Domain.Tests\\DeterministicOrderSimulatorTests.cs",
+    "bytes": 2027,
+    "sha256": "72a372e68ab2aba3902a3cdeb1e5460c9bc5ce5f0cd4e3efd496177f23d2ad52"
+  },
+  {
+    "path": "tests\\FourCommas.Domain.Tests\\FinancialContractsTests.cs",
+    "bytes": 23878,
+    "sha256": "8e992f6243ea17a5dc66d8d11412dd9d85c448ebf20f52a4b42e10835ea48ee5"
+  },
+  {
+    "path": "tests\\FourCommas.Domain.Tests\\FourCommas.Domain.Tests.csproj",
+    "bytes": 777,
+    "sha256": "48d17fad35f1c62117b40c7f80290bff44839f86478e7438f4a759d89546340e"
+  },
+  {
+    "path": "tests\\FourCommas.Domain.Tests\\HostSettlementContinuationAcceptanceTests.cs",
+    "bytes": 23357,
+    "sha256": "61c91d6bd0346fde3329015b7afe3cc33e52e4289e0fe871f58636607c627349"
+  },
+  {
+    "path": "tests\\FourCommas.Domain.Tests\\HostSettlementOfflineTests.cs",
+    "bytes": 12113,
+    "sha256": "6b31169af7033a4bfc5e23a5bd018f3db6e374ab5052c33b26e3282ff27fb1e5"
+  },
+  {
+    "path": "tests\\FourCommas.Domain.Tests\\LocalAccountBoundaryTests.cs",
+    "bytes": 1787,
+    "sha256": "33ac059607c77e418ab1e94b5cdd26a091ce59efefb92e8b168b6422b7b65f78"
+  },
+  {
+    "path": "tests\\FourCommas.Domain.Tests\\LocalHostOptionsTests.cs",
+    "bytes": 673,
+    "sha256": "bf87f33044f07757c338e11c45a5479b01a447bbb41f98f3beffcbd545e46788"
+  },
+  {
+    "path": "tests\\FourCommas.Domain.Tests\\OrderIntentTests.cs",
+    "bytes": 3638,
+    "sha256": "5f1c349baf64ddcffd86df751433f4649597452eb3acbe98e3e973e3f19aeb0e"
+  },
+  {
+    "path": "tests\\FourCommas.Domain.Tests\\packages.lock.json",
+    "bytes": 20241,
+    "sha256": "e526c1f7eeeb1d7ddd269b7628cb459e7238ddf726ac4371fe3c252fd5968b4a"
+  },
+  {
+    "path": "tests\\FourCommas.Domain.Tests\\ProductWorkspaceAccountAccessTests.cs",
+    "bytes": 8245,
+    "sha256": "b45328f827e522c73b5e20d614084cda66fda95cc58aedf499e7abd5265fb108"
+  },
+  {
+    "path": "tests\\FourCommas.Domain.Tests\\ProductWorkspaceCurrencyTests.cs",
+    "bytes": 3126,
+    "sha256": "df52ad658ac475e0e25bf8a22157182c3ad8f8b8ac6003aeb3e47d8fb2588a31"
+  },
+  {
+    "path": "tests\\FourCommas.Domain.Tests\\ScopedFinancialHistoryTests.cs",
+    "bytes": 14061,
+    "sha256": "4ee4992024c07fa56ec97beae68fe0c206c79776c44ecdd558c7aa291177d0bb"
+  },
+  {
+    "path": "tests\\FourCommas.Domain.Tests\\SyntheticExecutionLifecycleTests.cs",
+    "bytes": 45966,
+    "sha256": "f84dc1ece604f1203915553ab710805cfeebafde460eda703854590fb6d1225c"
+  },
+  {
+    "path": "tests\\FourCommas.Domain.Tests\\SyntheticExitEvidenceTests.cs",
+    "bytes": 3489,
+    "sha256": "42079acb2928f02b209cf005fa2caea16399fb85109d77057b2f058d93fbb954"
+  },
+  {
+    "path": "tests\\FourCommas.Domain.Tests\\SyntheticExitLifecycleTests.cs",
+    "bytes": 20240,
+    "sha256": "06ac1971a244d517bace31f2aa532dca36189ece46858ee6074321b4b8299f15"
+  },
+  {
+    "path": "tests\\FourCommas.Domain.Tests\\SyntheticLongExitTriggerTests.cs",
+    "bytes": 2494,
+    "sha256": "c34f6237dbe0132d7f6a967ffd1151e3091ef0b28e3466f74417328baa5ad5ee"
+  },
+  {
+    "path": "tests\\FourCommas.Domain.Tests\\SyntheticPositionReviewTests.cs",
+    "bytes": 1564,
+    "sha256": "127d7dd029fdf3ef20c6fa8e380dbdea69e5aed38a1a593fb075ee758ef8d7fa"
+  },
+  {
+    "path": "tests\\FourCommas.Domain.Tests\\SyntheticSettlementTests.cs",
+    "bytes": 3243,
+    "sha256": "3ffbed76e55582a27236fd5878a8d194d1fea67819b6ec04ef495533214f390a"
+  },
+  {
+    "path": "tests\\FourCommas.Domain.Tests\\SyntheticTerminalReviewTests.cs",
+    "bytes": 2529,
+    "sha256": "4c57f552e39f5b47010aa7440108ae125442332006465609f239a2c316dc50a9"
+  },
+  {
+    "path": "tests\\FourCommas.Domain.Tests\\TradingRecordsTests.cs",
+    "bytes": 1816,
+    "sha256": "ec5c0c9ba2a3af2308621a7baa9e3e3b89ccc3ed5fb31b7f80543d5fb8bffbf6"
+  },
+  {
+    "path": "tests\\FourCommas.Domain.Tests\\WeexV3OfflineTests.cs",
+    "bytes": 2845,
+    "sha256": "63b401b1171ffdea73627bc9fc5a961cc376c623f170f5cbafe394c8b04a15f3"
+  },
+  {
+    "path": "tests\\FourCommas.Domain.Tests\\WeexV3SyntheticReconciliationTests.cs",
+    "bytes": 1925,
+    "sha256": "27e44bb48a809666246723a2b83c84c405db752d7e94626d9b23c1401bb7b510"
+  },
+  {
+    "path": "tests\\FourCommas.Persistence.Tests\\B06FinancialLedgerPersistenceTests.cs",
+    "bytes": 46439,
+    "sha256": "f8169a5c4003a1b81e8ab932e6e89da314f8d8a5ac3bce7379677bdf5cd15d40"
+  },
+  {
+    "path": "tests\\FourCommas.Persistence.Tests\\BotOwnershipMigrationTests.cs",
+    "bytes": 5482,
+    "sha256": "af0b72abc73523bb320c32cf9634f5aefcd42c1b52f158d2a024804012ed3ec6"
+  },
+  {
+    "path": "tests\\FourCommas.Persistence.Tests\\CoordinatorIntentProjectionTests.cs",
+    "bytes": 11478,
+    "sha256": "55ca7c0f6ec60f99c92cb4304e7f6eb67fcf6e580667570102f0ad9ba1a6b066"
+  },
+  {
+    "path": "tests\\FourCommas.Persistence.Tests\\DatabaseBackupServiceTests.cs",
+    "bytes": 6030,
+    "sha256": "fa2e73f9b02ad8124edc7e24cca44d65a32aed3c752da13ac92b9554eb1f9855"
+  },
+  {
+    "path": "tests\\FourCommas.Persistence.Tests\\DurableIntentReceiptBindingTests.cs",
+    "bytes": 20995,
+    "sha256": "67a1a2c5e7000b22ae50666c36ad182638dcc8e797cbf45e03286ee0064ad489"
+  },
+  {
+    "path": "tests\\FourCommas.Persistence.Tests\\DurableIntentStoreTests.cs",
+    "bytes": 4319,
+    "sha256": "642868a3afc4e4ec05eb95acfffadbb96a821ad0fbcd9cf63cba833e7a87658e"
+  },
+  {
+    "path": "tests\\FourCommas.Persistence.Tests\\FourCommas.Persistence.Tests.csproj",
+    "bytes": 811,
+    "sha256": "3aaf5d948c21b0d9dab948e75eee5c0ebcd0452d255c1cb8746d6df04c6b25a3"
+  },
+  {
+    "path": "tests\\FourCommas.Persistence.Tests\\OfflineBcdFinancialIntegrationTests.cs",
+    "bytes": 44306,
+    "sha256": "9afe93519cb1e8239bd1b2d98be2fa8c764bebfc29cc913f3e7d1cefa4c5a4fc"
+  },
+  {
+    "path": "tests\\FourCommas.Persistence.Tests\\OfflineBcdWorkflowTests.cs",
+    "bytes": 16585,
+    "sha256": "3a64116c9244f24fa116b05f7e39363760c53cc3912d394fff4b963c6db90ccf"
+  },
+  {
+    "path": "tests\\FourCommas.Persistence.Tests\\packages.lock.json",
+    "bytes": 20031,
+    "sha256": "f66feb83065ab6b442e93518fe4acb07b8f67d44929cfa3328c981dcb5838828"
+  },
+  {
+    "path": "tests\\FourCommas.Persistence.Tests\\ReservationReceiptBindingTests.cs",
+    "bytes": 2239,
+    "sha256": "a20fc597fd03ca3b4168464309e19b66ff1cd5c5dbfaccdb2ed4efe905529b0f"
+  },
+  {
+    "path": "tests\\FourCommas.Persistence.Tests\\SessionBProgressTests.cs",
+    "bytes": 51004,
+    "sha256": "11c8c02c061ac3136891077f63c5ed2cc26d2cf082d9df633cd05999d1d46964"
+  },
+  {
+    "path": "tests\\FourCommas.Persistence.Tests\\SqliteDatabaseStartupSafetyTests.cs",
+    "bytes": 11318,
+    "sha256": "837cb82bd04811eb5063d612d55b301a15b60fd2af49ee90a70b7047b7adddb1"
+  },
+  {
+    "path": "tests\\FourCommas.Persistence.Tests\\SqliteDcaIntentJournalTests.cs",
+    "bytes": 11306,
+    "sha256": "8f9de815ca973948f3b3b9f00484be003f6e6e8d50449e2da62c4cef07fb1bb0"
+  },
+  {
+    "path": "tests\\FourCommas.Persistence.Tests\\SyntheticExecutionAuthorityTests.cs",
+    "bytes": 3340,
+    "sha256": "386554d623ffac61dda966f818d1de7f501da873e431dfc0937d8c2be6bc731e"
+  },
+  {
+    "path": "tests\\FourCommas.Persistence.Tests\\SyntheticO2RiskFixtureTests.cs",
+    "bytes": 6655,
+    "sha256": "439980685ba068f07639d96d4872b96b0b61986d15c8f1322edda261403a4f34"
+  },
+  {
+    "path": "tests\\FourCommas.Persistence.Tests\\SyntheticRiskAdmissionAdapterTests.cs",
+    "bytes": 6099,
+    "sha256": "f5e379897f9669b78518f27894ab5aba5b7e5f48417f522c134747983808db1c"
+  },
+  {
+    "path": "tests\\FourCommas.Persistence.Tests\\SyntheticSessionDNumericAdapterTests.cs",
+    "bytes": 1366,
+    "sha256": "4e9ea929dc95bc251f4e64cc648348337ae6471d4619eff92a57257726519bbd"
+  },
+  {
+    "path": "tests\\FourCommas.Persistence.Tests\\SyntheticSettlementIntegrationTests.cs",
+    "bytes": 14286,
+    "sha256": "10690cbf671c8b9e149c4d9d0d13c6a0b96cf1f8f28f0dd28afc446eecb3c952"
+  },
+  {
+    "path": "tests\\FourCommas.Persistence.Tests\\WindowsCredentialManagerSecretStoreTests.cs",
+    "bytes": 2018,
+    "sha256": "decf992a58734ec86ed051c2c4d366339a99ecf40f8abeb5e043424b65479cbe"
+  },
+  {
+    "path": "tests\\FourCommas.R4.Synthetic.Tests\\Cases\\B03T01SymbolProfileGateCases.cs",
+    "bytes": 3212,
+    "sha256": "29bd2ab0a0ec77be335d38927e7806bdf273747e878391af28cafe18b6cee05c"
+  },
+  {
+    "path": "tests\\FourCommas.R4.Synthetic.Tests\\Cases\\B03T02PrecisionOnlyCases.cs",
+    "bytes": 3403,
+    "sha256": "84cd176b92314d43b32c0ac47319a80022c50d96a294768d2a40832c587761ce"
+  },
+  {
+    "path": "tests\\FourCommas.R4.Synthetic.Tests\\Cases\\B05T01UnknownCandidateWCases.cs",
+    "bytes": 1867,
+    "sha256": "c3cacf5469bc82700f072f5bd874346d10acd9f10ebfe95becb93c81c2544bcc"
+  },
+  {
+    "path": "tests\\FourCommas.R4.Synthetic.Tests\\Cases\\B05T02UnknownOpenDealWCases.cs",
+    "bytes": 1798,
+    "sha256": "7bce4415d782b7507d2f48ef71d442b4c9170901894b997b19f1eb01da81daf2"
+  },
+  {
+    "path": "tests\\FourCommas.R4.Synthetic.Tests\\Cases\\B05T06IndependentGatesCases.cs",
+    "bytes": 3504,
+    "sha256": "b6d59a57751287735422a43b01ca4862a1f7debf99047cf0bc02d037c0c3cc7b"
+  },
+  {
+    "path": "tests\\FourCommas.R4.Synthetic.Tests\\Fixtures\\FiveTestFixtures.cs",
+    "bytes": 926,
+    "sha256": "ca5cb78f7f0ffd47dfe9ab630dbd5b8e1c2db01a2a04ebbf28b0a63a3cea58fe"
+  },
+  {
+    "path": "tests\\FourCommas.R4.Synthetic.Tests\\FourCommas.R4.Synthetic.Tests.csproj",
+    "bytes": 294,
+    "sha256": "cbda77be076f6ff67d1a510c950892ab127591d8dec1e78eb4f9a23d48b41661"
+  },
+  {
+    "path": "tests\\FourCommas.R4.Synthetic.Tests\\Models\\SyntheticInputs.cs",
+    "bytes": 821,
+    "sha256": "5c248068455b3fd242f421efdf1585732af738b1e3b3b77ad648f1af04793534"
+  },
+  {
+    "path": "tests\\FourCommas.R4.Synthetic.Tests\\Oracles\\R4ContractOracle.cs",
+    "bytes": 753,
+    "sha256": "3c2d39eb7d30b83695efd40114e320e7b9ad55e45098a1db4d98959a3b8a1fb9"
+  },
+  {
+    "path": "tests\\FourCommas.R4.Synthetic.Tests\\packages.lock.json",
+    "bytes": 66,
+    "sha256": "2241481b7e74dcdcd600303146b730ecc12cbd8e49aa55755ef95ee499fe229a"
+  },
+  {
+    "path": "tests\\FourCommas.R4.Synthetic.Tests\\Program.cs",
+    "bytes": 1113,
+    "sha256": "65fb53daec0b7db4097252e3d2cdf0a2b248d6704039eaebc40aeda1fa74d2d6"
+  },
+  {
+    "path": "tests\\FourCommas.R4.Synthetic.Tests\\README.md",
+    "bytes": 726,
+    "sha256": "bbf4e6a82172a969879d7e22154daeff81bd687ac40211e627ec7b83cb41ab16"
+  },
+  {
+    "path": "tests\\FourCommas.R4.Synthetic.Tests\\Subjects\\ReferenceRiskAdmissionGate.cs",
+    "bytes": 3737,
+    "sha256": "f24b1b24ccd72d202245819cf3f180ddab429e40eb0c0ee6177682ebbefc59d1"
+  },
+  {
+    "path": "tests\\FourCommas.R4.Synthetic.Tests\\Subjects\\ReferenceSymbolProfileGate.cs",
+    "bytes": 2637,
+    "sha256": "b264c7d572edc592dec5d2ad53b80fddd3a7a59e1c4fa594e98e3a921949a825"
+  },
+  {
+    "path": "tools\\B06RestartProbe\\B06RestartProbe.csproj",
+    "bytes": 365,
+    "sha256": "50b59ecb4e2e1f9c3fd3cb367e7efc9272ede2eab196cf1057b2c6d8a96721c7"
+  },
+  {
+    "path": "tools\\B06RestartProbe\\packages.lock.json",
+    "bytes": 16090,
+    "sha256": "f7470962ce57fac64b58e8da81782c80a70459e4f055f2576214b2d07d95d7a0"
+  },
+  {
+    "path": "tools\\B06RestartProbe\\Program.cs",
+    "bytes": 21820,
+    "sha256": "4cef71f494317b3aaf2b0a0ade5973f905e020223691994cded03e8aa3cb8137"
+  },
+  {
+    "path": "tools\\R6ProcessCrashMatrix.ps1",
+    "bytes": 46760,
+    "sha256": "14de34eda7c22ebd30bf2032f059592f13cf310c4d13e8800c3fee8884fc1730"
+  },
+  {
+    "path": "tools\\R6UiHostHarness.ps1",
+    "bytes": 2393,
+    "sha256": "39f50b52e841b31352f276a9ce75f4e0ce6a4eb1e10440ef31c1ec7a39ab6d2e"
+  },
+  {
+    "path": "tools\\R7AveragingCrashMatrix.ps1",
+    "bytes": 27266,
+    "sha256": "fb5760116767b7909934b315f596efafa7e88582665458e203a9d612eef40b80"
+  },
+  {
+    "path": "tools\\W5RestartProbe\\packages.lock.json",
+    "bytes": 16090,
+    "sha256": "f7470962ce57fac64b58e8da81782c80a70459e4f055f2576214b2d07d95d7a0"
+  },
+  {
+    "path": "tools\\W5RestartProbe\\Program.cs",
+    "bytes": 16657,
+    "sha256": "f466a6407062787207420728c3db72cf57187651221529856c504bdc6b64bcd0"
+  },
+  {
+    "path": "tools\\W5RestartProbe\\W5RestartProbe.csproj",
+    "bytes": 366,
+    "sha256": "8a8d6dcb7f9e6a16b36a879e0518e6889be51c63c714f814cb0d97b239ad9401"
+  }
+]
