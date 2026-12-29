@@ -1,0 +1,8 @@
+# Local secrets and environment-specific configuration
+.env
+.env.*
+!.env.example
+
+# Generated local Graphify and runtime logs
+graphify-out/
+logs/
