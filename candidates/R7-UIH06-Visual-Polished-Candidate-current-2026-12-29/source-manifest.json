@@ -966,8 +966,8 @@
   },
   {
     "path": "src\\FourCommas.Persistence\\SqliteDatabaseInitializer.cs",
-    "bytes": 14415,
-    "sha256": "ec17669fef26e404c8dfbd494c8b85231b2e5a3de3a1b2fd31cc3ea330599f86"
+    "bytes": 14557,
+    "sha256": "65e680860819d4265a03229f78a66ce5b3377d5982c1e1036838051f0fb98f17"
   },
   {
     "path": "src\\FourCommas.Persistence\\SqliteDcaIntentJournal.cs",

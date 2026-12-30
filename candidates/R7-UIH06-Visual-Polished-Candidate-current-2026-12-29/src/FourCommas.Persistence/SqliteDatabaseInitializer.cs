@@ -80,6 +80,8 @@ public sealed class SqliteDatabaseInitializer(IDbContextFactory<TradingDbContext
         else
         {
             var header = new byte[20];
+            if (heldFile.Length < header.Length)
+                throw new InvalidOperationException("Existing database file is truncated.");
             heldFile.ReadExactly(header);
             if (!header.AsSpan(0, 16).SequenceEqual("SQLite format 3\0"u8) || header[18] != 2 || header[19] != 2)
                 throw new InvalidOperationException("Existing database is not a supported WAL database.");
